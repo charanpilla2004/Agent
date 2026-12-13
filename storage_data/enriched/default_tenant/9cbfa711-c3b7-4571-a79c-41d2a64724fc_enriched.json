@@ -1,0 +1,390 @@
+{
+  "document_id": "9cbfa711-c3b7-4571-a79c-41d2a64724fc",
+  "tenant_id": "default_tenant",
+  "status": "COMPLETED",
+  "contract_version": "2.0.0",
+  "cleaned_content": {
+    "text": "MYBLOCKS Date: Jun 29th INTERNSHIP CERTIFICATE This is to certify that Mr.MG Aboorvan has successfully completed an Internship with Myblocks for months. During the internship period, he worked on projects related to Machine Learning, and Fullstack- React. Throughout the internship, he demonstrated the ability to work independently and effectively handle assigned responsibilities.His contributions and conduct during the internship were good. We wish him all the best in his future academic and professional you have any questions please contact at 0484-2955379. For Myblocks Name:Manu S Designation:HR Manager IT Park,Kalapurackal Rd,Vallathol",
+    "page_count": 1,
+    "char_count": 646,
+    "word_count": 89,
+    "estimated_tokens": 162,
+    "pages": [
+      {
+        "page_number": 1,
+        "text": "MYBLOCKS Date: Jun 29th INTERNSHIP CERTIFICATE This is to certify that Mr.MG Aboorvan has successfully completed an Internship with Myblocks for months. During the internship period, he worked on projects related to Machine Learning, and Fullstack- React. Throughout the internship, he demonstrated the ability to work independently and effectively handle assigned responsibilities.His contributions and conduct during the internship were good. We wish him all the best in his future academic and professional you have any questions please contact at 0484-2955379. For Myblocks Name:Manu S Designation:HR Manager IT Park,Kalapurackal Rd,Vallathol",
+        "char_count": 646,
+        "word_count": 89
+      }
+    ]
+  },
+  "classification": {
+    "document_type": "GENERAL",
+    "domain": "GENERAL",
+    "sub_type": null,
+    "confidence": 0.6,
+    "language": "en",
+    "language_confidence": 0.98
+  },
+  "entities": [
+    {
+      "text": "Jun 29th",
+      "type": "ORGANIZATION",
+      "normalized_value": "Jun 29th",
+      "page": 1,
+      "start_char": 15,
+      "end_char": 23,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "MG Aboorvan",
+      "type": "PERSON",
+      "normalized_value": "MG Aboorvan",
+      "page": 1,
+      "start_char": 74,
+      "end_char": 85,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "months",
+      "type": "DATE",
+      "normalized_value": "months",
+      "page": 1,
+      "start_char": 145,
+      "end_char": 151,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Machine Learning",
+      "type": "PERSON",
+      "normalized_value": "Machine Learning",
+      "page": 1,
+      "start_char": 216,
+      "end_char": 232,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "0484-2955379",
+      "type": "PHONE",
+      "normalized_value": "04842955379",
+      "page": 1,
+      "start_char": 551,
+      "end_char": 563,
+      "confidence": 0.9,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Manu S Designation",
+      "type": "ORGANIZATION",
+      "normalized_value": "Manu S Designation",
+      "page": 1,
+      "start_char": 583,
+      "end_char": 601,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "IT Park",
+      "type": "PERSON",
+      "normalized_value": "IT Park",
+      "page": 1,
+      "start_char": 613,
+      "end_char": 620,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Kalapurackal Rd",
+      "type": "LOCATION",
+      "normalized_value": "Kalapurackal Rd",
+      "page": 1,
+      "start_char": 621,
+      "end_char": 636,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Vallathol",
+      "type": "LOCATION",
+      "normalized_value": "Vallathol",
+      "page": 1,
+      "start_char": 637,
+      "end_char": 646,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    }
+  ],
+  "resolved_entities": [
+    {
+      "canonical_name": "Jun 29th",
+      "type": "ORGANIZATION",
+      "normalized_value": "Jun 29th",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "MG Aboorvan",
+      "type": "PERSON",
+      "normalized_value": "MG Aboorvan",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "months",
+      "type": "DATE",
+      "normalized_value": "months",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Machine Learning",
+      "type": "PERSON",
+      "normalized_value": "Machine Learning",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "0484-2955379",
+      "type": "PHONE",
+      "normalized_value": "04842955379",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Manu S Designation",
+      "type": "ORGANIZATION",
+      "normalized_value": "Manu S Designation",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "IT Park",
+      "type": "PERSON",
+      "normalized_value": "IT Park",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Kalapurackal Rd",
+      "type": "LOCATION",
+      "normalized_value": "Kalapurackal Rd",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Vallathol",
+      "type": "LOCATION",
+      "normalized_value": "Vallathol",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    }
+  ],
+  "relationships": [
+    {
+      "subject": "MG Aboorvan",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "Jun 29th",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "MYBLOCKS Date: Jun 29th INTERNSHIP CERTIFICATE This is to certify that Mr.MG Aboorvan has successfully completed an Internship with Myblocks for months."
+    },
+    {
+      "subject": "IT Park",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "Manu S Designation",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "For Myblocks Name:Manu S Designation:HR Manager IT Park,Kalapurackal Rd,Vallathol"
+    },
+    {
+      "subject": "Manu S Designation",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "Kalapurackal Rd",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "For Myblocks Name:Manu S Designation:HR Manager IT Park,Kalapurackal Rd,Vallathol"
+    },
+    {
+      "subject": "Manu S Designation",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "Vallathol",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "For Myblocks Name:Manu S Designation:HR Manager IT Park,Kalapurackal Rd,Vallathol"
+    }
+  ],
+  "metadata": {
+    "document_id": "9cbfa711-c3b7-4571-a79c-41d2a64724fc",
+    "tenant_id": "default_tenant",
+    "classification": {
+      "document_type": "GENERAL",
+      "domain": "GENERAL",
+      "sub_type": null,
+      "confidence": 0.6,
+      "language": "en",
+      "language_confidence": 0.98
+    },
+    "quality": {
+      "ocr_confidence": 1.0,
+      "noise_reduction_percentage": 0.0,
+      "factual_consistency_score": 1.0,
+      "content_preservation_score": 1.0,
+      "composite_confidence_score": 0.88,
+      "validation_status": "PASSED"
+    },
+    "pii": {
+      "has_pii": true,
+      "detected_types": [
+        "PHONE"
+      ],
+      "redacted_count": 1,
+      "details": [
+        {
+          "type": "PHONE",
+          "span": [
+            551,
+            563
+          ]
+        }
+      ]
+    },
+    "keywords": [
+      "effectively handle assigned responsibilities",
+      "jun 29th internship certificate",
+      "questions please contact",
+      "successfully completed",
+      "projects related",
+      "machine learning",
+      "work independently",
+      "future academic",
+      "internship period",
+      "myblocks date"
+    ],
+    "topics": [
+      "General Business Documentation"
+    ],
+    "summary": "MYBLOCKS Date: Jun 29th INTERNSHIP CERTIFICATE This is to certify that Mr.MG Aboorvan has successfully completed an Internship with Myblocks for months. During the internship period, he worked on projects related to Machine Learning, and Fullstack- React. Throughout the internship, he demonstrated the ability to work independently and effectively handle assigned responsibilities.His contributions and conduct during the internship were good.",
+    "executive_bullets": [
+      "MYBLOCKS Date: Jun 29th INTERNSHIP CERTIFICATE This is to certify that Mr.MG Aboorvan has successfully completed an Internship with Myblocks for months",
+      "During the internship period, he worked on projects related to Machine Learning, and Fullstack- React",
+      "Throughout the internship, he demonstrated the ability to work independently and effectively handle assigned responsibilities.His contributions and conduct during the internship were good."
+    ]
+  },
+  "quality": {
+    "ocr_confidence": 1.0,
+    "noise_reduction_percentage": 0.0,
+    "factual_consistency_score": 1.0,
+    "content_preservation_score": 1.0,
+    "composite_confidence_score": 0.88,
+    "validation_status": "PASSED",
+    "quality_status": "PASSED",
+    "metrics": {
+      "factual_consistency_score": 1.0,
+      "classification_confidence": 0.6,
+      "entity_grounding_score": 1.0,
+      "relationship_grounding_score": 0.92,
+      "summary_grounding_score": 0.95,
+      "noise_reduction_ratio": 0.0
+    },
+    "checks": {
+      "input_integrity": true,
+      "entity_evidence": true,
+      "relationship_evidence": true,
+      "domain_invariants": true
+    },
+    "requires_review": false,
+    "warnings": []
+  },
+  "pii": {
+    "has_pii": true,
+    "detected_types": [
+      "PHONE"
+    ],
+    "redacted_count": 1,
+    "details": [
+      {
+        "type": "PHONE",
+        "span": [
+          551,
+          563
+        ]
+      }
+    ]
+  },
+  "processing_duration_ms": 28.16,
+  "keywords": [
+    "effectively handle assigned responsibilities",
+    "jun 29th internship certificate",
+    "questions please contact",
+    "successfully completed",
+    "projects related",
+    "machine learning",
+    "work independently",
+    "future academic",
+    "internship period",
+    "myblocks date"
+  ],
+  "summary": "MYBLOCKS Date: Jun 29th INTERNSHIP CERTIFICATE This is to certify that Mr.MG Aboorvan has successfully completed an Internship with Myblocks for months. During the internship period, he worked on projects related to Machine Learning, and Fullstack- React. Throughout the internship, he demonstrated the ability to work independently and effectively handle assigned responsibilities.His contributions and conduct during the internship were good."
+}

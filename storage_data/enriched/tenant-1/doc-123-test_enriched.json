@@ -1,0 +1,140 @@
+{
+  "document_id": "doc-123-test",
+  "tenant_id": "tenant-1",
+  "processing_status": "completed",
+  "cleaned_content": {
+    "text": "ABC TECHNOLOGIES PVT LTD INVOICE\nInvoice Number: INV-2026-105 Date: 12 November 2026 Total: 118000",
+    "page_count": 1,
+    "pages": [
+      {
+        "page_number": 1,
+        "text": "ABC TECHNOLOGIES PVT LTD INVOICE\nInvoice Number: INV-2026-105 Date: 12 November 2026 Total: 118000",
+        "original_char_count": 98,
+        "cleaned_char_count": 98,
+        "stripped_lines": []
+      }
+    ],
+    "word_count": 14,
+    "char_count": 98
+  },
+  "classification": {
+    "document_type": "invoice",
+    "domain": "finance",
+    "language": "en",
+    "confidence": 0.745
+  },
+  "entities": [
+    {
+      "text": "INV-2026-105",
+      "type": "INVOICE_NUMBER",
+      "normalized_value": "INV-2026-105",
+      "page": 1,
+      "start": 49,
+      "end": 61,
+      "confidence": 0.95,
+      "verified": true,
+      "source_text": "T LTD INVOICE Invoice Number: INV-2026-105 Date: 12 November 2026 Total:",
+      "extraction_method": "regex"
+    },
+    {
+      "text": "ABC TECHNOLOGIES PVT LTD",
+      "type": "ORGANIZATION",
+      "normalized_value": "ABC TECHNOLOGIES PVT LTD",
+      "page": 1,
+      "start": 0,
+      "end": 24,
+      "confidence": 0.88,
+      "verified": true,
+      "source_text": "ABC TECHNOLOGIES PVT LTD INVOICE Invoice Number: INV-2",
+      "extraction_method": "rule"
+    },
+    {
+      "text": "Total: 118000",
+      "type": "MONEY",
+      "normalized_value": "118000",
+      "page": 1,
+      "start": 85,
+      "end": 98,
+      "confidence": 0.95,
+      "verified": true,
+      "source_text": "26-105 Date: 12 November 2026 Total: 118000",
+      "extraction_method": "regex"
+    },
+    {
+      "text": "12 November 2026",
+      "type": "DATE",
+      "normalized_value": "12 November 2026",
+      "page": 1,
+      "start": 68,
+      "end": 84,
+      "confidence": 0.95,
+      "verified": true,
+      "source_text": "ce Number: INV-2026-105 Date: 12 November 2026 Total: 118000",
+      "extraction_method": "regex"
+    }
+  ],
+  "resolved_entities": [
+    {
+      "canonical_name": "INV-2026-105",
+      "type": "INVOICE_NUMBER",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ]
+    },
+    {
+      "canonical_name": "ABC TECHNOLOGIES PVT LTD",
+      "type": "ORGANIZATION",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ]
+    },
+    {
+      "canonical_name": "Total: 118000",
+      "type": "MONEY",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ]
+    },
+    {
+      "canonical_name": "12 November 2026",
+      "type": "DATE",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ]
+    }
+  ],
+  "keywords": [
+    "invoice number",
+    "date",
+    "november"
+  ],
+  "summary": "ABC TECHNOLOGIES PVT LTD INVOICE\nInvoice Number: INV-2026-105 Date: 12 November 2026 Total: 118000",
+  "relationships": [
+    {
+      "role": "supplier",
+      "entity": "ABC TECHNOLOGIES PVT LTD"
+    }
+  ],
+  "quality": {
+    "validation_status": "passed",
+    "requires_human_review": false,
+    "factual_consistency_score": 1.0,
+    "noise_reduction_percentage": 0.0,
+    "issues": []
+  },
+  "provenance": {
+    "source_document_id": "doc-123-test",
+    "source_agent": "agent_01_document_ingestion",
+    "enrichment_agent": "agent_02_document_cleaning_enrichment",
+    "processing_version": "1.0.0",
+    "processed_at": "2026-11-19T07:48:20.201892Z"
+  }
+}

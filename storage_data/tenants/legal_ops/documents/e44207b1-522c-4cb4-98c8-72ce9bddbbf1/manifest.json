@@ -1,0 +1,83 @@
+{
+  "manifest_version": "1.0.0",
+  "document_id": "e44207b1-522c-4cb4-98c8-72ce9bddbbf1",
+  "version": 1,
+  "tenant_id": "legal_ops",
+  "file_name": "Annual_Report_2026.html",
+  "file_hash": "0966fa493e5d7193064592a74861631d232366b9dc3ba30c07b746e75167b89e",
+  "mime_type": "text/html",
+  "file_size_bytes": 112,
+  "pipeline_type": "structured_text",
+  "primary_engine": "beautifulsoup4",
+  "total_pages": 1,
+  "pages": [
+    {
+      "page_number": 1,
+      "classification": "digital",
+      "width": 0.0,
+      "height": 0.0,
+      "rotation": 0,
+      "has_tables": false,
+      "has_images": false,
+      "has_ocr": false,
+      "character_count": 70,
+      "element_count": 2,
+      "average_ocr_confidence": null
+    }
+  ],
+  "elements": [
+    {
+      "element_id": "elem_8af6da476ae6",
+      "page_number": 1,
+      "reading_order_index": 1,
+      "element_type": "title",
+      "text": "Annual Report 2026",
+      "raw_text": null,
+      "bounding_box": null,
+      "confidence": 1.0,
+      "parent_element_id": null,
+      "level": 1,
+      "properties": {
+        "word_count": 3,
+        "tenant_id": "legal_ops"
+      }
+    },
+    {
+      "element_id": "elem_bb51bb23870a",
+      "page_number": 1,
+      "reading_order_index": 2,
+      "element_type": "paragraph",
+      "text": "Revenue grew 45% YoY with positive operating margin.",
+      "raw_text": null,
+      "bounding_box": null,
+      "confidence": 1.0,
+      "parent_element_id": "elem_8af6da476ae6",
+      "level": 2,
+      "properties": {
+        "word_count": 8,
+        "tenant_id": "legal_ops"
+      }
+    }
+  ],
+  "artifacts": {
+    "raw_document_path": "/Users/charanpilla/Desktop/Agent/storage_data/uploads/legal_ops/0966fa493e5d7193064592a74861631d232366b9dc3ba30c07b746e75167b89e_Annual_Report_2026.html",
+    "manifest_path": "tenants/legal_ops/documents/e44207b1-522c-4cb4-98c8-72ce9bddbbf1/manifest.json",
+    "extracted_json_path": "tenants/legal_ops/documents/e44207b1-522c-4cb4-98c8-72ce9bddbbf1/extracted.json",
+    "image_artifacts_dir": null,
+    "thumbnail_path": null
+  },
+  "quality_metrics": {
+    "ocr_confidence_score": 1.0,
+    "extraction_duration_ms": 18.85,
+    "total_characters": 70,
+    "total_elements": 2,
+    "total_tables": 0,
+    "total_images": 0,
+    "total_formulas": 0,
+    "estimated_tokens": 17,
+    "warnings": []
+  },
+  "custom_metadata": {},
+  "ingested_at": "2026-12-12T06:57:47.233518Z",
+  "completed_at": "2026-12-12T06:57:47.233492Z"
+}

@@ -1,0 +1,173 @@
+{
+  "document_id": "test-doc-123",
+  "tenant_id": "tenant-alpha",
+  "status": "COMPLETED",
+  "contract_version": "2.0.0",
+  "cleaned_content": {
+    "text": "Annual Report\nFinancial earnings rose by 25% this quarter.",
+    "page_count": 1,
+    "char_count": 58,
+    "word_count": 9,
+    "estimated_tokens": 14,
+    "pages": [
+      {
+        "page_number": 1,
+        "text": "Annual Report\nFinancial earnings rose by 25% this quarter.",
+        "char_count": 58,
+        "word_count": 9
+      }
+    ]
+  },
+  "classification": {
+    "document_type": "GENERAL",
+    "domain": "GENERAL",
+    "sub_type": null,
+    "confidence": 0.6,
+    "language": "en",
+    "language_confidence": 0.85
+  },
+  "entities": [
+    {
+      "text": "25%",
+      "type": "PERCENT",
+      "normalized_value": "25%",
+      "page": 1,
+      "start_char": 41,
+      "end_char": 44,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "this quarter",
+      "type": "DATE",
+      "normalized_value": "this quarter",
+      "page": 1,
+      "start_char": 45,
+      "end_char": 57,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    }
+  ],
+  "resolved_entities": [
+    {
+      "canonical_name": "25%",
+      "type": "PERCENT",
+      "normalized_value": "25%",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "this quarter",
+      "type": "DATE",
+      "normalized_value": "this quarter",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    }
+  ],
+  "relationships": [],
+  "metadata": {
+    "document_id": "test-doc-123",
+    "tenant_id": "tenant-alpha",
+    "classification": {
+      "document_type": "GENERAL",
+      "domain": "GENERAL",
+      "sub_type": null,
+      "confidence": 0.6,
+      "language": "en",
+      "language_confidence": 0.85
+    },
+    "quality": {
+      "ocr_confidence": 1.0,
+      "noise_reduction_percentage": 0.0,
+      "factual_consistency_score": 1.0,
+      "content_preservation_score": 1.0,
+      "composite_confidence_score": 0.88,
+      "validation_status": "PASSED",
+      "quality_status": "PASSED",
+      "metrics": {
+        "factual_consistency_score": 1.0,
+        "classification_confidence": 0.6,
+        "entity_grounding_score": 1.0,
+        "relationship_grounding_score": 1.0,
+        "summary_grounding_score": 1.0,
+        "noise_reduction_ratio": 0.0
+      },
+      "checks": {
+        "input_integrity": true,
+        "entity_evidence": true,
+        "relationship_evidence": true,
+        "domain_invariants": true
+      },
+      "requires_review": false,
+      "warnings": []
+    },
+    "pii": {
+      "has_pii": false,
+      "detected_types": [],
+      "redacted_count": 0,
+      "details": []
+    },
+    "keywords": [
+      "financial earnings rose",
+      "annual report",
+      "quarter"
+    ],
+    "topics": [
+      "General Business Documentation"
+    ],
+    "summary": "Annual Report\nFinancial earnings rose by 25% this quarter.",
+    "executive_bullets": [
+      "Annual Report\nFinancial earnings rose by 25% this quarter."
+    ]
+  },
+  "quality": {
+    "ocr_confidence": 1.0,
+    "noise_reduction_percentage": 0.0,
+    "factual_consistency_score": 1.0,
+    "content_preservation_score": 1.0,
+    "composite_confidence_score": 0.88,
+    "validation_status": "PASSED",
+    "quality_status": "PASSED",
+    "metrics": {
+      "factual_consistency_score": 1.0,
+      "classification_confidence": 0.6,
+      "entity_grounding_score": 1.0,
+      "relationship_grounding_score": 1.0,
+      "summary_grounding_score": 1.0,
+      "noise_reduction_ratio": 0.0
+    },
+    "checks": {
+      "input_integrity": true,
+      "entity_evidence": true,
+      "relationship_evidence": true,
+      "domain_invariants": true
+    },
+    "requires_review": false,
+    "warnings": []
+  },
+  "pii": {
+    "has_pii": false,
+    "detected_types": [],
+    "redacted_count": 0,
+    "details": []
+  },
+  "processing_duration_ms": 18.76,
+  "keywords": [
+    "financial earnings rose",
+    "annual report",
+    "quarter"
+  ],
+  "summary": "Annual Report\nFinancial earnings rose by 25% this quarter."
+}

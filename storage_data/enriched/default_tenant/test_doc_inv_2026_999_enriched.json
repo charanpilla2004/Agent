@@ -1,0 +1,360 @@
+{
+  "document_id": "test_doc_inv_2026_999",
+  "tenant_id": "default_tenant",
+  "status": "COMPLETED",
+  "contract_version": "2.0.0",
+  "cleaned_content": {
+    "text": "TAX INVOICE\nInvoice Number: INV-2026-999\nDate: 15 November 2026\nVendor: Global Cloud Systems Pvt Ltd\nClient / Bill To: Apex Data Corp\nGSTIN: 36AABCU9603R1ZN\nTotal Amount: 245000.00 INR\nScope: Cloud infrastructure deployment and microservices orchestration.",
+    "page_count": 1,
+    "char_count": 256,
+    "word_count": 35,
+    "estimated_tokens": 64,
+    "pages": [
+      {
+        "page_number": 1,
+        "text": "TAX INVOICE\nInvoice Number: INV-2026-999\nDate: 15 November 2026\nVendor: Global Cloud Systems Pvt Ltd\nClient / Bill To: Apex Data Corp\nGSTIN: 36AABCU9603R1ZN\nTotal Amount: 245000.00 INR\nScope: Cloud infrastructure deployment and microservices orchestration.",
+        "char_count": 256,
+        "word_count": 35
+      }
+    ]
+  },
+  "classification": {
+    "document_type": "INVOICE",
+    "domain": "FINANCE",
+    "sub_type": null,
+    "confidence": 0.96,
+    "language": "en",
+    "language_confidence": 0.85
+  },
+  "entities": [
+    {
+      "text": "INV-2026-999",
+      "type": "INVOICE_NUMBER",
+      "normalized_value": "INV-2026-999",
+      "page": 1,
+      "start_char": 28,
+      "end_char": 40,
+      "confidence": 0.98,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "15 November 2026",
+      "type": "DATE",
+      "normalized_value": "2026-11-15",
+      "page": 1,
+      "start_char": 47,
+      "end_char": 63,
+      "confidence": 0.94,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Global Cloud Systems Pvt Ltd",
+      "type": "ORGANIZATION",
+      "normalized_value": "Global Cloud Systems Pvt Ltd",
+      "page": 1,
+      "start_char": 72,
+      "end_char": 100,
+      "confidence": 0.96,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Apex Data Corp",
+      "type": "ORGANIZATION",
+      "normalized_value": "Apex Data Corp",
+      "page": 1,
+      "start_char": 119,
+      "end_char": 133,
+      "confidence": 0.96,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "36AABCU9603R1ZN",
+      "type": "TAX_ID",
+      "normalized_value": "36AABCU9603R1ZN",
+      "page": 1,
+      "start_char": 141,
+      "end_char": 156,
+      "confidence": 0.99,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Total Amount: 245000",
+      "type": "MONEY",
+      "normalized_value": "245.00 INR",
+      "page": 1,
+      "start_char": 157,
+      "end_char": 177,
+      "confidence": 0.92,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "245000.00",
+      "type": "MISC",
+      "normalized_value": "245000.00",
+      "page": 1,
+      "start_char": 171,
+      "end_char": 180,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    }
+  ],
+  "resolved_entities": [
+    {
+      "canonical_name": "INV-2026-999",
+      "type": "INVOICE_NUMBER",
+      "normalized_value": "INV-2026-999",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "15 November 2026",
+      "type": "DATE",
+      "normalized_value": "2026-11-15",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Global Cloud Systems Pvt Ltd",
+      "type": "ORGANIZATION",
+      "normalized_value": "Global Cloud Systems Pvt Ltd",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Apex Data Corp",
+      "type": "ORGANIZATION",
+      "normalized_value": "Apex Data Corp",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "36AABCU9603R1ZN",
+      "type": "TAX_ID",
+      "normalized_value": "36AABCU9603R1ZN",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Total Amount: 245000",
+      "type": "MONEY",
+      "normalized_value": "245.00 INR",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "245000.00",
+      "type": "MISC",
+      "normalized_value": "245000.00",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    }
+  ],
+  "relationships": [
+    {
+      "subject": "INV-2026-999",
+      "subject_type": "INVOICE_NUMBER",
+      "predicate": "HAS_INVOICE_DATE",
+      "object": "15 November 2026",
+      "object_type": "DATE",
+      "confidence": 0.9,
+      "context_snippet": "TAX INVOICE\nInvoice Number: INV-2026-999\nDate: 15 November 2026\nVendor: Global Cloud Systems Pvt Ltd\nClient / Bill To: Apex Data Corp\nGSTIN: 36AABCU9603R1ZN\nTotal Amount: 245000.00"
+    },
+    {
+      "subject": "Global Cloud Systems Pvt Ltd",
+      "subject_type": "ORGANIZATION",
+      "predicate": "ISSUED_INVOICE",
+      "object": "INV-2026-999",
+      "object_type": "INVOICE_NUMBER",
+      "confidence": 0.9,
+      "context_snippet": "TAX INVOICE\nInvoice Number: INV-2026-999\nDate: 15 November 2026\nVendor: Global Cloud Systems Pvt Ltd\nClient / Bill To: Apex Data Corp\nGSTIN: 36AABCU9603R1ZN\nTotal Amount: 245000.00"
+    },
+    {
+      "subject": "INV-2026-999",
+      "subject_type": "INVOICE_NUMBER",
+      "predicate": "BILLED_TO",
+      "object": "Global Cloud Systems Pvt Ltd",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "TAX INVOICE\nInvoice Number: INV-2026-999\nDate: 15 November 2026\nVendor: Global Cloud Systems Pvt Ltd\nClient / Bill To: Apex Data Corp\nGSTIN: 36AABCU9603R1ZN\nTotal Amount: 245000.00"
+    },
+    {
+      "subject": "Apex Data Corp",
+      "subject_type": "ORGANIZATION",
+      "predicate": "ISSUED_INVOICE",
+      "object": "INV-2026-999",
+      "object_type": "INVOICE_NUMBER",
+      "confidence": 0.9,
+      "context_snippet": "TAX INVOICE\nInvoice Number: INV-2026-999\nDate: 15 November 2026\nVendor: Global Cloud Systems Pvt Ltd\nClient / Bill To: Apex Data Corp\nGSTIN: 36AABCU9603R1ZN\nTotal Amount: 245000.00"
+    },
+    {
+      "subject": "INV-2026-999",
+      "subject_type": "INVOICE_NUMBER",
+      "predicate": "BILLED_TO",
+      "object": "Apex Data Corp",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "TAX INVOICE\nInvoice Number: INV-2026-999\nDate: 15 November 2026\nVendor: Global Cloud Systems Pvt Ltd\nClient / Bill To: Apex Data Corp\nGSTIN: 36AABCU9603R1ZN\nTotal Amount: 245000.00"
+    },
+    {
+      "subject": "INV-2026-999",
+      "subject_type": "INVOICE_NUMBER",
+      "predicate": "HAS_TOTAL_AMOUNT",
+      "object": "Total Amount: 245000",
+      "object_type": "MONEY",
+      "confidence": 0.9,
+      "context_snippet": "TAX INVOICE\nInvoice Number: INV-2026-999\nDate: 15 November 2026\nVendor: Global Cloud Systems Pvt Ltd\nClient / Bill To: Apex Data Corp\nGSTIN: 36AABCU9603R1ZN\nTotal Amount: 245000.00"
+    },
+    {
+      "subject": "Global Cloud Systems Pvt Ltd",
+      "subject_type": "ORGANIZATION",
+      "predicate": "IDENTIFIED_BY_TAX_ID",
+      "object": "36AABCU9603R1ZN",
+      "object_type": "TAX_ID",
+      "confidence": 0.9,
+      "context_snippet": "TAX INVOICE\nInvoice Number: INV-2026-999\nDate: 15 November 2026\nVendor: Global Cloud Systems Pvt Ltd\nClient / Bill To: Apex Data Corp\nGSTIN: 36AABCU9603R1ZN\nTotal Amount: 245000.00"
+    },
+    {
+      "subject": "Apex Data Corp",
+      "subject_type": "ORGANIZATION",
+      "predicate": "IDENTIFIED_BY_TAX_ID",
+      "object": "36AABCU9603R1ZN",
+      "object_type": "TAX_ID",
+      "confidence": 0.9,
+      "context_snippet": "TAX INVOICE\nInvoice Number: INV-2026-999\nDate: 15 November 2026\nVendor: Global Cloud Systems Pvt Ltd\nClient / Bill To: Apex Data Corp\nGSTIN: 36AABCU9603R1ZN\nTotal Amount: 245000.00"
+    }
+  ],
+  "metadata": {
+    "document_id": "test_doc_inv_2026_999",
+    "tenant_id": "default_tenant",
+    "classification": {
+      "document_type": "INVOICE",
+      "domain": "FINANCE",
+      "sub_type": null,
+      "confidence": 0.96,
+      "language": "en",
+      "language_confidence": 0.85
+    },
+    "quality": {
+      "ocr_confidence": 1.0,
+      "noise_reduction_percentage": 0.0,
+      "factual_consistency_score": 1.0,
+      "content_preservation_score": 1.0,
+      "composite_confidence_score": 0.99,
+      "validation_status": "PASSED"
+    },
+    "pii": {
+      "has_pii": false,
+      "detected_types": [],
+      "redacted_count": 0,
+      "details": []
+    },
+    "keywords": [
+      "global cloud systems pvt ltd",
+      "cloud infrastructure deployment",
+      "apex data corp",
+      "tax invoice",
+      "invoice number",
+      "microservices orchestration",
+      "date",
+      "november",
+      "vendor",
+      "client"
+    ],
+    "topics": [
+      "Accounts Payable & Billing",
+      "Software & Engineering Architecture",
+      "Taxation & Compliance"
+    ],
+    "summary": "TAX INVOICE\nInvoice Number: INV-2026-999\nDate: 15 November 2026\nVendor: Global Cloud Systems Pvt Ltd\nClient / Bill To: Apex Data Corp\nGSTIN: 36AABCU9603R1ZN\nTotal Amount: 245000.00 INR\nScope: Cloud infrastructure deployment and microservices orchestration.",
+    "executive_bullets": [
+      "TAX INVOICE\nInvoice Number: INV-2026-999\nDate: 15 November 2026\nVendor: Global Cloud Systems Pvt Ltd\nClient / Bill To: Apex Data Corp\nGSTIN: 36AABCU9603R1ZN\nTotal Amount: 245000.00 INR\nScope: Cloud infrastructure deployment and microservices orchestration."
+    ]
+  },
+  "quality": {
+    "ocr_confidence": 1.0,
+    "noise_reduction_percentage": 0.0,
+    "factual_consistency_score": 1.0,
+    "content_preservation_score": 1.0,
+    "composite_confidence_score": 0.99,
+    "validation_status": "PASSED",
+    "quality_status": "PASSED",
+    "metrics": {
+      "factual_consistency_score": 1.0,
+      "classification_confidence": 0.96,
+      "entity_grounding_score": 1.0,
+      "relationship_grounding_score": 0.92,
+      "summary_grounding_score": 0.95,
+      "noise_reduction_ratio": 0.0
+    },
+    "checks": {
+      "input_integrity": true,
+      "entity_evidence": true,
+      "relationship_evidence": true,
+      "domain_invariants": true
+    },
+    "requires_review": false,
+    "warnings": []
+  },
+  "pii": {
+    "has_pii": false,
+    "detected_types": [],
+    "redacted_count": 0,
+    "details": []
+  },
+  "processing_duration_ms": 23.44,
+  "keywords": [
+    "global cloud systems pvt ltd",
+    "cloud infrastructure deployment",
+    "apex data corp",
+    "tax invoice",
+    "invoice number",
+    "microservices orchestration",
+    "date",
+    "november",
+    "vendor",
+    "client"
+  ],
+  "summary": "TAX INVOICE\nInvoice Number: INV-2026-999\nDate: 15 November 2026\nVendor: Global Cloud Systems Pvt Ltd\nClient / Bill To: Apex Data Corp\nGSTIN: 36AABCU9603R1ZN\nTotal Amount: 245000.00 INR\nScope: Cloud infrastructure deployment and microservices orchestration."
+}

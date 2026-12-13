@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Agent RAG | Workspace Access & Authentication</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              900: '#134e4a',
+            },
+            dark: {
+              800: '#1e293b',
+              850: '#172033',
+              900: '#0f172a',
+              950: '#080d1a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    code, pre {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="bg-dark-950 text-slate-100 min-h-screen flex flex-col justify-center items-center p-4 relative overflow-x-hidden selection:bg-brand-500 selection:text-white">
+
+  <!-- Background Ambient Glow Gradients -->
+  <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[360px] bg-gradient-to-tr from-brand-600/20 to-indigo-600/20 blur-[130px] rounded-full pointer-events-none -z-10"></div>
+  <div class="absolute bottom-10 right-10 w-[300px] h-[300px] bg-brand-500/10 blur-[100px] rounded-full pointer-events-none -z-10"></div>
+
+  <!-- Main Auth Card Container -->
+  <div class="w-full max-w-md my-8">
+
+    <!-- Brand Header -->
+    <div class="text-center mb-8 space-y-2">
+      <div class="inline-flex items-center justify-center h-14 w-14 rounded-2xl bg-gradient-to-tr from-brand-600 to-indigo-600 shadow-xl shadow-brand-500/25 mb-2">
+        <i data-lucide="bot" class="h-8 w-8 text-white"></i>
+      </div>
+      <h1 class="text-2xl font-black tracking-tight text-white flex items-center justify-center space-x-2">
+        <span>Multi-Agent RAG</span>
+        <span class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-brand-500/20 text-brand-400 border border-brand-500/30">v1.0</span>
+      </h1>
+      <p class="text-xs text-slate-400">Collaborative Agent Ingestion & Retrieval Intelligence</p>
+    </div>
+
+    <!-- Auth Card -->
+    <div class="bg-dark-900/90 backdrop-blur-xl border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+      
+      <!-- Top Accent Line -->
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-500 via-indigo-500 to-brand-400"></div>
+
+      <!-- Tab Switcher: Sign In vs Sign Up -->
+      <div class="flex p-1 bg-dark-950 border border-slate-800/80 rounded-2xl mb-6">
+        <button id="tabBtnSignIn" onclick="switchAuthTab('login')" class="flex-1 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-2 bg-brand-600 text-white shadow-md">
+          <i data-lucide="log-in" class="h-4 w-4"></i>
+          <span>Sign In</span>
+        </button>
+        <button id="tabBtnSignUp" onclick="switchAuthTab('signup')" class="flex-1 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-2 text-slate-400 hover:text-white">
+          <i data-lucide="user-plus" class="h-4 w-4"></i>
+          <span>Create Account</span>
+        </button>
+      </div>
+
+      <!-- Status / Alert Box -->
+      <div id="alertBox" class="hidden mb-5 p-3.5 rounded-xl text-xs font-medium border flex items-start space-x-2.5">
+        <i id="alertIcon" data-lucide="alert-circle" class="h-4 w-4 mt-0.5 flex-shrink-0"></i>
+        <div id="alertMsg" class="flex-1"></div>
+      </div>
+
+      <!-- ============================================================= -->
+      <!-- TAB 1: SIGN IN FORM                                            -->
+      <!-- ============================================================= -->
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        
+        <!-- Identifier (Username or Email) -->
+        <div class="space-y-1.5">
+          <label class="block text-xs font-semibold text-slate-300">Username or Email</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+              <i data-lucide="user" class="h-4 w-4"></i>
+            </div>
+            <input type="text" id="loginIdentifier" required placeholder="admin or user@domain.com"
+                   class="w-full bg-dark-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition" />
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-semibold text-slate-300">Password</label>
+            <a href="javascript:void(0)" onclick="showHintAlert()" class="text-[11px] text-brand-400 hover:underline">Forgot password?</a>
+          </div>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+              <i data-lucide="lock" class="h-4 w-4"></i>
+            </div>
+            <input type="password" id="loginPassword" required placeholder="••••••••••••"
+                   class="w-full bg-dark-950 border border-slate-800 rounded-xl pl-10 pr-10 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition" />
+            <button type="button" onclick="togglePasswordVisibility('loginPassword', 'loginEyeIcon')" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 hover:text-slate-300">
+              <i id="loginEyeIcon" data-lucide="eye" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Remember Me Checkbox -->
+        <div class="flex items-center justify-between text-xs pt-1">
+          <label class="flex items-center space-x-2 text-slate-400 cursor-pointer">
+            <input type="checkbox" id="rememberMe" checked class="rounded border-slate-700 bg-dark-950 text-brand-500 focus:ring-0 focus:ring-offset-0" />
+            <span>Remember session for 24h</span>
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="loginSubmitBtn" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-500 active:scale-[0.99] font-bold text-xs text-white shadow-lg shadow-brand-500/20 transition flex items-center justify-center space-x-2">
+          <span id="loginBtnText">Sign In to Workspace</span>
+          <i id="loginBtnIcon" data-lucide="arrow-right" class="h-4 w-4"></i>
+        </button>
+
+        <!-- 1-Click Demo Accounts Quick-Fill -->
+        <div class="pt-4 border-t border-slate-800/80 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold tracking-wider text-slate-400 uppercase">1-Click Test Accounts:</span>
+            <span class="text-[10px] text-emerald-400 font-medium">SQLite DB</span>
+          </div>
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" onclick="fillAndLogin('admin', 'admin123')" class="py-2 px-1.5 rounded-xl bg-dark-950 hover:bg-dark-850 border border-slate-800 hover:border-amber-500/50 text-[11px] font-semibold text-slate-200 text-center transition flex flex-col items-center space-y-0.5">
+              <span class="text-amber-400 font-bold">Admin</span>
+              <span class="text-[9px] text-slate-500 truncate w-full">admin123</span>
+            </button>
+            <button type="button" onclick="fillAndLogin('charan', '123456')" class="py-2 px-1.5 rounded-xl bg-dark-950 hover:bg-dark-850 border border-slate-800 hover:border-brand-500/50 text-[11px] font-semibold text-slate-200 text-center transition flex flex-col items-center space-y-0.5 ring-1 ring-brand-500/30">
+              <span class="text-brand-400 font-bold">Charan</span>
+              <span class="text-[9px] text-slate-400 truncate w-full">123456</span>
+            </button>
+            <button type="button" onclick="fillAndLogin('demo_user', 'demo123')" class="py-2 px-1.5 rounded-xl bg-dark-950 hover:bg-dark-850 border border-slate-800 hover:border-emerald-500/50 text-[11px] font-semibold text-slate-200 text-center transition flex flex-col items-center space-y-0.5">
+              <span class="text-emerald-400 font-bold">Analyst</span>
+              <span class="text-[9px] text-slate-500 truncate w-full">demo123</span>
+            </button>
+            <button type="button" onclick="fillAndLogin('legal_reviewer', 'legal123')" class="py-2 px-1.5 rounded-xl bg-dark-950 hover:bg-dark-850 border border-slate-800 hover:border-indigo-500/50 text-[11px] font-semibold text-slate-200 text-center transition flex flex-col items-center space-y-0.5">
+              <span class="text-indigo-400 font-bold">Legal</span>
+              <span class="text-[9px] text-slate-500 truncate w-full">legal123</span>
+            </button>
+          </div>
+        </div>
+
+      </form>
+
+      <!-- ============================================================= -->
+      <!-- TAB 2: SIGN UP / REGISTRATION FORM                            -->
+      <!-- ============================================================= -->
+      <form id="signupForm" onsubmit="handleSignupSubmit(event)" class="hidden space-y-3.5">
+        
+        <!-- Full Name -->
+        <div class="space-y-1">
+          <label class="block text-xs font-semibold text-slate-300">Full Name</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+              <i data-lucide="badge-check" class="h-4 w-4"></i>
+            </div>
+            <input type="text" id="signupFullName" placeholder="Alex Morgan"
+                   class="w-full bg-dark-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition" />
+          </div>
+        </div>
+
+        <!-- Username & Email (Grid) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label class="block text-xs font-semibold text-slate-300">Username *</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                <i data-lucide="at-sign" class="h-4 w-4"></i>
+              </div>
+              <input type="text" id="signupUsername" required placeholder="alexm"
+                     class="w-full bg-dark-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition" />
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="block text-xs font-semibold text-slate-300">Email Address *</label>
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+                <i data-lucide="mail" class="h-4 w-4"></i>
+              </div>
+              <input type="email" id="signupEmail" required placeholder="alex@company.com"
+                     class="w-full bg-dark-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="space-y-1">
+          <label class="block text-xs font-semibold text-slate-300">Password (min 6 characters) *</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+              <i data-lucide="lock" class="h-4 w-4"></i>
+            </div>
+            <input type="password" id="signupPassword" required minlength="6" placeholder="Create a strong password"
+                   class="w-full bg-dark-950 border border-slate-800 rounded-xl pl-10 pr-10 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition" />
+            <button type="button" onclick="togglePasswordVisibility('signupPassword', 'signupEyeIcon')" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 hover:text-slate-300">
+              <i id="signupEyeIcon" data-lucide="eye" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Workspace / Tenant Selector -->
+        <div class="space-y-1">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-semibold text-slate-300">Workspace / Tenant ID</label>
+            <span class="text-[10px] text-slate-500">Multi-tenant isolation</span>
+          </div>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+              <i data-lucide="building-2" class="h-4 w-4"></i>
+            </div>
+            <input type="text" id="signupTenantId" value="default_tenant" placeholder="default_tenant or legal_ops"
+                   class="w-full bg-dark-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 transition" />
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="signupSubmitBtn" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 active:scale-[0.99] font-bold text-xs text-white shadow-lg shadow-brand-500/20 transition flex items-center justify-center space-x-2 mt-4">
+          <span id="signupBtnText">Create Workspace Account</span>
+          <i id="signupBtnIcon" data-lucide="check" class="h-4 w-4"></i>
+        </button>
+
+      </form>
+
+      <!-- Live Database Status Verification Card -->
+      <div id="dbStatusBanner" class="mt-5 p-3 rounded-2xl bg-dark-950 border border-slate-800 text-xs space-y-1.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-1.5 text-slate-300 font-semibold">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Authentication Database:</span>
+          </div>
+          <span id="dbTableBadge" class="text-[10px] font-mono text-emerald-400 px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30">SQLite: users table</span>
+        </div>
+        <p class="text-[11px] text-slate-400 font-mono">Location: <span class="text-slate-200">storage_data/ingestion.db</span></p>
+        <div class="pt-1 border-t border-slate-800/60">
+          <span class="text-[10px] text-slate-400 uppercase font-semibold">Verified Registered Accounts in DB:</span>
+          <div id="dbAccountsList" class="flex flex-wrap gap-1.5 pt-1.5">
+            <span class="text-[10px] text-slate-500">Querying database users...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guest Continue Footer -->
+      <div class="mt-5 pt-4 border-t border-slate-800/80 text-center">
+        <a href="/" class="text-xs text-slate-400 hover:text-brand-400 font-medium transition inline-flex items-center space-x-1.5">
+          <span>Continue as Guest to UI & Chat</span>
+          <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Security & Architecture Badge -->
+    <div class="mt-6 text-center text-xs text-slate-500 space-y-1">
+      <div class="flex items-center justify-center space-x-3 text-[11px]">
+        <span class="flex items-center space-x-1"><i data-lucide="shield-check" class="h-3.5 w-3.5 text-emerald-400"></i><span>Bcrypt & HS256 JWT</span></span>
+        <span>•</span>
+        <span class="flex items-center space-x-1"><i data-lucide="layers" class="h-3.5 w-3.5 text-brand-400"></i><span>Multi-Tenant DB</span></span>
+        <span>•</span>
+        <span class="flex items-center space-x-1"><i data-lucide="sparkles" class="h-3.5 w-3.5 text-indigo-400"></i><span>Agent Mesh</span></span>
+      </div>
+      <p class="text-[10px] text-slate-600">Enterprise Multi-Agent Retrieval Augmented Generation Platform</p>
+    </div>
+
+  </div>
+
+  <script>
+    // Initialize Lucide icons
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      loadDbStatus();
+
+      // Check query parameter for tab selection
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("tab") === "signup") {
+        switchAuthTab("signup");
+      }
+
+      // If user is already logged in, show notification banner
+      const existingToken = localStorage.getItem("auth_token");
+      const existingUser = localStorage.getItem("auth_user");
+      if (existingToken && existingUser) {
+        try {
+          const user = JSON.parse(existingUser);
+          showAlert("info", `Already signed in as <strong>${escapeHtml(user.username)}</strong> (${user.tenant_id}). <a href="/" class="underline font-bold text-brand-300 ml-1">Go to Workspace &rarr;</a>`);
+        } catch (e) {}
+      }
+    });
+
+    async function loadDbStatus() {
+      try {
+        const resp = await fetch("/api/v1/auth/db-status");
+        if (!resp.ok) return;
+        const data = await resp.json();
+
+        const badge = document.getElementById("dbTableBadge");
+        if (badge) {
+          badge.innerText = `SQLite: ${data.total_users_in_db} accounts in DB`;
+        }
+
+        const listEl = document.getElementById("dbAccountsList");
+        if (listEl && data.accounts) {
+          listEl.innerHTML = data.accounts.map(acc => {
+            let defaultPwd = 'password123';
+            if (acc.username === 'charan') defaultPwd = '123456';
+            else if (acc.username === 'admin') defaultPwd = 'admin123';
+            else if (acc.username === 'demo_user') defaultPwd = 'demo123';
+            else if (acc.username === 'legal_reviewer') defaultPwd = 'legal123';
+
+            return `
+              <button type="button" onclick="fillAndLogin('${escapeHtml(acc.username)}', '${defaultPwd}')" 
+                      class="px-2 py-0.5 rounded-lg bg-dark-900 hover:bg-dark-800 border border-slate-700/80 hover:border-brand-500/60 text-slate-300 hover:text-white transition flex items-center space-x-1.5 text-[10px] font-mono group" 
+                      title="Click to instant-login with this DB account">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 group-hover:scale-125 transition"></span>
+                <span class="font-bold text-white">${escapeHtml(acc.username)}</span>
+                <span class="text-slate-500 text-[9px]">(${acc.role})</span>
+              </button>
+            `;
+          }).join('');
+        }
+      } catch (err) {
+        console.error("Failed loading DB status:", err);
+      }
+    }
+
+    function escapeHtml(text) {
+      if (!text) return "";
+      return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function switchAuthTab(tab) {
+      const tabBtnSignIn = document.getElementById("tabBtnSignIn");
+      const tabBtnSignUp = document.getElementById("tabBtnSignUp");
+      const loginForm = document.getElementById("loginForm");
+      const signupForm = document.getElementById("signupForm");
+      const alertBox = document.getElementById("alertBox");
+
+      alertBox.classList.add("hidden");
+
+      if (tab === "login") {
+        tabBtnSignIn.className = "flex-1 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-2 bg-brand-600 text-white shadow-md";
+        tabBtnSignUp.className = "flex-1 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-2 text-slate-400 hover:text-white";
+        loginForm.classList.remove("hidden");
+        signupForm.classList.add("hidden");
+        history.replaceState(null, "", "/login");
+      } else {
+        tabBtnSignUp.className = "flex-1 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-2 bg-brand-600 text-white shadow-md";
+        tabBtnSignIn.className = "flex-1 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center space-x-2 text-slate-400 hover:text-white";
+        signupForm.classList.remove("hidden");
+        loginForm.classList.add("hidden");
+        history.replaceState(null, "", "/signup");
+      }
+      lucide.createIcons();
+    }
+
+    function togglePasswordVisibility(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (input.type === "password") {
+        input.type = "text";
+        icon.setAttribute("data-lucide", "eye-off");
+      } else {
+        input.type = "password";
+        icon.setAttribute("data-lucide", "eye");
+      }
+      lucide.createIcons();
+    }
+
+    function showAlert(type, html) {
+      const alertBox = document.getElementById("alertBox");
+      const alertMsg = document.getElementById("alertMsg");
+      const alertIcon = document.getElementById("alertIcon");
+
+      alertMsg.innerHTML = html;
+      alertBox.className = "mb-5 p-3.5 rounded-xl text-xs font-medium border flex items-start space-x-2.5 ";
+
+      if (type === "error") {
+        alertBox.classList.add("bg-rose-500/10", "border-rose-500/30", "text-rose-300");
+        alertIcon.setAttribute("data-lucide", "alert-circle");
+      } else if (type === "success") {
+        alertBox.classList.add("bg-emerald-500/10", "border-emerald-500/30", "text-emerald-300");
+        alertIcon.setAttribute("data-lucide", "check-circle");
+      } else {
+        alertBox.classList.add("bg-brand-500/10", "border-brand-500/30", "text-brand-300");
+        alertIcon.setAttribute("data-lucide", "info");
+      }
+      alertBox.classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function showHintAlert() {
+      showAlert("info", "Use the 1-click demo accounts below (e.g. <code>admin / admin123</code>) or register a new workspace account.");
+    }
+
+    async function handleLoginSubmit(event) {
+      event.preventDefault();
+      const identifier = document.getElementById("loginIdentifier").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const submitBtn = document.getElementById("loginSubmitBtn");
+      const btnText = document.getElementById("loginBtnText");
+
+      if (!identifier || !password) {
+        showAlert("error", "Please provide both username/email and password.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      btnText.innerText = "Authenticating...";
+
+      try {
+        const resp = await fetch("/api/v1/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username_or_email: identifier,
+            password: password,
+          }),
+        });
+
+        const responseText = await resp.text();
+        let data = {};
+        try {
+          data = JSON.parse(responseText);
+        } catch (e) {
+          throw new Error(`Server error (${resp.status}): ${responseText || resp.statusText}`);
+        }
+
+        if (!resp.ok) {
+          throw new Error(data.detail || "Authentication failed.");
+        }
+
+        // Store tokens and profile in localStorage
+        localStorage.setItem("auth_token", data.access_token);
+        localStorage.setItem("auth_user", JSON.stringify(data.user));
+        localStorage.setItem("auth_tenant", data.user.tenant_id);
+
+        showAlert("success", `Welcome back, <strong>${escapeHtml(data.user.full_name || data.user.username)}</strong>! Redirecting to workspace...`);
+
+        setTimeout(() => {
+          window.location.href = "/";
+        }, 800);
+
+      } catch (err) {
+        showAlert("error", err.message || "Invalid credentials. Please try again.");
+      } finally {
+        submitBtn.disabled = false;
+        btnText.innerText = "Sign In to Workspace";
+      }
+    }
+
+    async function handleSignupSubmit(event) {
+      event.preventDefault();
+      const fullName = document.getElementById("signupFullName").value.trim();
+      const username = document.getElementById("signupUsername").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      const password = document.getElementById("signupPassword").value;
+      const tenantId = document.getElementById("signupTenantId").value.trim() || "default_tenant";
+      const submitBtn = document.getElementById("signupSubmitBtn");
+      const btnText = document.getElementById("signupBtnText");
+
+      if (!username || !email || !password) {
+        showAlert("error", "Username, email, and password are required.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      btnText.innerText = "Creating Account...";
+
+      try {
+        const resp = await fetch("/api/v1/auth/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            full_name: fullName,
+            username: username,
+            email: email,
+            password: password,
+            tenant_id: tenantId,
+          }),
+        });
+
+        const responseText = await resp.text();
+        let data = {};
+        try {
+          data = JSON.parse(responseText);
+        } catch (e) {
+          throw new Error(`Server error (${resp.status}): ${responseText || resp.statusText}`);
+        }
+
+        if (!resp.ok) {
+          throw new Error(data.detail || "Account creation failed.");
+        }
+
+        // Store credentials
+        localStorage.setItem("auth_token", data.access_token);
+        localStorage.setItem("auth_user", JSON.stringify(data.user));
+        localStorage.setItem("auth_tenant", data.user.tenant_id);
+
+        showAlert("success", `Account created! Welcome, <strong>${escapeHtml(data.user.full_name || data.user.username)}</strong>! Launching workspace...`);
+
+        setTimeout(() => {
+          window.location.href = "/";
+        }, 800);
+
+      } catch (err) {
+        showAlert("error", err.message || "Failed to create account. Please check your inputs.");
+      } finally {
+        submitBtn.disabled = false;
+        btnText.innerText = "Create Workspace Account";
+      }
+    }
+
+    function fillAndLogin(username, password) {
+      switchAuthTab("login");
+      document.getElementById("loginIdentifier").value = username;
+      document.getElementById("loginPassword").value = password;
+      document.getElementById("loginSubmitBtn").click();
+    }
+  </script>
+</body>
+</html>
+

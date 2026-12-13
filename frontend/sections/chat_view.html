@@ -1,0 +1,43 @@
+<!-- MULTI-AGENT CHAT VIEW (TAB 5) -->
+<div id="tabContent-chat" class="tab-content-pane hidden space-y-6">
+  
+  <div class="bg-dark-900 border border-slate-800 rounded-2xl shadow-xl flex flex-col h-[650px] overflow-hidden">
+    
+    <!-- Chat Header -->
+    <div class="p-4 border-b border-slate-800 flex items-center justify-between bg-dark-950/60">
+      <div class="flex items-center space-x-3">
+        <div class="h-9 w-9 rounded-xl bg-gradient-to-tr from-teal-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-teal-500/20">
+          <i data-lucide="bot" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-xs font-bold text-white">Multi-Agent RAG Assistant</h3>
+          <p class="text-[10px] text-slate-400">Collaborative intelligence connected to ingested documents & manifests</p>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-2">
+        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-teal-500/10 text-teal-400 border border-teal-500/30">Grounded Reasoning</span>
+      </div>
+    </div>
+
+    <!-- Chat Messages Scroll Area -->
+    <div id="chatMessagesArea" class="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar bg-dark-950/30">
+      <!-- Populated dynamically by ChatAssistantComponent -->
+    </div>
+
+    <!-- Chat Input Form -->
+    <div class="p-3 border-t border-slate-800 bg-dark-950/80">
+      <form onsubmit="event.preventDefault(); window.sendChatMessage();" class="flex items-center space-x-2">
+        <input type="text" id="chatInputBox" placeholder="Ask a question about your documents, schemas, or agent orchestration..."
+          class="flex-1 bg-dark-900 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-500 transition font-sans" />
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs transition flex items-center space-x-1.5 shadow-lg shadow-teal-500/20">
+          <span>Send</span>
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+</div>
+

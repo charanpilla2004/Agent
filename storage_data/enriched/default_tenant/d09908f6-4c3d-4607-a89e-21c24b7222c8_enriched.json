@@ -1,0 +1,3019 @@
+{
+  "document_id": "d09908f6-4c3d-4607-a89e-21c24b7222c8",
+  "tenant_id": "default_tenant",
+  "status": "COMPLETED",
+  "contract_version": "2.0.0",
+  "cleaned_content": {
+    "text": "VC READINESS ASSESSMENT\nDatabricks\nOverall score: 88/100 \u00b7 Confidence: Low \u00b7 31/10/2026\nDatabricks is a category-defining late-stage enterprise software company. It possesses massive scale and a strong competitive moat. The assessment reflects its\nmaturity, though it highlights the need for rigorous financial transparency typical of pre-IPO or late-stage private equity diligence.\nReadiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvidence: Provided company profile\nMarket & Wedge: 20/20\nWhat helped: Massive TAM ($200B); Clear 'Why Now' tied to AI agents\nWhat reduced: None identified\nEvidence: Market size estimate; Competitive landscape\nTraction & Business Performance: 23/25\nWhat helped: $7B ARR; 80% growth rate\nWhat reduced: Missing specific customer count and retention metrics\nEvidence: Revenue data\nDefensibility & Moat: 14/15\nWhat helped: Multi-cloud lakehouse architecture; Unity Catalog governance\nWhat reduced: Intense competition from hyperscalers\nEvidence: Product architecture description\nFinancial Health & Governance: 9/15\nWhat helped: Legally incorporated; IP assigned\nWhat reduced: Missing burn rate, cash on hand, and unit economics\nEvidence: Financial health section\nCalculated metrics\nImplied Monthly Run-Rate (MRR): $583,333,333 (Annual Revenue \u00f7 12)\nStrengths\nMassive Revenue Scale\nEvidence: $7B ARR\nDemonstrates undeniable product-market fit and enterprise-grade reliability.\nStrategic Positioning\nEvidence: Multi-cloud lakehouse architecture\nAvoids vendor lock-in, making the platform highly attractive to large enterprises.\nRisks to address\nLack of Unit Economic Transparency \u00b7 Medium priority\nEvidence: CAC, LTV, and Gross Margin missing\nInvestors need to know if the cost to acquire customers is sustainable at scale.\nSuggested action: Prepare a detailed cohort analysis and unit economic breakdown.\n31/10/2026, 12:09 AI VC Readiness & Fundraising Intelligence Agent\nVC READINESS ASSESSMENT\nDatabricks\nOverall score: 88/100 \u00b7 Confidence: Low \u00b7 31/10/2026\nDatabricks is a category-defining late-stage enterprise software company. It possesses massive scale and a strong competitive moat. The assessment reflects its\nmaturity, though it highlights the need for rigorous financial transparency typical of pre-IPO or late-stage private equity diligence.\nReadiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvidence: Provided company profile\nMarket & Wedge: 20/20\nWhat helped: Massive TAM ($200B); Clear 'Why Now' tied to AI agents\nWhat reduced: None identified\nEvidence: Market size estimate; Competitive landscape\nTraction & Business Performance: 23/25\nWhat helped: $7B ARR; 80% growth rate\nWhat reduced: Missing specific customer count and retention metrics\nEvidence: Revenue data\nDefensibility & Moat: 14/15\nWhat helped: Multi-cloud lakehouse architecture; Unity Catalog governance\nWhat reduced: Intense competition from hyperscalers\nEvidence: Product architecture description\nFinancial Health & Governance: 9/15\nWhat helped: Legally incorporated; IP assigned\nWhat reduced: Missing burn rate, cash on hand, and unit economics\nEvidence: Financial health section\nCalculated metrics\nImplied Monthly Run-Rate (MRR): $583,333,333 (Annual Revenue \u00f7 12)\nStrengths\nMassive Revenue Scale\nEvidence: $7B ARR\nDemonstrates undeniable product-market fit and enterprise-grade reliability.\nStrategic Positioning\nEvidence: Multi-cloud lakehouse architecture\nAvoids vendor lock-in, making the platform highly attractive to large enterprises.\nRisks to address\nLack of Unit Economic Transparency \u00b7 Medium priority\nEvidence: CAC, LTV, and Gross Margin missing\nInvestors need to know if the cost to acquire customers is sustainable at scale.\nSuggested action: Prepare a detailed cohort analysis and unit economic breakdown.\nlocalhost:3000 1/3\n\nBiggest investor concern\nCompetitive Pressure from Hyperscalers\nMicrosoft, AWS, and Google are direct competitors\nHow does Databricks maintain pricing power and market share when cloud providers bundle their own data/AI tools?\nEvidence that would help: Provide data on multi-cloud adoption rates and customer stickiness (retention/churn).\nPriority improvements\n1. Formalize Financial Reporting\nWhy: Essential for late-stage institutional investors.\nHow: Compile a data room with audited financials, burn rates, and unit economics.\nProduce: Financial Data Room\n2. Document Customer Retention\nWhy: Proves the 'stickiness' of the platform.\nHow: Calculate Net Revenue Retention (NRR) and Gross Retention.\nProduce: Retention Report\n30 / 60 / 90 day roadmap\n30 days\n- ()\n- ()\n60 days\n- ()\n- ()\n90 days\n- ()\n- ()\nPitch deck readiness\nNeeds to focus on the transition from a data platform to an AI-agent infrastructure provider.\nMarket - Strong: TAM is well-defined.\nFinancials - Needs Work: Must include unit economics and burn metrics.\nDue diligence readiness\nModerate; requires more granular operational data.\nAudited Financials - Pending: Required for late-stage.\nCap Table - Pending: Must be clean and documented.\nInformation gaps\nPaying Customer Count: Validates customer adoption and market demand. How to obtain: Gather documented records before opening investor diligence.\nCash on Hand: Essential for calculating runway and insolvency risk. How to obtain: Gather documented records before opening investor diligence.\nMonthly Burn Rate: Essential for calculating how long current capital lasts. How to obtain: Gather documented records before opening investor diligence.\nCAC (Customer Acquisition Cost): Important for understanding sales efficiency and scale viability. How to obtain: Gather documented records before opening\ninvestor diligence.\nLTV (Customer Lifetime Value): Measures unit profitability and long-term customer worth. How to obtain: Gather documented records before opening investor\ndiligence.\nCustomer Retention & Churn Rate: Top metric VCs investigate to verify product-market fit. How to obtain: Gather documented records before opening investor\ndiligence.\nTarget raise and use of funds: Tie the fundraising ask to specific milestones. How to obtain: Gather documented records before opening investor diligence.\n31/10/2026, 12:09 AI VC Readiness & Fundraising Intelligence Agent\nBiggest investor concern\nCompetitive Pressure from Hyperscalers\nMicrosoft, AWS, and Google are direct competitors\nHow does Databricks maintain pricing power and market share when cloud providers bundle their own data/AI tools?\nEvidence that would help: Provide data on multi-cloud adoption rates and customer stickiness (retention/churn).\nPriority improvements\n1. Formalize Financial Reporting\nWhy: Essential for late-stage institutional investors.\nHow: Compile a data room with audited financials, burn rates, and unit economics.\nProduce: Financial Data Room\n2. Document Customer Retention\nWhy: Proves the 'stickiness' of the platform.\nHow: Calculate Net Revenue Retention (NRR) and Gross Retention.\nProduce: Retention Report\n30 / 60 / 90 day roadmap\n30 days\n- ()\n- ()\n60 days\n- ()\n- ()\n90 days\n- ()\n- ()\nPitch deck readiness\nNeeds to focus on the transition from a data platform to an AI-agent infrastructure provider.\nMarket - Strong: TAM is well-defined.\nFinancials - Needs Work: Must include unit economics and burn metrics.\nDue diligence readiness\nModerate; requires more granular operational data.\nAudited Financials - Pending: Required for late-stage.\nCap Table - Pending: Must be clean and documented.\nInformation gaps\nPaying Customer Count: Validates customer adoption and market demand. How to obtain: Gather documented records before opening investor diligence.\nCash on Hand: Essential for calculating runway and insolvency risk. How to obtain: Gather documented records before opening investor diligence.\nMonthly Burn Rate: Essential for calculating how long current capital lasts. How to obtain: Gather documented records before opening investor diligence.\nCAC (Customer Acquisition Cost): Important for understanding sales efficiency and scale viability. How to obtain: Gather documented records before opening\ninvestor diligence.\nLTV (Customer Lifetime Value): Measures unit profitability and long-term customer worth. How to obtain: Gather documented records before opening investor\ndiligence.\nCustomer Retention & Churn Rate: Top metric VCs investigate to verify product-market fit. How to obtain: Gather documented records before opening investor\ndiligence.\nTarget raise and use of funds: Tie the fundraising ask to specific milestones. How to obtain: Gather documented records before opening investor diligence.\nlocalhost:3000 2/3\n\nInvestor questions to prepare for\nCompetition: How do you differentiate against Microsoft Fabric?\nMicrosoft is a major partner and competitor.\nStrong approach: Focus on the 'Switzerland' strategy: neutrality and multi-cloud flexibility that hyperscalers cannot offer.\nInvestor profile fit\nLate-Stage Growth Equity\nMatches the scale and capital requirements of a $7B ARR company.\nStage: Series D+ \u00b7 Check size: $100M+\nSectors: Enterprise SaaS, Data Infrastructure\nGenerated by AI VC Readiness & Fundraising Intelligence Agent\n31/10/2026, 12:09 AI VC Readiness & Fundraising Intelligence Agent\nInvestor questions to prepare for\nCompetition: How do you differentiate against Microsoft Fabric?\nMicrosoft is a major partner and competitor.\nStrong approach: Focus on the 'Switzerland' strategy: neutrality and multi-cloud flexibility that hyperscalers cannot offer.\nInvestor profile fit\nLate-Stage Growth Equity\nMatches the scale and capital requirements of a $7B ARR company.\nStage: Series D+ \u00b7 Check size: $100M+\nSectors: Enterprise SaaS, Data Infrastructure\nGenerated by AI VC Readiness & Fundraising Intelligence Agent\nlocalhost:3000 3/3",
+    "page_count": 3,
+    "char_count": 9887,
+    "word_count": 1367,
+    "estimated_tokens": 2472,
+    "pages": [
+      {
+        "page_number": 1,
+        "text": "VC READINESS ASSESSMENT\nDatabricks\nOverall score: 88/100 \u00b7 Confidence: Low \u00b7 31/10/2026\nDatabricks is a category-defining late-stage enterprise software company. It possesses massive scale and a strong competitive moat. The assessment reflects its\nmaturity, though it highlights the need for rigorous financial transparency typical of pre-IPO or late-stage private equity diligence.\nReadiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvidence: Provided company profile\nMarket & Wedge: 20/20\nWhat helped: Massive TAM ($200B); Clear 'Why Now' tied to AI agents\nWhat reduced: None identified\nEvidence: Market size estimate; Competitive landscape\nTraction & Business Performance: 23/25\nWhat helped: $7B ARR; 80% growth rate\nWhat reduced: Missing specific customer count and retention metrics\nEvidence: Revenue data\nDefensibility & Moat: 14/15\nWhat helped: Multi-cloud lakehouse architecture; Unity Catalog governance\nWhat reduced: Intense competition from hyperscalers\nEvidence: Product architecture description\nFinancial Health & Governance: 9/15\nWhat helped: Legally incorporated; IP assigned\nWhat reduced: Missing burn rate, cash on hand, and unit economics\nEvidence: Financial health section\nCalculated metrics\nImplied Monthly Run-Rate (MRR): $583,333,333 (Annual Revenue \u00f7 12)\nStrengths\nMassive Revenue Scale\nEvidence: $7B ARR\nDemonstrates undeniable product-market fit and enterprise-grade reliability.\nStrategic Positioning\nEvidence: Multi-cloud lakehouse architecture\nAvoids vendor lock-in, making the platform highly attractive to large enterprises.\nRisks to address\nLack of Unit Economic Transparency \u00b7 Medium priority\nEvidence: CAC, LTV, and Gross Margin missing\nInvestors need to know if the cost to acquire customers is sustainable at scale.\nSuggested action: Prepare a detailed cohort analysis and unit economic breakdown.\n31/10/2026, 12:09 AI VC Readiness & Fundraising Intelligence Agent\nVC READINESS ASSESSMENT\nDatabricks\nOverall score: 88/100 \u00b7 Confidence: Low \u00b7 31/10/2026\nDatabricks is a category-defining late-stage enterprise software company. It possesses massive scale and a strong competitive moat. The assessment reflects its\nmaturity, though it highlights the need for rigorous financial transparency typical of pre-IPO or late-stage private equity diligence.\nReadiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvidence: Provided company profile\nMarket & Wedge: 20/20\nWhat helped: Massive TAM ($200B); Clear 'Why Now' tied to AI agents\nWhat reduced: None identified\nEvidence: Market size estimate; Competitive landscape\nTraction & Business Performance: 23/25\nWhat helped: $7B ARR; 80% growth rate\nWhat reduced: Missing specific customer count and retention metrics\nEvidence: Revenue data\nDefensibility & Moat: 14/15\nWhat helped: Multi-cloud lakehouse architecture; Unity Catalog governance\nWhat reduced: Intense competition from hyperscalers\nEvidence: Product architecture description\nFinancial Health & Governance: 9/15\nWhat helped: Legally incorporated; IP assigned\nWhat reduced: Missing burn rate, cash on hand, and unit economics\nEvidence: Financial health section\nCalculated metrics\nImplied Monthly Run-Rate (MRR): $583,333,333 (Annual Revenue \u00f7 12)\nStrengths\nMassive Revenue Scale\nEvidence: $7B ARR\nDemonstrates undeniable product-market fit and enterprise-grade reliability.\nStrategic Positioning\nEvidence: Multi-cloud lakehouse architecture\nAvoids vendor lock-in, making the platform highly attractive to large enterprises.\nRisks to address\nLack of Unit Economic Transparency \u00b7 Medium priority\nEvidence: CAC, LTV, and Gross Margin missing\nInvestors need to know if the cost to acquire customers is sustainable at scale.\nSuggested action: Prepare a detailed cohort analysis and unit economic breakdown.\nlocalhost:3000 1/3",
+        "char_count": 3999,
+        "word_count": 533
+      },
+      {
+        "page_number": 2,
+        "text": "Biggest investor concern\nCompetitive Pressure from Hyperscalers\nMicrosoft, AWS, and Google are direct competitors\nHow does Databricks maintain pricing power and market share when cloud providers bundle their own data/AI tools?\nEvidence that would help: Provide data on multi-cloud adoption rates and customer stickiness (retention/churn).\nPriority improvements\n1. Formalize Financial Reporting\nWhy: Essential for late-stage institutional investors.\nHow: Compile a data room with audited financials, burn rates, and unit economics.\nProduce: Financial Data Room\n2. Document Customer Retention\nWhy: Proves the 'stickiness' of the platform.\nHow: Calculate Net Revenue Retention (NRR) and Gross Retention.\nProduce: Retention Report\n30 / 60 / 90 day roadmap\n30 days\n- ()\n- ()\n60 days\n- ()\n- ()\n90 days\n- ()\n- ()\nPitch deck readiness\nNeeds to focus on the transition from a data platform to an AI-agent infrastructure provider.\nMarket - Strong: TAM is well-defined.\nFinancials - Needs Work: Must include unit economics and burn metrics.\nDue diligence readiness\nModerate; requires more granular operational data.\nAudited Financials - Pending: Required for late-stage.\nCap Table - Pending: Must be clean and documented.\nInformation gaps\nPaying Customer Count: Validates customer adoption and market demand. How to obtain: Gather documented records before opening investor diligence.\nCash on Hand: Essential for calculating runway and insolvency risk. How to obtain: Gather documented records before opening investor diligence.\nMonthly Burn Rate: Essential for calculating how long current capital lasts. How to obtain: Gather documented records before opening investor diligence.\nCAC (Customer Acquisition Cost): Important for understanding sales efficiency and scale viability. How to obtain: Gather documented records before opening\ninvestor diligence.\nLTV (Customer Lifetime Value): Measures unit profitability and long-term customer worth. How to obtain: Gather documented records before opening investor\ndiligence.\nCustomer Retention & Churn Rate: Top metric VCs investigate to verify product-market fit. How to obtain: Gather documented records before opening investor\ndiligence.\nTarget raise and use of funds: Tie the fundraising ask to specific milestones. How to obtain: Gather documented records before opening investor diligence.\n31/10/2026, 12:09 AI VC Readiness & Fundraising Intelligence Agent\nBiggest investor concern\nCompetitive Pressure from Hyperscalers\nMicrosoft, AWS, and Google are direct competitors\nHow does Databricks maintain pricing power and market share when cloud providers bundle their own data/AI tools?\nEvidence that would help: Provide data on multi-cloud adoption rates and customer stickiness (retention/churn).\nPriority improvements\n1. Formalize Financial Reporting\nWhy: Essential for late-stage institutional investors.\nHow: Compile a data room with audited financials, burn rates, and unit economics.\nProduce: Financial Data Room\n2. Document Customer Retention\nWhy: Proves the 'stickiness' of the platform.\nHow: Calculate Net Revenue Retention (NRR) and Gross Retention.\nProduce: Retention Report\n30 / 60 / 90 day roadmap\n30 days\n- ()\n- ()\n60 days\n- ()\n- ()\n90 days\n- ()\n- ()\nPitch deck readiness\nNeeds to focus on the transition from a data platform to an AI-agent infrastructure provider.\nMarket - Strong: TAM is well-defined.\nFinancials - Needs Work: Must include unit economics and burn metrics.\nDue diligence readiness\nModerate; requires more granular operational data.\nAudited Financials - Pending: Required for late-stage.\nCap Table - Pending: Must be clean and documented.\nInformation gaps\nPaying Customer Count: Validates customer adoption and market demand. How to obtain: Gather documented records before opening investor diligence.\nCash on Hand: Essential for calculating runway and insolvency risk. How to obtain: Gather documented records before opening investor diligence.\nMonthly Burn Rate: Essential for calculating how long current capital lasts. How to obtain: Gather documented records before opening investor diligence.\nCAC (Customer Acquisition Cost): Important for understanding sales efficiency and scale viability. How to obtain: Gather documented records before opening\ninvestor diligence.\nLTV (Customer Lifetime Value): Measures unit profitability and long-term customer worth. How to obtain: Gather documented records before opening investor\ndiligence.\nCustomer Retention & Churn Rate: Top metric VCs investigate to verify product-market fit. How to obtain: Gather documented records before opening investor\ndiligence.\nTarget raise and use of funds: Tie the fundraising ask to specific milestones. How to obtain: Gather documented records before opening investor diligence.\nlocalhost:3000 2/3",
+        "char_count": 4749,
+        "word_count": 677
+      },
+      {
+        "page_number": 3,
+        "text": "Investor questions to prepare for\nCompetition: How do you differentiate against Microsoft Fabric?\nMicrosoft is a major partner and competitor.\nStrong approach: Focus on the 'Switzerland' strategy: neutrality and multi-cloud flexibility that hyperscalers cannot offer.\nInvestor profile fit\nLate-Stage Growth Equity\nMatches the scale and capital requirements of a $7B ARR company.\nStage: Series D+ \u00b7 Check size: $100M+\nSectors: Enterprise SaaS, Data Infrastructure\nGenerated by AI VC Readiness & Fundraising Intelligence Agent\n31/10/2026, 12:09 AI VC Readiness & Fundraising Intelligence Agent\nInvestor questions to prepare for\nCompetition: How do you differentiate against Microsoft Fabric?\nMicrosoft is a major partner and competitor.\nStrong approach: Focus on the 'Switzerland' strategy: neutrality and multi-cloud flexibility that hyperscalers cannot offer.\nInvestor profile fit\nLate-Stage Growth Equity\nMatches the scale and capital requirements of a $7B ARR company.\nStage: Series D+ \u00b7 Check size: $100M+\nSectors: Enterprise SaaS, Data Infrastructure\nGenerated by AI VC Readiness & Fundraising Intelligence Agent\nlocalhost:3000 3/3",
+        "char_count": 1135,
+        "word_count": 157
+      }
+    ]
+  },
+  "classification": {
+    "document_type": "FINANCIAL_REPORT",
+    "domain": "FINANCE",
+    "sub_type": null,
+    "confidence": 0.99,
+    "language": "en",
+    "language_confidence": 0.98
+  },
+  "entities": [
+    {
+      "text": "VC READINESS ASSESSMENT\nDatabricks\nOverall",
+      "type": "PERSON",
+      "normalized_value": "VC READINESS ASSESSMENT\nDatabricks\nOverall",
+      "page": 1,
+      "start_char": 0,
+      "end_char": 42,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "88/100",
+      "type": "MISC",
+      "normalized_value": "88/100",
+      "page": 1,
+      "start_char": 50,
+      "end_char": 56,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "31/10/2026",
+      "type": "DATE",
+      "normalized_value": "2026-10-31",
+      "page": 1,
+      "start_char": 77,
+      "end_char": 87,
+      "confidence": 0.94,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Readiness",
+      "type": "ORGANIZATION",
+      "normalized_value": "Readiness",
+      "page": 1,
+      "start_char": 383,
+      "end_char": 392,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Team & Execution",
+      "type": "ORGANIZATION",
+      "normalized_value": "Team & Execution",
+      "page": 1,
+      "start_char": 403,
+      "end_char": 419,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "22/25",
+      "type": "MISC",
+      "normalized_value": "22/25",
+      "page": 1,
+      "start_char": 421,
+      "end_char": 426,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Ali Ghodsi",
+      "type": "PERSON",
+      "normalized_value": "Ali Ghodsi",
+      "page": 1,
+      "start_char": 464,
+      "end_char": 474,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Strong",
+      "type": "LOCATION",
+      "normalized_value": "Strong",
+      "page": 1,
+      "start_char": 476,
+      "end_char": 482,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Market & Wedge",
+      "type": "ORGANIZATION",
+      "normalized_value": "Market & Wedge",
+      "page": 1,
+      "start_char": 593,
+      "end_char": 607,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "20/20",
+      "type": "MISC",
+      "normalized_value": "20/20",
+      "page": 1,
+      "start_char": 609,
+      "end_char": 614,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "$200",
+      "type": "MONEY",
+      "normalized_value": "200.00 USD",
+      "page": 1,
+      "start_char": 641,
+      "end_char": 645,
+      "confidence": 0.92,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "200B",
+      "type": "MONEY",
+      "normalized_value": "200.00 INR",
+      "page": 1,
+      "start_char": 642,
+      "end_char": 646,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "AI",
+      "type": "LOCATION",
+      "normalized_value": "AI",
+      "page": 1,
+      "start_char": 673,
+      "end_char": 675,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Traction & Business Performance",
+      "type": "ORGANIZATION",
+      "normalized_value": "Traction & Business Performance",
+      "page": 1,
+      "start_char": 767,
+      "end_char": 798,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "$7",
+      "type": "MONEY",
+      "normalized_value": "7.00 USD",
+      "page": 1,
+      "start_char": 819,
+      "end_char": 821,
+      "confidence": 0.92,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "7B",
+      "type": "MONEY",
+      "normalized_value": "7.00 INR",
+      "page": 1,
+      "start_char": 820,
+      "end_char": 822,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "ARR",
+      "type": "ORGANIZATION",
+      "normalized_value": "ARR",
+      "page": 1,
+      "start_char": 823,
+      "end_char": 826,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "80%",
+      "type": "PERCENT",
+      "normalized_value": "80%",
+      "page": 1,
+      "start_char": 828,
+      "end_char": 831,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Defensibility & Moat",
+      "type": "ORGANIZATION",
+      "normalized_value": "Defensibility & Moat",
+      "page": 1,
+      "start_char": 935,
+      "end_char": 955,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "14/15",
+      "type": "MISC",
+      "normalized_value": "14/15",
+      "page": 1,
+      "start_char": 957,
+      "end_char": 962,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Financial Health & Governance",
+      "type": "ORGANIZATION",
+      "normalized_value": "Financial Health & Governance",
+      "page": 1,
+      "start_char": 1132,
+      "end_char": 1161,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "9/15",
+      "type": "MISC",
+      "normalized_value": "9/15",
+      "page": 1,
+      "start_char": 1163,
+      "end_char": 1167,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "IP",
+      "type": "ORGANIZATION",
+      "normalized_value": "IP",
+      "page": 1,
+      "start_char": 1203,
+      "end_char": 1205,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Implied Monthly Run-Rate",
+      "type": "ORGANIZATION",
+      "normalized_value": "Implied Monthly Run-Rate",
+      "page": 1,
+      "start_char": 1335,
+      "end_char": 1359,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "$583,333,333",
+      "type": "MONEY",
+      "normalized_value": "583333333.00 USD",
+      "page": 1,
+      "start_char": 1367,
+      "end_char": 1379,
+      "confidence": 0.92,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Annual",
+      "type": "DATE",
+      "normalized_value": "Annual",
+      "page": 1,
+      "start_char": 1381,
+      "end_char": 1387,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "12",
+      "type": "MISC",
+      "normalized_value": "12",
+      "page": 1,
+      "start_char": 1398,
+      "end_char": 1400,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Strengths\nMassive Revenue Scale\nEvidence",
+      "type": "ORGANIZATION",
+      "normalized_value": "Strengths Massive Revenue Scale Evidence",
+      "page": 1,
+      "start_char": 1402,
+      "end_char": 1442,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "$7",
+      "type": "MONEY",
+      "normalized_value": "7.00 USD",
+      "page": 1,
+      "start_char": 1444,
+      "end_char": 1446,
+      "confidence": 0.92,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "7B",
+      "type": "MONEY",
+      "normalized_value": "7.00 INR",
+      "page": 1,
+      "start_char": 1445,
+      "end_char": 1447,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "ARR",
+      "type": "ORGANIZATION",
+      "normalized_value": "ARR",
+      "page": 1,
+      "start_char": 1448,
+      "end_char": 1451,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "CAC",
+      "type": "ORGANIZATION",
+      "normalized_value": "CAC",
+      "page": 1,
+      "start_char": 1759,
+      "end_char": 1762,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "LTV",
+      "type": "ORGANIZATION",
+      "normalized_value": "LTV",
+      "page": 1,
+      "start_char": 1764,
+      "end_char": 1767,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Gross",
+      "type": "PERSON",
+      "normalized_value": "Gross",
+      "page": 1,
+      "start_char": 1773,
+      "end_char": 1778,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "31/10/2026",
+      "type": "DATE",
+      "normalized_value": "2026-10-31",
+      "page": 1,
+      "start_char": 1957,
+      "end_char": 1967,
+      "confidence": 0.94,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "12:09",
+      "type": "MISC",
+      "normalized_value": "12:09",
+      "page": 1,
+      "start_char": 1969,
+      "end_char": 1974,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "AI VC Readiness & Fundraising Intelligence",
+      "type": "ORGANIZATION",
+      "normalized_value": "AI VC Readiness & Fundraising Intelligence",
+      "page": 1,
+      "start_char": 1975,
+      "end_char": 2017,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "VC",
+      "type": "PRODUCT",
+      "normalized_value": "VC",
+      "page": 1,
+      "start_char": 2024,
+      "end_char": 2026,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "88/100",
+      "type": "MISC",
+      "normalized_value": "88/100",
+      "page": 1,
+      "start_char": 2074,
+      "end_char": 2080,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "31/10/2026",
+      "type": "DATE",
+      "normalized_value": "2026-10-31",
+      "page": 1,
+      "start_char": 2101,
+      "end_char": 2111,
+      "confidence": 0.94,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Readiness",
+      "type": "ORGANIZATION",
+      "normalized_value": "Readiness",
+      "page": 1,
+      "start_char": 2407,
+      "end_char": 2416,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Team & Execution",
+      "type": "ORGANIZATION",
+      "normalized_value": "Team & Execution",
+      "page": 1,
+      "start_char": 2427,
+      "end_char": 2443,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "22/25",
+      "type": "MISC",
+      "normalized_value": "22/25",
+      "page": 1,
+      "start_char": 2445,
+      "end_char": 2450,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Ali Ghodsi",
+      "type": "PERSON",
+      "normalized_value": "Ali Ghodsi",
+      "page": 1,
+      "start_char": 2488,
+      "end_char": 2498,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Strong",
+      "type": "LOCATION",
+      "normalized_value": "Strong",
+      "page": 1,
+      "start_char": 2500,
+      "end_char": 2506,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Market & Wedge",
+      "type": "ORGANIZATION",
+      "normalized_value": "Market & Wedge",
+      "page": 1,
+      "start_char": 2617,
+      "end_char": 2631,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "20/20",
+      "type": "MISC",
+      "normalized_value": "20/20",
+      "page": 1,
+      "start_char": 2633,
+      "end_char": 2638,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "$200",
+      "type": "MONEY",
+      "normalized_value": "200.00 USD",
+      "page": 1,
+      "start_char": 2665,
+      "end_char": 2669,
+      "confidence": 0.92,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "200B",
+      "type": "MONEY",
+      "normalized_value": "200.00 INR",
+      "page": 1,
+      "start_char": 2666,
+      "end_char": 2670,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "AI",
+      "type": "LOCATION",
+      "normalized_value": "AI",
+      "page": 1,
+      "start_char": 2697,
+      "end_char": 2699,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Traction & Business Performance",
+      "type": "ORGANIZATION",
+      "normalized_value": "Traction & Business Performance",
+      "page": 1,
+      "start_char": 2791,
+      "end_char": 2822,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "$7",
+      "type": "MONEY",
+      "normalized_value": "7.00 USD",
+      "page": 1,
+      "start_char": 2843,
+      "end_char": 2845,
+      "confidence": 0.92,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "7B",
+      "type": "MONEY",
+      "normalized_value": "7.00 INR",
+      "page": 1,
+      "start_char": 2844,
+      "end_char": 2846,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "ARR",
+      "type": "ORGANIZATION",
+      "normalized_value": "ARR",
+      "page": 1,
+      "start_char": 2847,
+      "end_char": 2850,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "80%",
+      "type": "PERCENT",
+      "normalized_value": "80%",
+      "page": 1,
+      "start_char": 2852,
+      "end_char": 2855,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Defensibility & Moat",
+      "type": "ORGANIZATION",
+      "normalized_value": "Defensibility & Moat",
+      "page": 1,
+      "start_char": 2959,
+      "end_char": 2979,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "14/15",
+      "type": "MISC",
+      "normalized_value": "14/15",
+      "page": 1,
+      "start_char": 2981,
+      "end_char": 2986,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Financial Health & Governance",
+      "type": "ORGANIZATION",
+      "normalized_value": "Financial Health & Governance",
+      "page": 1,
+      "start_char": 3156,
+      "end_char": 3185,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "9/15",
+      "type": "MISC",
+      "normalized_value": "9/15",
+      "page": 1,
+      "start_char": 3187,
+      "end_char": 3191,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "IP",
+      "type": "ORGANIZATION",
+      "normalized_value": "IP",
+      "page": 1,
+      "start_char": 3227,
+      "end_char": 3229,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Implied Monthly Run-Rate",
+      "type": "ORGANIZATION",
+      "normalized_value": "Implied Monthly Run-Rate",
+      "page": 1,
+      "start_char": 3359,
+      "end_char": 3383,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "$583,333,333",
+      "type": "MONEY",
+      "normalized_value": "583333333.00 USD",
+      "page": 1,
+      "start_char": 3391,
+      "end_char": 3403,
+      "confidence": 0.92,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Annual",
+      "type": "DATE",
+      "normalized_value": "Annual",
+      "page": 1,
+      "start_char": 3405,
+      "end_char": 3411,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "12",
+      "type": "MISC",
+      "normalized_value": "12",
+      "page": 1,
+      "start_char": 3422,
+      "end_char": 3424,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Strengths\nMassive Revenue Scale\nEvidence",
+      "type": "ORGANIZATION",
+      "normalized_value": "Strengths Massive Revenue Scale Evidence",
+      "page": 1,
+      "start_char": 3426,
+      "end_char": 3466,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "$7",
+      "type": "MONEY",
+      "normalized_value": "7.00 USD",
+      "page": 1,
+      "start_char": 3468,
+      "end_char": 3470,
+      "confidence": 0.92,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "7B",
+      "type": "MONEY",
+      "normalized_value": "7.00 INR",
+      "page": 1,
+      "start_char": 3469,
+      "end_char": 3471,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "ARR",
+      "type": "ORGANIZATION",
+      "normalized_value": "ARR",
+      "page": 1,
+      "start_char": 3472,
+      "end_char": 3475,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "CAC",
+      "type": "ORGANIZATION",
+      "normalized_value": "CAC",
+      "page": 1,
+      "start_char": 3783,
+      "end_char": 3786,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "LTV",
+      "type": "ORGANIZATION",
+      "normalized_value": "LTV",
+      "page": 1,
+      "start_char": 3788,
+      "end_char": 3791,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Gross",
+      "type": "PERSON",
+      "normalized_value": "Gross",
+      "page": 1,
+      "start_char": 3797,
+      "end_char": 3802,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "1/3",
+      "type": "MISC",
+      "normalized_value": "1/3",
+      "page": 1,
+      "start_char": 3996,
+      "end_char": 3999,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Competitive Pressure from Hyperscalers\nMicrosoft",
+      "type": "MISC",
+      "normalized_value": "Competitive Pressure from Hyperscalers\nMicrosoft",
+      "page": 2,
+      "start_char": 25,
+      "end_char": 73,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "AWS",
+      "type": "ORGANIZATION",
+      "normalized_value": "AWS",
+      "page": 2,
+      "start_char": 75,
+      "end_char": 78,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Google",
+      "type": "ORGANIZATION",
+      "normalized_value": "Google",
+      "page": 2,
+      "start_char": 84,
+      "end_char": 90,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Customer Retention",
+      "type": "PERSON",
+      "normalized_value": "Customer Retention",
+      "page": 2,
+      "start_char": 572,
+      "end_char": 591,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "NRR",
+      "type": "ORGANIZATION",
+      "normalized_value": "NRR",
+      "page": 2,
+      "start_char": 675,
+      "end_char": 678,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Gross Retention",
+      "type": "PERSON",
+      "normalized_value": "Gross Retention",
+      "page": 2,
+      "start_char": 684,
+      "end_char": 699,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "30 / 60 /",
+      "type": "MISC",
+      "normalized_value": "30 / 60 /",
+      "page": 2,
+      "start_char": 727,
+      "end_char": 736,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "30 days",
+      "type": "DATE",
+      "normalized_value": "30 days",
+      "page": 2,
+      "start_char": 752,
+      "end_char": 759,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "60 days",
+      "type": "DATE",
+      "normalized_value": "60 days",
+      "page": 2,
+      "start_char": 770,
+      "end_char": 777,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "90 days",
+      "type": "DATE",
+      "normalized_value": "90 days",
+      "page": 2,
+      "start_char": 788,
+      "end_char": 795,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Pitch",
+      "type": "MISC",
+      "normalized_value": "Pitch",
+      "page": 2,
+      "start_char": 806,
+      "end_char": 811,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "AI",
+      "type": "LOCATION",
+      "normalized_value": "AI",
+      "page": 2,
+      "start_char": 887,
+      "end_char": 889,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "TAM",
+      "type": "ORGANIZATION",
+      "normalized_value": "TAM",
+      "page": 2,
+      "start_char": 938,
+      "end_char": 941,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Financials - Needs Work",
+      "type": "ORGANIZATION",
+      "normalized_value": "Financials - Needs Work",
+      "page": 2,
+      "start_char": 959,
+      "end_char": 982,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": false
+    },
+    {
+      "text": "Moderate",
+      "type": "PERSON",
+      "normalized_value": "Moderate",
+      "page": 2,
+      "start_char": 1054,
+      "end_char": 1062,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Cap Table - Pending",
+      "type": "PERSON",
+      "normalized_value": "Cap Table - Pending",
+      "page": 2,
+      "start_char": 1160,
+      "end_char": 1179,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": false
+    },
+    {
+      "text": "Monthly Burn Rate",
+      "type": "PERSON",
+      "normalized_value": "Monthly Burn Rate",
+      "page": 2,
+      "start_char": 1518,
+      "end_char": 1535,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "CAC",
+      "type": "ORGANIZATION",
+      "normalized_value": "CAC",
+      "page": 2,
+      "start_char": 1671,
+      "end_char": 1674,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "LTV",
+      "type": "ORGANIZATION",
+      "normalized_value": "LTV",
+      "page": 2,
+      "start_char": 1846,
+      "end_char": 1849,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Customer Lifetime Value",
+      "type": "ORGANIZATION",
+      "normalized_value": "Customer Lifetime Value",
+      "page": 2,
+      "start_char": 1851,
+      "end_char": 1874,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Customer Retention & Churn",
+      "type": "ORGANIZATION",
+      "normalized_value": "Customer Retention & Churn",
+      "page": 2,
+      "start_char": 2011,
+      "end_char": 2037,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Target",
+      "type": "ORGANIZATION",
+      "normalized_value": "Target",
+      "page": 2,
+      "start_char": 2177,
+      "end_char": 2183,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "31/10/2026",
+      "type": "DATE",
+      "normalized_value": "2026-10-31",
+      "page": 2,
+      "start_char": 2332,
+      "end_char": 2342,
+      "confidence": 0.94,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "12:09",
+      "type": "MISC",
+      "normalized_value": "12:09",
+      "page": 2,
+      "start_char": 2344,
+      "end_char": 2349,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "AI VC Readiness & Fundraising Intelligence",
+      "type": "ORGANIZATION",
+      "normalized_value": "AI VC Readiness & Fundraising Intelligence",
+      "page": 2,
+      "start_char": 2350,
+      "end_char": 2392,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Competitive Pressure from Hyperscalers\nMicrosoft",
+      "type": "MISC",
+      "normalized_value": "Competitive Pressure from Hyperscalers\nMicrosoft",
+      "page": 2,
+      "start_char": 2424,
+      "end_char": 2472,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "AWS",
+      "type": "ORGANIZATION",
+      "normalized_value": "AWS",
+      "page": 2,
+      "start_char": 2474,
+      "end_char": 2477,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Google",
+      "type": "ORGANIZATION",
+      "normalized_value": "Google",
+      "page": 2,
+      "start_char": 2483,
+      "end_char": 2489,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Customer Retention",
+      "type": "PERSON",
+      "normalized_value": "Customer Retention",
+      "page": 2,
+      "start_char": 2971,
+      "end_char": 2990,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "NRR",
+      "type": "ORGANIZATION",
+      "normalized_value": "NRR",
+      "page": 2,
+      "start_char": 3074,
+      "end_char": 3077,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Gross Retention",
+      "type": "PERSON",
+      "normalized_value": "Gross Retention",
+      "page": 2,
+      "start_char": 3083,
+      "end_char": 3098,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "30 / 60 /",
+      "type": "MISC",
+      "normalized_value": "30 / 60 /",
+      "page": 2,
+      "start_char": 3126,
+      "end_char": 3135,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "30 days",
+      "type": "DATE",
+      "normalized_value": "30 days",
+      "page": 2,
+      "start_char": 3151,
+      "end_char": 3158,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "60 days",
+      "type": "DATE",
+      "normalized_value": "60 days",
+      "page": 2,
+      "start_char": 3169,
+      "end_char": 3176,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "90 days",
+      "type": "DATE",
+      "normalized_value": "90 days",
+      "page": 2,
+      "start_char": 3187,
+      "end_char": 3194,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Pitch",
+      "type": "MISC",
+      "normalized_value": "Pitch",
+      "page": 2,
+      "start_char": 3205,
+      "end_char": 3210,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "AI",
+      "type": "LOCATION",
+      "normalized_value": "AI",
+      "page": 2,
+      "start_char": 3286,
+      "end_char": 3288,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "TAM",
+      "type": "ORGANIZATION",
+      "normalized_value": "TAM",
+      "page": 2,
+      "start_char": 3337,
+      "end_char": 3340,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Financials - Needs Work",
+      "type": "ORGANIZATION",
+      "normalized_value": "Financials - Needs Work",
+      "page": 2,
+      "start_char": 3358,
+      "end_char": 3381,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": false
+    },
+    {
+      "text": "Moderate",
+      "type": "PERSON",
+      "normalized_value": "Moderate",
+      "page": 2,
+      "start_char": 3453,
+      "end_char": 3461,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Cap Table - Pending",
+      "type": "PERSON",
+      "normalized_value": "Cap Table - Pending",
+      "page": 2,
+      "start_char": 3559,
+      "end_char": 3578,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": false
+    },
+    {
+      "text": "Monthly Burn Rate",
+      "type": "PERSON",
+      "normalized_value": "Monthly Burn Rate",
+      "page": 2,
+      "start_char": 3917,
+      "end_char": 3934,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "CAC",
+      "type": "ORGANIZATION",
+      "normalized_value": "CAC",
+      "page": 2,
+      "start_char": 4070,
+      "end_char": 4073,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "LTV",
+      "type": "ORGANIZATION",
+      "normalized_value": "LTV",
+      "page": 2,
+      "start_char": 4245,
+      "end_char": 4248,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Customer Lifetime Value",
+      "type": "ORGANIZATION",
+      "normalized_value": "Customer Lifetime Value",
+      "page": 2,
+      "start_char": 4250,
+      "end_char": 4273,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Customer Retention & Churn",
+      "type": "ORGANIZATION",
+      "normalized_value": "Customer Retention & Churn",
+      "page": 2,
+      "start_char": 4410,
+      "end_char": 4436,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Target",
+      "type": "ORGANIZATION",
+      "normalized_value": "Target",
+      "page": 2,
+      "start_char": 4576,
+      "end_char": 4582,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "2/3",
+      "type": "MISC",
+      "normalized_value": "2/3",
+      "page": 2,
+      "start_char": 4746,
+      "end_char": 4749,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Microsoft Fabric",
+      "type": "ORGANIZATION",
+      "normalized_value": "Microsoft Fabric",
+      "page": 3,
+      "start_char": 80,
+      "end_char": 96,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Microsoft",
+      "type": "ORGANIZATION",
+      "normalized_value": "Microsoft",
+      "page": 3,
+      "start_char": 98,
+      "end_char": 107,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Switzerland",
+      "type": "LOCATION",
+      "normalized_value": "Switzerland",
+      "page": 3,
+      "start_char": 174,
+      "end_char": 185,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Late-Stage Growth Equity\nMatches",
+      "type": "ORGANIZATION",
+      "normalized_value": "Late-Stage Growth Equity Matches",
+      "page": 3,
+      "start_char": 289,
+      "end_char": 321,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "$7",
+      "type": "MONEY",
+      "normalized_value": "7.00 USD",
+      "page": 3,
+      "start_char": 362,
+      "end_char": 364,
+      "confidence": 0.92,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "7B",
+      "type": "MONEY",
+      "normalized_value": "7.00 INR",
+      "page": 3,
+      "start_char": 363,
+      "end_char": 365,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "ARR",
+      "type": "ORGANIZATION",
+      "normalized_value": "ARR",
+      "page": 3,
+      "start_char": 366,
+      "end_char": 369,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "$100",
+      "type": "MONEY",
+      "normalized_value": "100.00 USD",
+      "page": 3,
+      "start_char": 410,
+      "end_char": 414,
+      "confidence": 0.92,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "100M+",
+      "type": "MONEY",
+      "normalized_value": "100.00 INR",
+      "page": 3,
+      "start_char": 411,
+      "end_char": 416,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Data Infrastructure\nGenerated",
+      "type": "ORGANIZATION",
+      "normalized_value": "Data Infrastructure Generated",
+      "page": 3,
+      "start_char": 443,
+      "end_char": 472,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "AI VC Readiness & Fundraising Intelligence",
+      "type": "ORGANIZATION",
+      "normalized_value": "AI VC Readiness & Fundraising Intelligence",
+      "page": 3,
+      "start_char": 476,
+      "end_char": 518,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "31/10/2026",
+      "type": "DATE",
+      "normalized_value": "2026-10-31",
+      "page": 3,
+      "start_char": 525,
+      "end_char": 535,
+      "confidence": 0.94,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "12:09",
+      "type": "MISC",
+      "normalized_value": "12:09",
+      "page": 3,
+      "start_char": 537,
+      "end_char": 542,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "AI VC Readiness & Fundraising Intelligence",
+      "type": "ORGANIZATION",
+      "normalized_value": "AI VC Readiness & Fundraising Intelligence",
+      "page": 3,
+      "start_char": 543,
+      "end_char": 585,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Microsoft Fabric",
+      "type": "ORGANIZATION",
+      "normalized_value": "Microsoft Fabric",
+      "page": 3,
+      "start_char": 672,
+      "end_char": 688,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Microsoft",
+      "type": "ORGANIZATION",
+      "normalized_value": "Microsoft",
+      "page": 3,
+      "start_char": 690,
+      "end_char": 699,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Switzerland",
+      "type": "LOCATION",
+      "normalized_value": "Switzerland",
+      "page": 3,
+      "start_char": 766,
+      "end_char": 777,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Late-Stage Growth Equity\nMatches",
+      "type": "ORGANIZATION",
+      "normalized_value": "Late-Stage Growth Equity Matches",
+      "page": 3,
+      "start_char": 881,
+      "end_char": 913,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "$7",
+      "type": "MONEY",
+      "normalized_value": "7.00 USD",
+      "page": 3,
+      "start_char": 954,
+      "end_char": 956,
+      "confidence": 0.92,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "7B",
+      "type": "MONEY",
+      "normalized_value": "7.00 INR",
+      "page": 3,
+      "start_char": 955,
+      "end_char": 957,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "ARR",
+      "type": "ORGANIZATION",
+      "normalized_value": "ARR",
+      "page": 3,
+      "start_char": 958,
+      "end_char": 961,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "$100",
+      "type": "MONEY",
+      "normalized_value": "100.00 USD",
+      "page": 3,
+      "start_char": 1002,
+      "end_char": 1006,
+      "confidence": 0.92,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "100M+",
+      "type": "MONEY",
+      "normalized_value": "100.00 INR",
+      "page": 3,
+      "start_char": 1003,
+      "end_char": 1008,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Data Infrastructure\nGenerated",
+      "type": "ORGANIZATION",
+      "normalized_value": "Data Infrastructure Generated",
+      "page": 3,
+      "start_char": 1035,
+      "end_char": 1064,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "AI VC Readiness & Fundraising Intelligence",
+      "type": "ORGANIZATION",
+      "normalized_value": "AI VC Readiness & Fundraising Intelligence",
+      "page": 3,
+      "start_char": 1068,
+      "end_char": 1110,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "3/3",
+      "type": "MISC",
+      "normalized_value": "3/3",
+      "page": 3,
+      "start_char": 1132,
+      "end_char": 1135,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    }
+  ],
+  "resolved_entities": [
+    {
+      "canonical_name": "VC READINESS ASSESSMENT\nDatabricks\nOverall",
+      "type": "PERSON",
+      "normalized_value": "VC READINESS ASSESSMENT\nDatabricks\nOverall",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "88/100",
+      "type": "MISC",
+      "normalized_value": "88/100",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "31/10/2026",
+      "type": "DATE",
+      "normalized_value": "2026-10-31",
+      "aliases": [],
+      "mention_count": 5,
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Readiness",
+      "type": "ORGANIZATION",
+      "normalized_value": "Readiness",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Team & Execution",
+      "type": "ORGANIZATION",
+      "normalized_value": "Team & Execution",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "22/25",
+      "type": "MISC",
+      "normalized_value": "22/25",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Ali Ghodsi",
+      "type": "PERSON",
+      "normalized_value": "Ali Ghodsi",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Strong",
+      "type": "LOCATION",
+      "normalized_value": "Strong",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Market & Wedge",
+      "type": "ORGANIZATION",
+      "normalized_value": "Market & Wedge",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "20/20",
+      "type": "MISC",
+      "normalized_value": "20/20",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "$200",
+      "type": "MONEY",
+      "normalized_value": "200.00 USD",
+      "aliases": [
+        "200B"
+      ],
+      "mention_count": 4,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "AI",
+      "type": "LOCATION",
+      "normalized_value": "AI",
+      "aliases": [],
+      "mention_count": 4,
+      "pages": [
+        1,
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Traction & Business Performance",
+      "type": "ORGANIZATION",
+      "normalized_value": "Traction & Business Performance",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "$7",
+      "type": "MONEY",
+      "normalized_value": "7.00 USD",
+      "aliases": [
+        "7B"
+      ],
+      "mention_count": 12,
+      "pages": [
+        1,
+        3
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "ARR",
+      "type": "ORGANIZATION",
+      "normalized_value": "ARR",
+      "aliases": [],
+      "mention_count": 6,
+      "pages": [
+        1,
+        3
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "80%",
+      "type": "PERCENT",
+      "normalized_value": "80%",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Defensibility & Moat",
+      "type": "ORGANIZATION",
+      "normalized_value": "Defensibility & Moat",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "14/15",
+      "type": "MISC",
+      "normalized_value": "14/15",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Financial Health & Governance",
+      "type": "ORGANIZATION",
+      "normalized_value": "Financial Health & Governance",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "9/15",
+      "type": "MISC",
+      "normalized_value": "9/15",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "IP",
+      "type": "ORGANIZATION",
+      "normalized_value": "IP",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Implied Monthly Run-Rate",
+      "type": "ORGANIZATION",
+      "normalized_value": "Implied Monthly Run-Rate",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "$583,333,333",
+      "type": "MONEY",
+      "normalized_value": "583333333.00 USD",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Annual",
+      "type": "DATE",
+      "normalized_value": "Annual",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "12",
+      "type": "MISC",
+      "normalized_value": "12",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Strengths\nMassive Revenue Scale\nEvidence",
+      "type": "ORGANIZATION",
+      "normalized_value": "Strengths Massive Revenue Scale Evidence",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "CAC",
+      "type": "ORGANIZATION",
+      "normalized_value": "CAC",
+      "aliases": [],
+      "mention_count": 4,
+      "pages": [
+        1,
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "LTV",
+      "type": "ORGANIZATION",
+      "normalized_value": "LTV",
+      "aliases": [],
+      "mention_count": 4,
+      "pages": [
+        1,
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Gross",
+      "type": "PERSON",
+      "normalized_value": "Gross",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "12:09",
+      "type": "MISC",
+      "normalized_value": "12:09",
+      "aliases": [],
+      "mention_count": 3,
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "AI VC Readiness & Fundraising Intelligence",
+      "type": "ORGANIZATION",
+      "normalized_value": "AI VC Readiness & Fundraising Intelligence",
+      "aliases": [],
+      "mention_count": 5,
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "VC",
+      "type": "PRODUCT",
+      "normalized_value": "VC",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "1/3",
+      "type": "MISC",
+      "normalized_value": "1/3",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Competitive Pressure from Hyperscalers\nMicrosoft",
+      "type": "MISC",
+      "normalized_value": "Competitive Pressure from Hyperscalers\nMicrosoft",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "AWS",
+      "type": "ORGANIZATION",
+      "normalized_value": "AWS",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Google",
+      "type": "ORGANIZATION",
+      "normalized_value": "Google",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Customer Retention",
+      "type": "PERSON",
+      "normalized_value": "Customer Retention",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "NRR",
+      "type": "ORGANIZATION",
+      "normalized_value": "NRR",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Gross Retention",
+      "type": "PERSON",
+      "normalized_value": "Gross Retention",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "30 / 60 /",
+      "type": "MISC",
+      "normalized_value": "30 / 60 /",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "30 days",
+      "type": "DATE",
+      "normalized_value": "30 days",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "60 days",
+      "type": "DATE",
+      "normalized_value": "60 days",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "90 days",
+      "type": "DATE",
+      "normalized_value": "90 days",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Pitch",
+      "type": "MISC",
+      "normalized_value": "Pitch",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "TAM",
+      "type": "ORGANIZATION",
+      "normalized_value": "TAM",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Financials - Needs Work",
+      "type": "ORGANIZATION",
+      "normalized_value": "Financials - Needs Work",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Moderate",
+      "type": "PERSON",
+      "normalized_value": "Moderate",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Cap Table - Pending",
+      "type": "PERSON",
+      "normalized_value": "Cap Table - Pending",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Monthly Burn Rate",
+      "type": "PERSON",
+      "normalized_value": "Monthly Burn Rate",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Customer Lifetime Value",
+      "type": "ORGANIZATION",
+      "normalized_value": "Customer Lifetime Value",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Customer Retention & Churn",
+      "type": "ORGANIZATION",
+      "normalized_value": "Customer Retention & Churn",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Target",
+      "type": "ORGANIZATION",
+      "normalized_value": "Target",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "2/3",
+      "type": "MISC",
+      "normalized_value": "2/3",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        2
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Microsoft Fabric",
+      "type": "ORGANIZATION",
+      "normalized_value": "Microsoft Fabric",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        3
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Microsoft",
+      "type": "ORGANIZATION",
+      "normalized_value": "Microsoft",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        3
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Switzerland",
+      "type": "LOCATION",
+      "normalized_value": "Switzerland",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        3
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Late-Stage Growth Equity\nMatches",
+      "type": "ORGANIZATION",
+      "normalized_value": "Late-Stage Growth Equity Matches",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        3
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "100M+",
+      "type": "MONEY",
+      "normalized_value": "100.00 USD",
+      "aliases": [
+        "$100"
+      ],
+      "mention_count": 4,
+      "pages": [
+        3
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Data Infrastructure\nGenerated",
+      "type": "ORGANIZATION",
+      "normalized_value": "Data Infrastructure Generated",
+      "aliases": [],
+      "mention_count": 2,
+      "pages": [
+        3
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "3/3",
+      "type": "MISC",
+      "normalized_value": "3/3",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        3
+      ],
+      "confidence": 0.95
+    }
+  ],
+  "relationships": [
+    {
+      "subject": "VC READINESS ASSESSMENT\nDatabricks\nOverall",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "Readiness",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "VC READINESS ASSESSMENT\nDatabricks\nOverall score: 88/100 \u00b7 Confidence: Low \u00b7 31/10/2026\nDatabricks is a category-defining late-stage enterprise software company."
+    },
+    {
+      "subject": "Ali Ghodsi",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "Readiness",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Readiness",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "Strong",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Readiness",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "AI",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Ali Ghodsi",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "Team & Execution",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Team & Execution",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "Strong",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Team & Execution",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "AI",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Ali Ghodsi",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "Market & Wedge",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Ali Ghodsi",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "Traction & Business Performance",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Ali Ghodsi",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "ARR",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Ali Ghodsi",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "Defensibility & Moat",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Ali Ghodsi",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "Financial Health & Governance",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Ali Ghodsi",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "IP",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Ali Ghodsi",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "Implied Monthly Run-Rate",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Ali Ghodsi",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "Strengths\nMassive Revenue Scale\nEvidence",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Ali Ghodsi",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "TAM",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Market & Wedge",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "Strong",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Traction & Business Performance",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "Strong",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "ARR",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "Strong",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Defensibility & Moat",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "Strong",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Financial Health & Governance",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "Strong",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "IP",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "Strong",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Implied Monthly Run-Rate",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "Strong",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Strengths\nMassive Revenue Scale\nEvidence",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "Strong",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "TAM",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "Strong",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Market & Wedge",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "AI",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Traction & Business Performance",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "AI",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "ARR",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "AI",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Defensibility & Moat",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "AI",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Financial Health & Governance",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "AI",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "IP",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "AI",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Implied Monthly Run-Rate",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "AI",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "Strengths\nMassive Revenue Scale\nEvidence",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "AI",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "TAM",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "AI",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Readiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvide"
+    },
+    {
+      "subject": "CAC",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "AI",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Risks to address\nLack of Unit Economic Transparency \u00b7 Medium priority\nEvidence: CAC, LTV, and Gross Margin missing\nInvestors need to know if the cost to acquire customers is sustai"
+    },
+    {
+      "subject": "LTV",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "AI",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Risks to address\nLack of Unit Economic Transparency \u00b7 Medium priority\nEvidence: CAC, LTV, and Gross Margin missing\nInvestors need to know if the cost to acquire customers is sustai"
+    },
+    {
+      "subject": "Gross",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "CAC",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "Risks to address\nLack of Unit Economic Transparency \u00b7 Medium priority\nEvidence: CAC, LTV, and Gross Margin missing\nInvestors need to know if the cost to acquire customers is sustai"
+    },
+    {
+      "subject": "Gross",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "LTV",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "Risks to address\nLack of Unit Economic Transparency \u00b7 Medium priority\nEvidence: CAC, LTV, and Gross Margin missing\nInvestors need to know if the cost to acquire customers is sustai"
+    },
+    {
+      "subject": "VC READINESS ASSESSMENT\nDatabricks\nOverall",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "AI VC Readiness & Fundraising Intelligence",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "31/10/2026, 12:09 AI VC Readiness & Fundraising Intelligence Agent\nVC READINESS ASSESSMENT\nDatabricks\nOverall score: 88/100 \u00b7 Confidence: Low \u00b7 31/10/2026\nDatabricks is a category-"
+    },
+    {
+      "subject": "AI VC Readiness & Fundraising Intelligence",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "AI",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "31/10/2026, 12:09 AI VC Readiness & Fundraising Intelligence Agent\nVC READINESS ASSESSMENT\nDatabricks\nOverall score: 88/100 \u00b7 Confidence: Low \u00b7 31/10/2026\nDatabricks is a category-"
+    },
+    {
+      "subject": "AWS",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "AI",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Biggest investor concern\nCompetitive Pressure from Hyperscalers\nMicrosoft, AWS, and Google are direct competitors\nHow does Databricks maintain pricing power and market share when c"
+    },
+    {
+      "subject": "Google",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "AI",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Biggest investor concern\nCompetitive Pressure from Hyperscalers\nMicrosoft, AWS, and Google are direct competitors\nHow does Databricks maintain pricing power and market share when c"
+    },
+    {
+      "subject": "Microsoft",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "AI",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Biggest investor concern\nCompetitive Pressure from Hyperscalers\nMicrosoft, AWS, and Google are direct competitors\nHow does Databricks maintain pricing power and market share when c"
+    },
+    {
+      "subject": "Gross",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "NRR",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "How: Calculate Net Revenue Retention (NRR) and Gross Retention."
+    },
+    {
+      "subject": "Gross Retention",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "NRR",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "How: Calculate Net Revenue Retention (NRR) and Gross Retention."
+    },
+    {
+      "subject": "Moderate",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "Readiness",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "Due diligence readiness\nModerate; requires more granular operational data."
+    },
+    {
+      "subject": "Customer Retention",
+      "subject_type": "PERSON",
+      "predicate": "AFFILIATED_WITH",
+      "object": "Customer Retention & Churn",
+      "object_type": "ORGANIZATION",
+      "confidence": 0.9,
+      "context_snippet": "Customer Retention & Churn Rate: Top metric VCs investigate to verify product-market fit."
+    },
+    {
+      "subject": "Target",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "AI",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Target raise and use of funds: Tie the fundraising ask to specific milestones."
+    },
+    {
+      "subject": "Microsoft Fabric",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "AI",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Investor questions to prepare for\nCompetition: How do you differentiate against Microsoft Fabric?"
+    },
+    {
+      "subject": "Data Infrastructure\nGenerated",
+      "subject_type": "ORGANIZATION",
+      "predicate": "LOCATED_IN",
+      "object": "AI",
+      "object_type": "LOCATION",
+      "confidence": 0.9,
+      "context_snippet": "Stage: Series D+ \u00b7 Check size: $100M+\nSectors: Enterprise SaaS, Data Infrastructure\nGenerated by AI VC Readiness & Fundraising Intelligence Agent\n31/10/2026, 12:09 AI VC Readiness "
+    }
+  ],
+  "metadata": {
+    "document_id": "d09908f6-4c3d-4607-a89e-21c24b7222c8",
+    "tenant_id": "default_tenant",
+    "classification": {
+      "document_type": "FINANCIAL_REPORT",
+      "domain": "FINANCE",
+      "sub_type": null,
+      "confidence": 0.99,
+      "language": "en",
+      "language_confidence": 0.98
+    },
+    "quality": {
+      "ocr_confidence": 1.0,
+      "noise_reduction_percentage": 0.0013,
+      "factual_consistency_score": 0.97,
+      "content_preservation_score": 1.0,
+      "composite_confidence_score": 0.98,
+      "validation_status": "PASSED"
+    },
+    "pii": {
+      "has_pii": false,
+      "detected_types": [],
+      "redacted_count": 0,
+      "details": []
+    },
+    "keywords": [
+      "top metric vcs investigate",
+      "rigorous financial transparency typical",
+      "databricks maintain pricing power",
+      "long current capital lasts",
+      "calculate net revenue retention",
+      "missing specific customer count",
+      "stage private equity diligence",
+      "stage enterprise software company",
+      "must include unit economics",
+      "paying customer count"
+    ],
+    "topics": [
+      "Software & Engineering Architecture",
+      "Accounts Payable & Billing"
+    ],
+    "summary": "How to obtain: Gather documented records before opening investor diligence. How to obtain: Gather documented records before opening investor diligence. How to obtain: Gather documented records before opening investor diligence.",
+    "executive_bullets": [
+      "How to obtain: Gather documented records before opening investor diligence",
+      "How to obtain: Gather documented records before opening investor diligence",
+      "How to obtain: Gather documented records before opening investor diligence."
+    ]
+  },
+  "quality": {
+    "ocr_confidence": 1.0,
+    "noise_reduction_percentage": 0.0013,
+    "factual_consistency_score": 0.97,
+    "content_preservation_score": 1.0,
+    "composite_confidence_score": 0.98,
+    "validation_status": "PASSED",
+    "quality_status": "PASSED",
+    "metrics": {
+      "factual_consistency_score": 0.97,
+      "classification_confidence": 0.99,
+      "entity_grounding_score": 0.97,
+      "relationship_grounding_score": 0.92,
+      "summary_grounding_score": 0.95,
+      "noise_reduction_ratio": 0.0013
+    },
+    "checks": {
+      "input_integrity": true,
+      "entity_evidence": true,
+      "relationship_evidence": true,
+      "domain_invariants": true
+    },
+    "requires_review": false,
+    "warnings": []
+  },
+  "pii": {
+    "has_pii": false,
+    "detected_types": [],
+    "redacted_count": 0,
+    "details": []
+  },
+  "processing_duration_ms": 201.1,
+  "keywords": [
+    "top metric vcs investigate",
+    "rigorous financial transparency typical",
+    "databricks maintain pricing power",
+    "long current capital lasts",
+    "calculate net revenue retention",
+    "missing specific customer count",
+    "stage private equity diligence",
+    "stage enterprise software company",
+    "must include unit economics",
+    "paying customer count"
+  ],
+  "summary": "How to obtain: Gather documented records before opening investor diligence. How to obtain: Gather documented records before opening investor diligence. How to obtain: Gather documented records before opening investor diligence."
+}

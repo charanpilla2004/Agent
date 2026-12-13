@@ -1,0 +1,68 @@
+{
+  "document_id": "67cfc4e1-0b7c-493c-83fb-884ed32adb4a",
+  "tenant_id": "default_tenant",
+  "processing_status": "completed_with_warnings",
+  "cleaned_content": {
+    "text": "[Document content extracted in fallback mode]",
+    "page_count": 1,
+    "pages": [
+      {
+        "page_number": 1,
+        "text": "[Document content extracted in fallback mode]",
+        "original_char_count": 45,
+        "cleaned_char_count": 45,
+        "stripped_lines": []
+      }
+    ],
+    "word_count": 6,
+    "char_count": 45
+  },
+  "classification": {
+    "document_type": "invoice",
+    "domain": "finance",
+    "language": "en",
+    "confidence": 0.745
+  },
+  "entities": [],
+  "resolved_entities": [],
+  "keywords": [
+    "document content extracted",
+    "fallback mode"
+  ],
+  "summary": "[Document content extracted in fallback mode]",
+  "relationships": [],
+  "quality": {
+    "validation_status": "passed",
+    "requires_human_review": true,
+    "factual_consistency_score": 1.0,
+    "noise_reduction_percentage": 0.0,
+    "issues": [
+      "Document classified as Invoice but no Invoice Number was recognized.",
+      "Document classified as Invoice but no monetary amount was detected."
+    ],
+    "quality_status": "PASSED",
+    "metrics": {
+      "factual_consistency_score": 1.0,
+      "classification_confidence": 0.745,
+      "entity_grounding_score": 1.0,
+      "relationship_grounding_score": 1.0,
+      "summary_grounding_score": 0.95,
+      "noise_reduction_ratio": 0.0
+    },
+    "checks": {
+      "input_integrity": true,
+      "entity_evidence": true,
+      "relationship_evidence": true,
+      "domain_invariants": true
+    },
+    "requires_review": false,
+    "warnings": []
+  },
+  "provenance": {
+    "source_document_id": "67cfc4e1-0b7c-493c-83fb-884ed32adb4a",
+    "source_agent": "agent_01_document_ingestion",
+    "enrichment_agent": "agent_02_document_cleaning_enrichment",
+    "processing_version": "1.0.0",
+    "processed_at": "2026-11-19T08:37:46.606784Z"
+  }
+}

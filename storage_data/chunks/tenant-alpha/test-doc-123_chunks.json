@@ -1,0 +1,176 @@
+{
+  "document_id": "test-doc-123",
+  "tenant_id": "tenant-alpha",
+  "status": "COMPLETED",
+  "contract_version": "1.0.0",
+  "total_parent_chunks": 1,
+  "total_child_chunks": 1,
+  "total_chunks": 2,
+  "parent_chunks": [
+    {
+      "chunk_id": "chk_p_test-doc_p1_1",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "Annual Report\nFinancial earnings rose by 25% this quarter.",
+      "contextualized_content": "[Document: Document_test-doc | Section: Document_test-doc | Page: 1 | Domain: GENERAL | Type: GENERAL]\nAnnual Report\nFinancial earnings rose by 25% this quarter.",
+      "metadata": {
+        "document_id": "test-doc-123",
+        "tenant_id": "tenant-alpha",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 9,
+        "char_count": 58,
+        "section_path": "Document_test-doc",
+        "content_hash": "a4fe012848791b8c",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_test-doc_p1_1"
+        ],
+        "entities_present": [
+          "25% (EntityCategory.PERCENT)",
+          "this quarter (EntityCategory.DATE)"
+        ],
+        "keywords_present": [
+          "financial earnings rose",
+          "annual report",
+          "quarter"
+        ],
+        "custom": {}
+      }
+    }
+  ],
+  "child_chunks": [
+    {
+      "chunk_id": "chk_c_test-doc_p1_1",
+      "parent_chunk_id": "chk_p_test-doc_p1_1",
+      "chunk_type": "child",
+      "chunk_index": 1,
+      "content": "Annual Report\nFinancial earnings rose by 25% this quarter.",
+      "contextualized_content": "[Document: Document_test-doc | Section: Document_test-doc | Page: 1 | Domain: GENERAL | Type: GENERAL]\nAnnual Report\nFinancial earnings rose by 25% this quarter.",
+      "metadata": {
+        "document_id": "test-doc-123",
+        "tenant_id": "tenant-alpha",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 9,
+        "char_count": 58,
+        "section_path": "Document_test-doc",
+        "content_hash": "a4fe012848791b8c",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_test-doc_p1_1",
+        "child_ids": [],
+        "entities_present": [
+          "25% (EntityCategory.PERCENT)",
+          "this quarter (EntityCategory.DATE)"
+        ],
+        "keywords_present": [
+          "financial earnings rose",
+          "annual report",
+          "quarter"
+        ],
+        "custom": {}
+      }
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "chk_p_test-doc_p1_1",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "Annual Report\nFinancial earnings rose by 25% this quarter.",
+      "contextualized_content": "[Document: Document_test-doc | Section: Document_test-doc | Page: 1 | Domain: GENERAL | Type: GENERAL]\nAnnual Report\nFinancial earnings rose by 25% this quarter.",
+      "metadata": {
+        "document_id": "test-doc-123",
+        "tenant_id": "tenant-alpha",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 9,
+        "char_count": 58,
+        "section_path": "Document_test-doc",
+        "content_hash": "a4fe012848791b8c",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_test-doc_p1_1"
+        ],
+        "entities_present": [
+          "25% (EntityCategory.PERCENT)",
+          "this quarter (EntityCategory.DATE)"
+        ],
+        "keywords_present": [
+          "financial earnings rose",
+          "annual report",
+          "quarter"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_test-doc_p1_1",
+      "parent_chunk_id": "chk_p_test-doc_p1_1",
+      "chunk_type": "child",
+      "chunk_index": 1,
+      "content": "Annual Report\nFinancial earnings rose by 25% this quarter.",
+      "contextualized_content": "[Document: Document_test-doc | Section: Document_test-doc | Page: 1 | Domain: GENERAL | Type: GENERAL]\nAnnual Report\nFinancial earnings rose by 25% this quarter.",
+      "metadata": {
+        "document_id": "test-doc-123",
+        "tenant_id": "tenant-alpha",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 9,
+        "char_count": 58,
+        "section_path": "Document_test-doc",
+        "content_hash": "a4fe012848791b8c",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_test-doc_p1_1",
+        "child_ids": [],
+        "entities_present": [
+          "25% (EntityCategory.PERCENT)",
+          "this quarter (EntityCategory.DATE)"
+        ],
+        "keywords_present": [
+          "financial earnings rose",
+          "annual report",
+          "quarter"
+        ],
+        "custom": {}
+      }
+    }
+  ],
+  "parent_child_map": [
+    {
+      "parent_id": "chk_p_test-doc_p1_1",
+      "parent_content": "Annual Report\nFinancial earnings rose by 25% this quarter.",
+      "child_chunk_ids": [
+        "chk_c_test-doc_p1_1"
+      ],
+      "page_number": 1,
+      "section_path": "Document_test-doc",
+      "token_count": 9
+    }
+  ],
+  "strategy_distribution": {
+    "recursive": 1
+  },
+  "quality": {
+    "total_evaluated": 2,
+    "empty_chunks_rejected": 0,
+    "boundary_integrity_score": 1.0,
+    "parent_child_integrity_score": 1.0,
+    "duplicate_chunks_pruned": 0,
+    "validation_status": "PASSED",
+    "validation_notes": []
+  },
+  "processing_duration_ms": 0.22
+}

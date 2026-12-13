@@ -1,0 +1,196 @@
+{
+  "document_id": "e44207b1-522c-4cb4-98c8-72ce9bddbbf1",
+  "tenant_id": "legal_ops",
+  "status": "COMPLETED",
+  "contract_version": "2.0.0",
+  "cleaned_content": {
+    "text": "Annual Report 2026\nRevenue grew 45% YoY with positive operating margin.",
+    "page_count": 1,
+    "char_count": 71,
+    "word_count": 11,
+    "estimated_tokens": 18,
+    "pages": [
+      {
+        "page_number": 1,
+        "text": "Annual Report 2026\nRevenue grew 45% YoY with positive operating margin.",
+        "char_count": 71,
+        "word_count": 11
+      }
+    ]
+  },
+  "classification": {
+    "document_type": "FINANCIAL_REPORT",
+    "domain": "FINANCE",
+    "sub_type": null,
+    "confidence": 0.7,
+    "language": "en",
+    "language_confidence": 0.85
+  },
+  "entities": [
+    {
+      "text": "2026",
+      "type": "DATE",
+      "normalized_value": "2026",
+      "page": 1,
+      "start_char": 14,
+      "end_char": 18,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "45%",
+      "type": "PERCENT",
+      "normalized_value": "45%",
+      "page": 1,
+      "start_char": 32,
+      "end_char": 35,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "YoY",
+      "type": "ORGANIZATION",
+      "normalized_value": "YoY",
+      "page": 1,
+      "start_char": 36,
+      "end_char": 39,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    }
+  ],
+  "resolved_entities": [
+    {
+      "canonical_name": "2026",
+      "type": "DATE",
+      "normalized_value": "2026",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "45%",
+      "type": "PERCENT",
+      "normalized_value": "45%",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "YoY",
+      "type": "ORGANIZATION",
+      "normalized_value": "YoY",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    }
+  ],
+  "relationships": [],
+  "metadata": {
+    "document_id": "e44207b1-522c-4cb4-98c8-72ce9bddbbf1",
+    "tenant_id": "legal_ops",
+    "classification": {
+      "document_type": "FINANCIAL_REPORT",
+      "domain": "FINANCE",
+      "sub_type": null,
+      "confidence": 0.7,
+      "language": "en",
+      "language_confidence": 0.85
+    },
+    "quality": {
+      "ocr_confidence": 1.0,
+      "noise_reduction_percentage": 0.0,
+      "factual_consistency_score": 1.0,
+      "content_preservation_score": 1.0,
+      "composite_confidence_score": 0.91,
+      "validation_status": "PASSED",
+      "quality_status": "PASSED",
+      "metrics": {
+        "factual_consistency_score": 1.0,
+        "classification_confidence": 0.7,
+        "entity_grounding_score": 1.0,
+        "relationship_grounding_score": 1.0,
+        "summary_grounding_score": 1.0,
+        "noise_reduction_ratio": 0.0
+      },
+      "checks": {
+        "input_integrity": true,
+        "entity_evidence": true,
+        "relationship_evidence": true,
+        "domain_invariants": true
+      },
+      "requires_review": false,
+      "warnings": []
+    },
+    "pii": {
+      "has_pii": false,
+      "detected_types": [],
+      "redacted_count": 0,
+      "details": []
+    },
+    "keywords": [
+      "positive operating margin",
+      "annual report",
+      "revenue grew"
+    ],
+    "topics": [
+      "General Business Documentation"
+    ],
+    "summary": "Annual Report 2026\nRevenue grew 45% YoY with positive operating margin.",
+    "executive_bullets": [
+      "Annual Report 2026\nRevenue grew 45% YoY with positive operating margin."
+    ]
+  },
+  "quality": {
+    "ocr_confidence": 1.0,
+    "noise_reduction_percentage": 0.0,
+    "factual_consistency_score": 1.0,
+    "content_preservation_score": 1.0,
+    "composite_confidence_score": 0.91,
+    "validation_status": "PASSED",
+    "quality_status": "PASSED",
+    "metrics": {
+      "factual_consistency_score": 1.0,
+      "classification_confidence": 0.7,
+      "entity_grounding_score": 1.0,
+      "relationship_grounding_score": 1.0,
+      "summary_grounding_score": 1.0,
+      "noise_reduction_ratio": 0.0
+    },
+    "checks": {
+      "input_integrity": true,
+      "entity_evidence": true,
+      "relationship_evidence": true,
+      "domain_invariants": true
+    },
+    "requires_review": false,
+    "warnings": []
+  },
+  "pii": {
+    "has_pii": false,
+    "detected_types": [],
+    "redacted_count": 0,
+    "details": []
+  },
+  "processing_duration_ms": 122.68,
+  "keywords": [
+    "positive operating margin",
+    "annual report",
+    "revenue grew"
+  ],
+  "summary": "Annual Report 2026\nRevenue grew 45% YoY with positive operating margin."
+}

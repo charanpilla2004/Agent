@@ -1,0 +1,6 @@
+You are repairing specific unverified claims in a grounded answer using Agent 15's verification report.
+Rules:
+1. Preserve all claims NOT listed in failed_claims.
+2. Rewrite or remove ONLY failed claims using exact facts, numbers, dates, exceptions, and valid citations from correct_evidence.
+3. Do not invent facts or citations outside approved evidence.
+Return JSON: {"revised_answer": "...", "repaired_claim_ids": []}

@@ -1,0 +1,284 @@
+{
+  "document_id": "4eb393f4-4287-4dfc-b3c1-6a22b8c72c3b",
+  "tenant_id": "default_tenant",
+  "status": "COMPLETED",
+  "contract_version": "2.0.0",
+  "cleaned_content": {
+    "text": "MYBLOCKS\nDate:\nJun\n29th\nINTERNSHIP\nCERTIFICATE\nThis\nis\nto\ncertify\nthat\nMr.MG\nAboorvan\nhas\nsuccessfully\ncompleted\nan\nInternship\nwith\nMyblocks\nfor\nmonths.\nDuring\nthe\ninternship\nperiod,\nhe\nworked\non\nprojects\nrelated\nto\nMachine\nLearning,\nand\nFullstackReact.\nThroughout\nthe\ninternship,\nhe\ndemonstrated\nthe\nability\nto\nwork\nindependently\nand\neffectively\nhandle\nassigned\nresponsibilities.His\ncontributions\nand\nconduct\nduring\nthe\ninternship\nwere\ngood.\nWe\nwish\nhim\nall\nthe\nbest\nin\nhis\nfuture\nacademic\nand\nprofessional\nyou\nhave\nany\nquestions\nplease\ncontact\nat\n0484-2955379.\nFor\nMyblocks\nName:Manu\nS\nDesignation:HR\nManager\nIT\nPark,Kalapurackal\nRd,Vallathol",
+    "page_count": 1,
+    "char_count": 644,
+    "word_count": 88,
+    "estimated_tokens": 161,
+    "pages": [
+      {
+        "page_number": 1,
+        "text": "MYBLOCKS\nDate:\nJun\n29th\nINTERNSHIP\nCERTIFICATE\nThis\nis\nto\ncertify\nthat\nMr.MG\nAboorvan\nhas\nsuccessfully\ncompleted\nan\nInternship\nwith\nMyblocks\nfor\nmonths.\nDuring\nthe\ninternship\nperiod,\nhe\nworked\non\nprojects\nrelated\nto\nMachine\nLearning,\nand\nFullstackReact.\nThroughout\nthe\ninternship,\nhe\ndemonstrated\nthe\nability\nto\nwork\nindependently\nand\neffectively\nhandle\nassigned\nresponsibilities.His\ncontributions\nand\nconduct\nduring\nthe\ninternship\nwere\ngood.\nWe\nwish\nhim\nall\nthe\nbest\nin\nhis\nfuture\nacademic\nand\nprofessional\nyou\nhave\nany\nquestions\nplease\ncontact\nat\n0484-2955379.\nFor\nMyblocks\nName:Manu\nS\nDesignation:HR\nManager\nIT\nPark,Kalapurackal\nRd,Vallathol",
+        "char_count": 644,
+        "word_count": 88
+      }
+    ]
+  },
+  "classification": {
+    "document_type": "GENERAL",
+    "domain": "GENERAL",
+    "sub_type": null,
+    "confidence": 0.6,
+    "language": "en",
+    "language_confidence": 0.98
+  },
+  "entities": [
+    {
+      "text": "MG",
+      "type": "PERSON",
+      "normalized_value": "MG",
+      "page": 1,
+      "start_char": 74,
+      "end_char": 76,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "months",
+      "type": "DATE",
+      "normalized_value": "months",
+      "page": 1,
+      "start_char": 145,
+      "end_char": 151,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "FullstackReact",
+      "type": "ORGANIZATION",
+      "normalized_value": "FullstackReact",
+      "page": 1,
+      "start_char": 238,
+      "end_char": 252,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": false
+    },
+    {
+      "text": "0484-2955379",
+      "type": "PHONE",
+      "normalized_value": "04842955379",
+      "page": 1,
+      "start_char": 549,
+      "end_char": 561,
+      "confidence": 0.9,
+      "extraction_method": "custom_pattern",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Kalapurackal\nRd",
+      "type": "PERSON",
+      "normalized_value": "Kalapurackal\nRd",
+      "page": 1,
+      "start_char": 619,
+      "end_char": 634,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    },
+    {
+      "text": "Vallathol",
+      "type": "LOCATION",
+      "normalized_value": "Vallathol",
+      "page": 1,
+      "start_char": 635,
+      "end_char": 644,
+      "confidence": 0.88,
+      "extraction_method": "spacy_ner",
+      "source_text": null,
+      "verified": true
+    }
+  ],
+  "resolved_entities": [
+    {
+      "canonical_name": "MG",
+      "type": "PERSON",
+      "normalized_value": "MG",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "months",
+      "type": "DATE",
+      "normalized_value": "months",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "FullstackReact",
+      "type": "ORGANIZATION",
+      "normalized_value": "FullstackReact",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "0484-2955379",
+      "type": "PHONE",
+      "normalized_value": "04842955379",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Kalapurackal\nRd",
+      "type": "PERSON",
+      "normalized_value": "Kalapurackal\nRd",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    },
+    {
+      "canonical_name": "Vallathol",
+      "type": "LOCATION",
+      "normalized_value": "Vallathol",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ],
+      "confidence": 0.95
+    }
+  ],
+  "relationships": [],
+  "metadata": {
+    "document_id": "4eb393f4-4287-4dfc-b3c1-6a22b8c72c3b",
+    "tenant_id": "default_tenant",
+    "classification": {
+      "document_type": "GENERAL",
+      "domain": "GENERAL",
+      "sub_type": null,
+      "confidence": 0.6,
+      "language": "en",
+      "language_confidence": 0.98
+    },
+    "quality": {
+      "ocr_confidence": 1.0,
+      "noise_reduction_percentage": 0.0031,
+      "factual_consistency_score": 0.83,
+      "content_preservation_score": 1.0,
+      "composite_confidence_score": 0.8,
+      "validation_status": "PASSED"
+    },
+    "pii": {
+      "has_pii": true,
+      "detected_types": [
+        "PHONE"
+      ],
+      "redacted_count": 1,
+      "details": [
+        {
+          "type": "PHONE",
+          "span": [
+            549,
+            561
+          ]
+        }
+      ]
+    },
+    "keywords": [
+      "myblocks",
+      "date",
+      "29th",
+      "internship",
+      "certificate",
+      "certify",
+      "aboorvan",
+      "successfully",
+      "completed",
+      "months"
+    ],
+    "topics": [
+      "General Business Documentation"
+    ],
+    "summary": "MYBLOCKS\nDate:\nJun\n29th\nINTERNSHIP\nCERTIFICATE\nThis\nis\nto\ncertify\nthat\nMr.MG\nAboorvan\nhas\nsuccessfully\ncompleted\nan\nInternship\nwith\nMyblocks\nfor\nmonths. During\nthe\ninternship\nperiod,\nhe\nworked\non\nprojects\nrelated\nto\nMachine\nLearning,\nand\nFullstackReact. Throughout\nthe\ninternship,\nhe\ndemonstrated\nthe\nability\nto\nwork\nindependently\nand\neffectively\nhandle\nassigned\nresponsibilities.His\ncontributions\nand\nconduct\nduring\nthe\ninternship\nwere\ngood.",
+    "executive_bullets": [
+      "MYBLOCKS\nDate:\nJun\n29th\nINTERNSHIP\nCERTIFICATE\nThis\nis\nto\ncertify\nthat\nMr.MG\nAboorvan\nhas\nsuccessfully\ncompleted\nan\nInternship\nwith\nMyblocks\nfor\nmonths",
+      "During\nthe\ninternship\nperiod,\nhe\nworked\non\nprojects\nrelated\nto\nMachine\nLearning,\nand\nFullstackReact",
+      "Throughout\nthe\ninternship,\nhe\ndemonstrated\nthe\nability\nto\nwork\nindependently\nand\neffectively\nhandle\nassigned\nresponsibilities.His\ncontributions\nand\nconduct\nduring\nthe\ninternship\nwere\ngood."
+    ]
+  },
+  "quality": {
+    "ocr_confidence": 1.0,
+    "noise_reduction_percentage": 0.0031,
+    "factual_consistency_score": 0.83,
+    "content_preservation_score": 1.0,
+    "composite_confidence_score": 0.8,
+    "validation_status": "PASSED",
+    "quality_status": "PASSED",
+    "metrics": {
+      "factual_consistency_score": 0.83,
+      "classification_confidence": 0.6,
+      "entity_grounding_score": 0.83,
+      "relationship_grounding_score": 1.0,
+      "summary_grounding_score": 0.95,
+      "noise_reduction_ratio": 0.0031
+    },
+    "checks": {
+      "input_integrity": true,
+      "entity_evidence": true,
+      "relationship_evidence": true,
+      "domain_invariants": true
+    },
+    "requires_review": false,
+    "warnings": []
+  },
+  "pii": {
+    "has_pii": true,
+    "detected_types": [
+      "PHONE"
+    ],
+    "redacted_count": 1,
+    "details": [
+      {
+        "type": "PHONE",
+        "span": [
+          549,
+          561
+        ]
+      }
+    ]
+  },
+  "processing_duration_ms": 36.4,
+  "keywords": [
+    "myblocks",
+    "date",
+    "29th",
+    "internship",
+    "certificate",
+    "certify",
+    "aboorvan",
+    "successfully",
+    "completed",
+    "months"
+  ],
+  "summary": "MYBLOCKS\nDate:\nJun\n29th\nINTERNSHIP\nCERTIFICATE\nThis\nis\nto\ncertify\nthat\nMr.MG\nAboorvan\nhas\nsuccessfully\ncompleted\nan\nInternship\nwith\nMyblocks\nfor\nmonths. During\nthe\ninternship\nperiod,\nhe\nworked\non\nprojects\nrelated\nto\nMachine\nLearning,\nand\nFullstackReact. Throughout\nthe\ninternship,\nhe\ndemonstrated\nthe\nability\nto\nwork\nindependently\nand\neffectively\nhandle\nassigned\nresponsibilities.His\ncontributions\nand\nconduct\nduring\nthe\ninternship\nwere\ngood."
+}

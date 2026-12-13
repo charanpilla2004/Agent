@@ -1,0 +1,69 @@
+{
+  "manifest_version": "1.0.0",
+  "document_id": "3ad871a0-0a24-4ebe-8bb2-a145881a4c12",
+  "version": 2,
+  "tenant_id": "test_tenant",
+  "file_name": "test_doc.pdf",
+  "file_hash": "2ab94463e399ce58a21df28c88b429dd6c64637faadd1de7d8d44f10e4132415",
+  "mime_type": "application/pdf",
+  "file_size_bytes": 47,
+  "pipeline_type": "digital_pdf",
+  "primary_engine": "pdf-fallback",
+  "total_pages": 1,
+  "pages": [
+    {
+      "page_number": 1,
+      "classification": "digital",
+      "width": 0.0,
+      "height": 0.0,
+      "rotation": 0,
+      "has_tables": false,
+      "has_images": false,
+      "has_ocr": false,
+      "character_count": 50,
+      "element_count": 1,
+      "average_ocr_confidence": null
+    }
+  ],
+  "elements": [
+    {
+      "element_id": "elem_6220f04ae56b",
+      "page_number": 1,
+      "reading_order_index": 1,
+      "element_type": "paragraph",
+      "text": "[Document content extracted in fallback mode]",
+      "raw_text": null,
+      "bounding_box": null,
+      "confidence": 0.5,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 6,
+        "tenant_id": "test_tenant"
+      }
+    }
+  ],
+  "artifacts": {
+    "raw_document_path": "/Users/charanpilla/Desktop/Agent/storage_data/uploads/test_tenant/2ab94463e399ce58a21df28c88b429dd6c64637faadd1de7d8d44f10e4132415_test_doc.pdf",
+    "manifest_path": "tenants/test_tenant/documents/3ad871a0-0a24-4ebe-8bb2-a145881a4c12/manifest.json",
+    "extracted_json_path": "tenants/test_tenant/documents/3ad871a0-0a24-4ebe-8bb2-a145881a4c12/extracted.json",
+    "image_artifacts_dir": null,
+    "thumbnail_path": null
+  },
+  "quality_metrics": {
+    "ocr_confidence_score": 1.0,
+    "extraction_duration_ms": 5.17,
+    "total_characters": 45,
+    "total_elements": 1,
+    "total_tables": 0,
+    "total_images": 0,
+    "total_formulas": 0,
+    "estimated_tokens": 11,
+    "warnings": [
+      "Low text density detected (45.0 chars/page). Scanned document may need higher OCR contrast."
+    ]
+  },
+  "custom_metadata": {},
+  "ingested_at": "2026-11-17T05:09:33.888707Z",
+  "completed_at": "2026-11-17T05:09:33.888701Z"
+}

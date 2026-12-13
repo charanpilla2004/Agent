@@ -1,0 +1,297 @@
+{
+  "document_id": "a0d99f90-56c5-4ef8-9ed3-46d3428dfb9d",
+  "tenant_id": "abc",
+  "status": "COMPLETED",
+  "contract_version": "1.0.0",
+  "total_parent_chunks": 1,
+  "total_child_chunks": 2,
+  "total_chunks": 3,
+  "parent_chunks": [
+    {
+      "chunk_id": "chk_p_a0d99f90_p1_1",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "MYBLOCKS Date: Jun 29th INTERNSHIP CERTIFICATE This is to certify that Mr.MG Aboorvan has successfully completed an Internship with Myblocks for months. During the internship period, he worked on projects related to Machine Learning, and Fullstack- React. Throughout the internship, he demonstrated the ability to work independently and effectively handle assigned responsibilities.His contributions and conduct during the internship were good. We wish him all the best in his future academic and professional you have any questions please contact at 0484-2955379. For Myblocks Name:Manu S Designation:HR Manager IT Park,Kalapurackal Rd,Vallathol",
+      "contextualized_content": "[Document: Document_a0d99f90 | Section: Document_a0d99f90 | Page: 1 | Domain: GENERAL | Type: GENERAL]\nMYBLOCKS Date: Jun 29th INTERNSHIP CERTIFICATE This is to certify that Mr.MG Aboorvan has successfully completed an Internship with Myblocks for months. During the internship period, he worked on projects related to Machine Learning, and Fullstack- React. Throughout the internship, he demonstrated the ability to work independently and effectively handle assigned responsibilities.His contributions and conduct during the internship were good. We wish him all the best in his future academic and professional you have any questions please contact at 0484-2955379. For Myblocks Name:Manu S Designation:HR Manager IT Park,Kalapurackal Rd,Vallathol",
+      "metadata": {
+        "document_id": "a0d99f90-56c5-4ef8-9ed3-46d3428dfb9d",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 89,
+        "char_count": 646,
+        "section_path": "Document_a0d99f90",
+        "content_hash": "da237e5a2a29d0db",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_a0d99f90_p1_1",
+          "chk_c_a0d99f90_p1_2"
+        ],
+        "entities_present": [
+          "Jun 29th (EntityCategory.ORGANIZATION)",
+          "MG Aboorvan (EntityCategory.PERSON)",
+          "Myblocks (EntityCategory.ORGANIZATION)",
+          "months (EntityCategory.DATE)",
+          "Machine Learning (EntityCategory.PERSON)",
+          "0484-2955379 (EntityCategory.PHONE)",
+          "Myblocks (EntityCategory.ORGANIZATION)",
+          "Manu S Designation (EntityCategory.ORGANIZATION)",
+          "IT Park (EntityCategory.PERSON)",
+          "Kalapurackal Rd (EntityCategory.LOCATION)"
+        ],
+        "keywords_present": [
+          "effectively handle assigned responsibilities",
+          "jun 29th internship certificate",
+          "questions please contact",
+          "successfully completed",
+          "projects related",
+          "machine learning",
+          "work independently",
+          "future academic"
+        ],
+        "custom": {}
+      }
+    }
+  ],
+  "child_chunks": [
+    {
+      "chunk_id": "chk_c_a0d99f90_p1_1",
+      "parent_chunk_id": "chk_p_a0d99f90_p1_1",
+      "chunk_type": "child",
+      "chunk_index": 1,
+      "content": "MYBLOCKS Date: Jun 29th INTERNSHIP CERTIFICATE This is to certify that Mr.MG Aboorvan has successfully completed an Internship with Myblocks for months. During the internship period, he worked on projects related to Machine Learning, and Fullstack- React",
+      "contextualized_content": "[Document: Document_a0d99f90 | Section: Document_a0d99f90 | Page: 1 | Domain: GENERAL | Type: GENERAL]\nMYBLOCKS Date: Jun 29th INTERNSHIP CERTIFICATE This is to certify that Mr.MG Aboorvan has successfully completed an Internship with Myblocks for months. During the internship period, he worked on projects related to Machine Learning, and Fullstack- React",
+      "metadata": {
+        "document_id": "a0d99f90-56c5-4ef8-9ed3-46d3428dfb9d",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 37,
+        "char_count": 254,
+        "section_path": "Document_a0d99f90",
+        "content_hash": "79bce0142f1d979e",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_a0d99f90_p1_1",
+        "child_ids": [],
+        "entities_present": [
+          "Jun 29th (EntityCategory.ORGANIZATION)",
+          "MG Aboorvan (EntityCategory.PERSON)",
+          "Myblocks (EntityCategory.ORGANIZATION)",
+          "months (EntityCategory.DATE)",
+          "Machine Learning (EntityCategory.PERSON)",
+          "Myblocks (EntityCategory.ORGANIZATION)"
+        ],
+        "keywords_present": [
+          "jun 29th internship certificate",
+          "successfully completed",
+          "projects related",
+          "machine learning",
+          "internship period",
+          "myblocks date"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_a0d99f90_p1_2",
+      "parent_chunk_id": "chk_p_a0d99f90_p1_1",
+      "chunk_type": "child",
+      "chunk_index": 2,
+      "content": ". Throughout the internship, he demonstrated the ability to work independently and effectively handle assigned responsibilities.His contributions and conduct during the internship were good. We wish him all the best in his future academic and professional you have any questions please contact at 0484-2955379. For Myblocks Name:Manu S Designation:HR Manager IT Park,Kalapurackal Rd,Vallathol",
+      "contextualized_content": "[Document: Document_a0d99f90 | Section: Document_a0d99f90 | Page: 1 | Domain: GENERAL | Type: GENERAL]\n. Throughout the internship, he demonstrated the ability to work independently and effectively handle assigned responsibilities.His contributions and conduct during the internship were good. We wish him all the best in his future academic and professional you have any questions please contact at 0484-2955379. For Myblocks Name:Manu S Designation:HR Manager IT Park,Kalapurackal Rd,Vallathol",
+      "metadata": {
+        "document_id": "a0d99f90-56c5-4ef8-9ed3-46d3428dfb9d",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 53,
+        "char_count": 392,
+        "section_path": "Document_a0d99f90",
+        "content_hash": "a2fb433a13605fcb",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_a0d99f90_p1_1",
+        "child_ids": [],
+        "entities_present": [
+          "Myblocks (EntityCategory.ORGANIZATION)",
+          "0484-2955379 (EntityCategory.PHONE)",
+          "Myblocks (EntityCategory.ORGANIZATION)",
+          "Manu S Designation (EntityCategory.ORGANIZATION)",
+          "IT Park (EntityCategory.PERSON)",
+          "Kalapurackal Rd (EntityCategory.LOCATION)",
+          "Vallathol (EntityCategory.LOCATION)"
+        ],
+        "keywords_present": [
+          "effectively handle assigned responsibilities",
+          "questions please contact",
+          "work independently",
+          "future academic"
+        ],
+        "custom": {}
+      }
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "chk_p_a0d99f90_p1_1",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "MYBLOCKS Date: Jun 29th INTERNSHIP CERTIFICATE This is to certify that Mr.MG Aboorvan has successfully completed an Internship with Myblocks for months. During the internship period, he worked on projects related to Machine Learning, and Fullstack- React. Throughout the internship, he demonstrated the ability to work independently and effectively handle assigned responsibilities.His contributions and conduct during the internship were good. We wish him all the best in his future academic and professional you have any questions please contact at 0484-2955379. For Myblocks Name:Manu S Designation:HR Manager IT Park,Kalapurackal Rd,Vallathol",
+      "contextualized_content": "[Document: Document_a0d99f90 | Section: Document_a0d99f90 | Page: 1 | Domain: GENERAL | Type: GENERAL]\nMYBLOCKS Date: Jun 29th INTERNSHIP CERTIFICATE This is to certify that Mr.MG Aboorvan has successfully completed an Internship with Myblocks for months. During the internship period, he worked on projects related to Machine Learning, and Fullstack- React. Throughout the internship, he demonstrated the ability to work independently and effectively handle assigned responsibilities.His contributions and conduct during the internship were good. We wish him all the best in his future academic and professional you have any questions please contact at 0484-2955379. For Myblocks Name:Manu S Designation:HR Manager IT Park,Kalapurackal Rd,Vallathol",
+      "metadata": {
+        "document_id": "a0d99f90-56c5-4ef8-9ed3-46d3428dfb9d",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 89,
+        "char_count": 646,
+        "section_path": "Document_a0d99f90",
+        "content_hash": "da237e5a2a29d0db",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_a0d99f90_p1_1",
+          "chk_c_a0d99f90_p1_2"
+        ],
+        "entities_present": [
+          "Jun 29th (EntityCategory.ORGANIZATION)",
+          "MG Aboorvan (EntityCategory.PERSON)",
+          "Myblocks (EntityCategory.ORGANIZATION)",
+          "months (EntityCategory.DATE)",
+          "Machine Learning (EntityCategory.PERSON)",
+          "0484-2955379 (EntityCategory.PHONE)",
+          "Myblocks (EntityCategory.ORGANIZATION)",
+          "Manu S Designation (EntityCategory.ORGANIZATION)",
+          "IT Park (EntityCategory.PERSON)",
+          "Kalapurackal Rd (EntityCategory.LOCATION)"
+        ],
+        "keywords_present": [
+          "effectively handle assigned responsibilities",
+          "jun 29th internship certificate",
+          "questions please contact",
+          "successfully completed",
+          "projects related",
+          "machine learning",
+          "work independently",
+          "future academic"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_a0d99f90_p1_1",
+      "parent_chunk_id": "chk_p_a0d99f90_p1_1",
+      "chunk_type": "child",
+      "chunk_index": 1,
+      "content": "MYBLOCKS Date: Jun 29th INTERNSHIP CERTIFICATE This is to certify that Mr.MG Aboorvan has successfully completed an Internship with Myblocks for months. During the internship period, he worked on projects related to Machine Learning, and Fullstack- React",
+      "contextualized_content": "[Document: Document_a0d99f90 | Section: Document_a0d99f90 | Page: 1 | Domain: GENERAL | Type: GENERAL]\nMYBLOCKS Date: Jun 29th INTERNSHIP CERTIFICATE This is to certify that Mr.MG Aboorvan has successfully completed an Internship with Myblocks for months. During the internship period, he worked on projects related to Machine Learning, and Fullstack- React",
+      "metadata": {
+        "document_id": "a0d99f90-56c5-4ef8-9ed3-46d3428dfb9d",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 37,
+        "char_count": 254,
+        "section_path": "Document_a0d99f90",
+        "content_hash": "79bce0142f1d979e",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_a0d99f90_p1_1",
+        "child_ids": [],
+        "entities_present": [
+          "Jun 29th (EntityCategory.ORGANIZATION)",
+          "MG Aboorvan (EntityCategory.PERSON)",
+          "Myblocks (EntityCategory.ORGANIZATION)",
+          "months (EntityCategory.DATE)",
+          "Machine Learning (EntityCategory.PERSON)",
+          "Myblocks (EntityCategory.ORGANIZATION)"
+        ],
+        "keywords_present": [
+          "jun 29th internship certificate",
+          "successfully completed",
+          "projects related",
+          "machine learning",
+          "internship period",
+          "myblocks date"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_a0d99f90_p1_2",
+      "parent_chunk_id": "chk_p_a0d99f90_p1_1",
+      "chunk_type": "child",
+      "chunk_index": 2,
+      "content": ". Throughout the internship, he demonstrated the ability to work independently and effectively handle assigned responsibilities.His contributions and conduct during the internship were good. We wish him all the best in his future academic and professional you have any questions please contact at 0484-2955379. For Myblocks Name:Manu S Designation:HR Manager IT Park,Kalapurackal Rd,Vallathol",
+      "contextualized_content": "[Document: Document_a0d99f90 | Section: Document_a0d99f90 | Page: 1 | Domain: GENERAL | Type: GENERAL]\n. Throughout the internship, he demonstrated the ability to work independently and effectively handle assigned responsibilities.His contributions and conduct during the internship were good. We wish him all the best in his future academic and professional you have any questions please contact at 0484-2955379. For Myblocks Name:Manu S Designation:HR Manager IT Park,Kalapurackal Rd,Vallathol",
+      "metadata": {
+        "document_id": "a0d99f90-56c5-4ef8-9ed3-46d3428dfb9d",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 53,
+        "char_count": 392,
+        "section_path": "Document_a0d99f90",
+        "content_hash": "a2fb433a13605fcb",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_a0d99f90_p1_1",
+        "child_ids": [],
+        "entities_present": [
+          "Myblocks (EntityCategory.ORGANIZATION)",
+          "0484-2955379 (EntityCategory.PHONE)",
+          "Myblocks (EntityCategory.ORGANIZATION)",
+          "Manu S Designation (EntityCategory.ORGANIZATION)",
+          "IT Park (EntityCategory.PERSON)",
+          "Kalapurackal Rd (EntityCategory.LOCATION)",
+          "Vallathol (EntityCategory.LOCATION)"
+        ],
+        "keywords_present": [
+          "effectively handle assigned responsibilities",
+          "questions please contact",
+          "work independently",
+          "future academic"
+        ],
+        "custom": {}
+      }
+    }
+  ],
+  "parent_child_map": [
+    {
+      "parent_id": "chk_p_a0d99f90_p1_1",
+      "parent_content": "MYBLOCKS Date: Jun 29th INTERNSHIP CERTIFICATE This is to certify that Mr.MG Aboorvan has successfully completed an Internship with Myblocks for months. During the internship period, he worked on projects related to Machine Learning, and Fullstack- React. Throughout the internship, he demonstrated the ability to work independently and effectively handle assigned responsibilities.His contributions and conduct during the internship were good. We wish him all the best in his future academic and professional you have any questions please contact at 0484-2955379. For Myblocks Name:Manu S Designation:HR Manager IT Park,Kalapurackal Rd,Vallathol",
+      "child_chunk_ids": [
+        "chk_c_a0d99f90_p1_1",
+        "chk_c_a0d99f90_p1_2"
+      ],
+      "page_number": 1,
+      "section_path": "Document_a0d99f90",
+      "token_count": 89
+    }
+  ],
+  "strategy_distribution": {
+    "recursive": 1
+  },
+  "quality": {
+    "total_evaluated": 3,
+    "empty_chunks_rejected": 0,
+    "boundary_integrity_score": 1.0,
+    "parent_child_integrity_score": 1.0,
+    "duplicate_chunks_pruned": 0,
+    "validation_status": "PASSED",
+    "validation_notes": []
+  },
+  "processing_duration_ms": 1.02
+}

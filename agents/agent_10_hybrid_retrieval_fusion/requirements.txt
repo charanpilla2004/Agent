@@ -1,0 +1,9 @@
+# Dependencies for Agent 10 — Hybrid Retrieval & Fusion Agent
+fastapi>=0.115.0
+pydantic>=2.9.0
+pydantic-settings>=2.5.0
+PyYAML>=6.0.1
+prometheus-client>=0.20.0
+opentelemetry-api>=1.28.0
+pytest>=8.0.0
+httpx>=0.27.0

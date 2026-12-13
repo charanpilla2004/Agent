@@ -1,0 +1,1522 @@
+{
+  "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+  "tenant_id": "abc",
+  "status": "COMPLETED",
+  "contract_version": "1.0.0",
+  "total_parent_chunks": 7,
+  "total_child_chunks": 13,
+  "total_chunks": 20,
+  "parent_chunks": [
+    {
+      "chunk_id": "chk_p_1dd41182_p1_1",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "Pilla Sai Durga Charan\nMandapeta, Andhra Pradesh, 533308\n+91-9032857104 pillacharan2004@gmail.com https://www.linkedin.com/in/charanpilla/ charanpilla2004",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nPilla Sai Durga Charan\nMandapeta, Andhra Pradesh, 533308\n+91-9032857104 pillacharan2004@gmail.com https://www.linkedin.com/in/charanpilla/ charanpilla2004",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 12,
+        "char_count": 154,
+        "section_path": "Document_1dd41182",
+        "content_hash": "de072d1323f06931",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_1dd41182_p1_1"
+        ],
+        "entities_present": [
+          "Pilla Sai Durga (EntityCategory.PERSON)",
+          "Andhra Pradesh (EntityCategory.PERSON)",
+          "533308 (EntityCategory.DATE)",
+          "91-9032857104 (EntityCategory.PHONE)",
+          "pillacharan2004@gmail.com (EntityCategory.EMAIL)",
+          "Mandapeta, (EntityCategory.ORGANIZATION)",
+          "Andhra Pradesh (EntityCategory.PERSON)",
+          "Andhra Pradesh (EntityCategory.PERSON)"
+        ],
+        "keywords_present": [
+          "pilla sai durga charan"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_p_1dd41182_p1_2",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "Nov' 2026\nMeeting Intelligence | React.js| Node.js| Express.js| MySQL| LLM APIs| REST APIs|\nDesigned and developed an executive platform to automate multi-speaker meeting\n- transcription, identify discussion participants, and streamline corporate attendance compliance.\nImplemented an AI-driven synthesis pipeline that categorizes conversations into seven operational\n- buckets, extracting verified action items, project blockers, and confirmed decisions.\nBuilt an authoritative verification engine that validates employee identities against corporate registries,\n- enforces four-slot scheduling boundaries, and maintains an immutable compliance audit trail.\nCXO OS| | React.js|Node.js|Express.js |MySQL| LLM APIs| Aug' 2026\nDesigned and developed an enterprise platform to centralize strategic planning, track organizational\n- milestones, and manage multi-company operations.\nImplemented AI-powered market intelligence capabilities to evaluate competitor activities, analyze industry trends,\n- and generate data-driven strategic recommendations.\nBuilt financial and executive management modules covering startup valuation, funding readiness, investor pipeline\n- tracking, portfolio monitoring, and board governance.\nBussiness Valuation |React.js|Node.js|Express.js|Express.js|MySQL|LLM APIs| RAG Pipeline| Jun' 2026\nBuilt an AI-powered business valuation platform that analyzes financial data, revenue metrics, market benchmarks,\n- and company performance to generate comprehensive valuation insights.",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Projects | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nNov' 2026\nMeeting Intelligence | React.js| Node.js| Express.js| MySQL| LLM APIs| REST APIs|\nDesigned and developed an executive platform to automate multi-speaker meeting\n- transcription, identify discussion participants, and streamline corporate attendance compliance.\nImplemented an AI-driven synthesis pipeline that categorizes conversations into seven operational\n- buckets, extracting verified action items, project blockers, and confirmed decisions.\nBuilt an authoritative verification engine that validates employee identities against corporate registries,\n- enforces four-slot scheduling boundaries, and maintains an immutable compliance audit trail.\nCXO OS| | React.js|Node.js|Express.js |MySQL| LLM APIs| Aug' 2026\nDesigned and developed an enterprise platform to centralize strategic planning, track organizational\n- milestones, and manage multi-company operations.\nImplemented AI-powered market intelligence capabilities to evaluate competitor activities, analyze industry trends,\n- and generate data-driven strategic recommendations.\nBuilt financial and executive management modules covering startup valuation, funding readiness, investor pipeline\n- tracking, portfolio monitoring, and board governance.\nBussiness Valuation |React.js|Node.js|Express.js|Express.js|MySQL|LLM APIs| RAG Pipeline| Jun' 2026\nBuilt an AI-powered business valuation platform that analyzes financial data, revenue metrics, market benchmarks,\n- and company performance to generate comprehensive valuation insights.",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 175,
+        "char_count": 1502,
+        "section_path": "Document_1dd41182 > General > Projects",
+        "content_hash": "18161e4d3a1a651f",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_1dd41182_p1_2",
+          "chk_c_1dd41182_p1_3",
+          "chk_c_1dd41182_p1_4",
+          "chk_c_1dd41182_p1_5",
+          "chk_c_1dd41182_p1_6"
+        ],
+        "entities_present": [
+          "seven (EntityCategory.MISC)",
+          "four (EntityCategory.MISC)",
+          "CXO OS| (EntityCategory.ORGANIZATION)",
+          "2026 (EntityCategory.DATE)",
+          "' 2026 (EntityCategory.DATE)",
+          "SQL (EntityCategory.ORGANIZATION)",
+          "Multi (EntityCategory.LOCATION)",
+          "Node.js (EntityCategory.LOCATION)",
+          "Express.js (EntityCategory.LOCATION)",
+          "LLM (EntityCategory.ORGANIZATION)"
+        ],
+        "keywords_present": [
+          "executive management modules covering startup valuation",
+          "extracting verified action items",
+          "immutable compliance audit trail"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_p_1dd41182_p1_3",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 2,
+      "content": "Built an AI-powered business valuation platform that analyzes financial data, revenue metrics, market benchmarks,\n- and company performance to generate comprehensive valuation insights.\nIntegrated multiple data sources and valuation methodologies to improve valuation accuracy and provide\n- comparative market analysis for businesses and startups.\nImplemented secure user authentication, company data management, and personalized dashboards for generating\n- and accessing detailed valuation reports.",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Projects | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nBuilt an AI-powered business valuation platform that analyzes financial data, revenue metrics, market benchmarks,\n- and company performance to generate comprehensive valuation insights.\nIntegrated multiple data sources and valuation methodologies to improve valuation accuracy and provide\n- comparative market analysis for businesses and startups.\nImplemented secure user authentication, company data management, and personalized dashboards for generating\n- and accessing detailed valuation reports.",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 62,
+        "char_count": 499,
+        "section_path": "Document_1dd41182 > General > Projects",
+        "content_hash": "2473d2e694a56e1a",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_1dd41182_p1_7",
+          "chk_c_1dd41182_p1_8"
+        ],
+        "entities_present": [
+          "businesses (EntityCategory.ORGANIZATION)",
+          "generating (EntityCategory.ORGANIZATION)",
+          "Multi (EntityCategory.LOCATION)"
+        ],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_p_1dd41182_p1_4",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "Privacy and Security in Online Social Media Apr' 2025\nNPTEL - IIT Kharagpur\nReact - The Complete Guide May' 2025\nUdemy",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Certifications | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nPrivacy and Security in Online Social Media Apr' 2025\nNPTEL - IIT Kharagpur\nReact - The Complete Guide May' 2025\nUdemy",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 21,
+        "char_count": 118,
+        "section_path": "Document_1dd41182 > General > Certifications",
+        "content_hash": "7e3183d6af1738f4",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_1dd41182_p1_9"
+        ],
+        "entities_present": [
+          "' 2025 (EntityCategory.DATE)",
+          "NPTEL (EntityCategory.ORGANIZATION)"
+        ],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_p_1dd41182_p1_5",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "- Achieved top 10% in the NXT WAVE DSA contest Nov' 2024\n- Solved 300+ problems on Data Structures and Algorithms.",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Achievements | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\n- Achieved top 10% in the NXT WAVE DSA contest Nov' 2024\n- Solved 300+ problems on Data Structures and Algorithms.",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 21,
+        "char_count": 114,
+        "section_path": "Document_1dd41182 > General > Achievements",
+        "content_hash": "80ab6b1b0cd5faf4",
+        "strategy": "recursive",
+        "content_type": "list",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_1dd41182_p1_10"
+        ],
+        "entities_present": [
+          "10% (EntityCategory.PERCENT)",
+          "NXT (EntityCategory.ORGANIZATION)",
+          "' 2024 (EntityCategory.DATE)",
+          "300 (EntityCategory.MISC)",
+          "Data Structures (EntityCategory.ORGANIZATION)",
+          "Algorithms (EntityCategory.PERSON)",
+          "Algorithms (EntityCategory.PERSON)"
+        ],
+        "keywords_present": [
+          "nxt wave dsa contest nov"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_p_1dd41182_p1_6",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "Languages: C++, Python, JavaScript, SQL\nSkills: Data Structures and Algorithms, Responsive Web Design, Backend Development, Object-Oriented\nProgramming, RESTful API Development, Prompt Engineering, LLM Integration, Agentic Workflows, Multi-Agent\nSystems, RAG Architecture, Tool Calling, Function Calling, Semantic Search, Embeddings, Workflow Orchestration\nTechnologies/Frameworks: React.js, Node.js, Express.js, LangChain, LangGraph, MongoDB, MySQL, ChromaDB,\nTailwind CSS, Bootstrap\nTools: Git, GitHub, Postman, LLM APIs, Basic CI/CD",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Technical Skills | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nLanguages: C++, Python, JavaScript, SQL\nSkills: Data Structures and Algorithms, Responsive Web Design, Backend Development, Object-Oriented\nProgramming, RESTful API Development, Prompt Engineering, LLM Integration, Agentic Workflows, Multi-Agent\nSystems, RAG Architecture, Tool Calling, Function Calling, Semantic Search, Embeddings, Workflow Orchestration\nTechnologies/Frameworks: React.js, Node.js, Express.js, LangChain, LangGraph, MongoDB, MySQL, ChromaDB,\nTailwind CSS, Bootstrap\nTools: Git, GitHub, Postman, LLM APIs, Basic CI/CD",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 59,
+        "char_count": 535,
+        "section_path": "Document_1dd41182 > General > Technical Skills",
+        "content_hash": "13a5360e0c76316d",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_1dd41182_p1_11",
+          "chk_c_1dd41182_p1_12"
+        ],
+        "entities_present": [
+          "Data Structures (EntityCategory.ORGANIZATION)",
+          "Algorithms (EntityCategory.PERSON)",
+          "JavaScript (EntityCategory.ORGANIZATION)",
+          "SQL (EntityCategory.ORGANIZATION)",
+          "Algorithms (EntityCategory.PERSON)",
+          "Backend Development (EntityCategory.ORGANIZATION)",
+          "API Development (EntityCategory.ORGANIZATION)",
+          "Agentic Workflows (EntityCategory.PERSON)",
+          "Multi (EntityCategory.LOCATION)",
+          "RAG Architecture (EntityCategory.PERSON)"
+        ],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_p_1dd41182_p1_7",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "Lovely Professional University Aug' 2022 - Jun' 2026\nBachelors in Computer Science - CGPA - 7.00 Phagwara, Punjab\nSasi Junior College Jul' 2020 - May' 2022\nIntermediate - Percentage - 85.3%. Mandapeta, Andhra Pradesh\nSri Chaitanya Techno School Jun' 2016 - Apr' 2020\nMatriculation - Percentage - 100% Mandapeta, Andhra Pradesh",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Education | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nLovely Professional University Aug' 2022 - Jun' 2026\nBachelors in Computer Science - CGPA - 7.00 Phagwara, Punjab\nSasi Junior College Jul' 2020 - May' 2022\nIntermediate - Percentage - 85.3%. Mandapeta, Andhra Pradesh\nSri Chaitanya Techno School Jun' 2016 - Apr' 2020\nMatriculation - Percentage - 100% Mandapeta, Andhra Pradesh",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 51,
+        "char_count": 326,
+        "section_path": "Document_1dd41182 > General > Education",
+        "content_hash": "4df2619ef41c0d84",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_1dd41182_p1_13"
+        ],
+        "entities_present": [
+          "Andhra Pradesh (EntityCategory.PERSON)",
+          "2026 (EntityCategory.DATE)",
+          "' 2026 (EntityCategory.DATE)",
+          "Lovely Professional University Aug' 2022 - Jun' (EntityCategory.ORGANIZATION)",
+          "2026 (EntityCategory.DATE)",
+          "Phagwara (EntityCategory.PERSON)",
+          "Punjab\nSasi Junior College Jul' (EntityCategory.ORGANIZATION)",
+          "2020 - May' 2022 (EntityCategory.DATE)",
+          "Mandapeta, (EntityCategory.ORGANIZATION)",
+          "Andhra Pradesh (EntityCategory.PERSON)"
+        ],
+        "keywords_present": [
+          "sri chaitanya techno school jun",
+          "lovely professional university aug",
+          "sasi junior college jul"
+        ],
+        "custom": {}
+      }
+    }
+  ],
+  "child_chunks": [
+    {
+      "chunk_id": "chk_c_1dd41182_p1_1",
+      "parent_chunk_id": "chk_p_1dd41182_p1_1",
+      "chunk_type": "child",
+      "chunk_index": 1,
+      "content": "Pilla Sai Durga Charan\nMandapeta, Andhra Pradesh, 533308\n+91-9032857104 pillacharan2004@gmail.com https://www.linkedin.com/in/charanpilla/ charanpilla2004",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nPilla Sai Durga Charan\nMandapeta, Andhra Pradesh, 533308\n+91-9032857104 pillacharan2004@gmail.com https://www.linkedin.com/in/charanpilla/ charanpilla2004",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 12,
+        "char_count": 154,
+        "section_path": "Document_1dd41182",
+        "content_hash": "de072d1323f06931",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_1",
+        "child_ids": [],
+        "entities_present": [
+          "Pilla Sai Durga (EntityCategory.PERSON)",
+          "Andhra Pradesh (EntityCategory.PERSON)",
+          "533308 (EntityCategory.DATE)",
+          "91-9032857104 (EntityCategory.PHONE)",
+          "pillacharan2004@gmail.com (EntityCategory.EMAIL)",
+          "Mandapeta, (EntityCategory.ORGANIZATION)",
+          "Andhra Pradesh (EntityCategory.PERSON)",
+          "Andhra Pradesh (EntityCategory.PERSON)"
+        ],
+        "keywords_present": [
+          "pilla sai durga charan"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_2",
+      "parent_chunk_id": "chk_p_1dd41182_p1_2",
+      "chunk_type": "child",
+      "chunk_index": 2,
+      "content": "Nov' 2026\nMeeting Intelligence | React.js| Node.js| Express.js| MySQL| LLM APIs| REST APIs|\nDesigned and developed an executive platform to automate multi-speaker meeting\n- transcription, identify discussion participants, and streamline corporate attendance compliance.\nImplemented an AI-driven synthesis pipeline that categorizes conversations into seven operational",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Projects | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nNov' 2026\nMeeting Intelligence | React.js| Node.js| Express.js| MySQL| LLM APIs| REST APIs|\nDesigned and developed an executive platform to automate multi-speaker meeting\n- transcription, identify discussion participants, and streamline corporate attendance compliance.\nImplemented an AI-driven synthesis pipeline that categorizes conversations into seven operational",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 44,
+        "char_count": 367,
+        "section_path": "Document_1dd41182 > General > Projects",
+        "content_hash": "5389ab2be787ba9c",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_2",
+        "child_ids": [],
+        "entities_present": [
+          "seven (EntityCategory.MISC)",
+          "2026 (EntityCategory.DATE)",
+          "' 2026 (EntityCategory.DATE)",
+          "SQL (EntityCategory.ORGANIZATION)",
+          "Multi (EntityCategory.LOCATION)",
+          "Node.js (EntityCategory.LOCATION)",
+          "Express.js (EntityCategory.LOCATION)",
+          "LLM (EntityCategory.ORGANIZATION)",
+          "2026 (EntityCategory.DATE)"
+        ],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_3",
+      "parent_chunk_id": "chk_p_1dd41182_p1_2",
+      "chunk_type": "child",
+      "chunk_index": 3,
+      "content": "- buckets, extracting verified action items, project blockers, and confirmed decisions.\nBuilt an authoritative verification engine that validates employee identities against corporate registries,\n- enforces four-slot scheduling boundaries, and maintains an immutable compliance audit trail.\nCXO OS| | React.js|Node.js|Express.js |MySQL| LLM APIs| Aug' 2026",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Projects | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\n- buckets, extracting verified action items, project blockers, and confirmed decisions.\nBuilt an authoritative verification engine that validates employee identities against corporate registries,\n- enforces four-slot scheduling boundaries, and maintains an immutable compliance audit trail.\nCXO OS| | React.js|Node.js|Express.js |MySQL| LLM APIs| Aug' 2026",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 44,
+        "char_count": 356,
+        "section_path": "Document_1dd41182 > General > Projects",
+        "content_hash": "772120c5d6e81596",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_2",
+        "child_ids": [],
+        "entities_present": [
+          "four (EntityCategory.MISC)",
+          "CXO OS| (EntityCategory.ORGANIZATION)",
+          "2026 (EntityCategory.DATE)",
+          "' 2026 (EntityCategory.DATE)",
+          "SQL (EntityCategory.ORGANIZATION)",
+          "Node.js (EntityCategory.LOCATION)",
+          "Express.js (EntityCategory.LOCATION)",
+          "LLM (EntityCategory.ORGANIZATION)",
+          "2026 (EntityCategory.DATE)"
+        ],
+        "keywords_present": [
+          "extracting verified action items",
+          "immutable compliance audit trail"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_4",
+      "parent_chunk_id": "chk_p_1dd41182_p1_2",
+      "chunk_type": "child",
+      "chunk_index": 4,
+      "content": "Designed and developed an enterprise platform to centralize strategic planning, track organizational\n- milestones, and manage multi-company operations.\nImplemented AI-powered market intelligence capabilities to evaluate competitor activities, analyze industry trends,\n- and generate data-driven strategic recommendations.",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Projects | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nDesigned and developed an enterprise platform to centralize strategic planning, track organizational\n- milestones, and manage multi-company operations.\nImplemented AI-powered market intelligence capabilities to evaluate competitor activities, analyze industry trends,\n- and generate data-driven strategic recommendations.",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 36,
+        "char_count": 321,
+        "section_path": "Document_1dd41182 > General > Projects",
+        "content_hash": "af146c3ad2ca825f",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_2",
+        "child_ids": [],
+        "entities_present": [
+          "Multi (EntityCategory.LOCATION)"
+        ],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_5",
+      "parent_chunk_id": "chk_p_1dd41182_p1_2",
+      "chunk_type": "child",
+      "chunk_index": 5,
+      "content": "Built financial and executive management modules covering startup valuation, funding readiness, investor pipeline\n- tracking, portfolio monitoring, and board governance.\nBussiness Valuation |React.js|Node.js|Express.js|Express.js|MySQL|LLM APIs| RAG Pipeline| Jun' 2026\nBuilt an AI-powered business valuation platform that analyzes financial data, revenue metrics, market benchmarks,",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Projects | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nBuilt financial and executive management modules covering startup valuation, funding readiness, investor pipeline\n- tracking, portfolio monitoring, and board governance.\nBussiness Valuation |React.js|Node.js|Express.js|Express.js|MySQL|LLM APIs| RAG Pipeline| Jun' 2026\nBuilt an AI-powered business valuation platform that analyzes financial data, revenue metrics, market benchmarks,",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 42,
+        "char_count": 383,
+        "section_path": "Document_1dd41182 > General > Projects",
+        "content_hash": "9eff154072af765f",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_2",
+        "child_ids": [],
+        "entities_present": [
+          "2026 (EntityCategory.DATE)",
+          "' 2026 (EntityCategory.DATE)",
+          "SQL (EntityCategory.ORGANIZATION)",
+          "Node.js (EntityCategory.LOCATION)",
+          "Express.js (EntityCategory.LOCATION)",
+          "LLM (EntityCategory.ORGANIZATION)",
+          "2026 (EntityCategory.DATE)"
+        ],
+        "keywords_present": [
+          "executive management modules covering startup valuation"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_6",
+      "parent_chunk_id": "chk_p_1dd41182_p1_2",
+      "chunk_type": "child",
+      "chunk_index": 6,
+      "content": "- and company performance to generate comprehensive valuation insights.",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Projects | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\n- and company performance to generate comprehensive valuation insights.",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 9,
+        "char_count": 71,
+        "section_path": "Document_1dd41182 > General > Projects",
+        "content_hash": "5bf9ba8db1495daa",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_2",
+        "child_ids": [],
+        "entities_present": [],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_7",
+      "parent_chunk_id": "chk_p_1dd41182_p1_3",
+      "chunk_type": "child",
+      "chunk_index": 7,
+      "content": "Built an AI-powered business valuation platform that analyzes financial data, revenue metrics, market benchmarks,\n- and company performance to generate comprehensive valuation insights.\nIntegrated multiple data sources and valuation methodologies to improve valuation accuracy and provide\n- comparative market analysis for businesses and startups.",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Projects | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nBuilt an AI-powered business valuation platform that analyzes financial data, revenue metrics, market benchmarks,\n- and company performance to generate comprehensive valuation insights.\nIntegrated multiple data sources and valuation methodologies to improve valuation accuracy and provide\n- comparative market analysis for businesses and startups.",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 44,
+        "char_count": 347,
+        "section_path": "Document_1dd41182 > General > Projects",
+        "content_hash": "09af19a148c4e7f8",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_3",
+        "child_ids": [],
+        "entities_present": [
+          "businesses (EntityCategory.ORGANIZATION)",
+          "Multi (EntityCategory.LOCATION)"
+        ],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_8",
+      "parent_chunk_id": "chk_p_1dd41182_p1_3",
+      "chunk_type": "child",
+      "chunk_index": 8,
+      "content": "Implemented secure user authentication, company data management, and personalized dashboards for generating\n- and accessing detailed valuation reports.",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Projects | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nImplemented secure user authentication, company data management, and personalized dashboards for generating\n- and accessing detailed valuation reports.",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 18,
+        "char_count": 151,
+        "section_path": "Document_1dd41182 > General > Projects",
+        "content_hash": "ed835e37259907e8",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_3",
+        "child_ids": [],
+        "entities_present": [
+          "generating (EntityCategory.ORGANIZATION)"
+        ],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_9",
+      "parent_chunk_id": "chk_p_1dd41182_p1_4",
+      "chunk_type": "child",
+      "chunk_index": 9,
+      "content": "Privacy and Security in Online Social Media Apr' 2025\nNPTEL - IIT Kharagpur\nReact - The Complete Guide May' 2025\nUdemy",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Certifications | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nPrivacy and Security in Online Social Media Apr' 2025\nNPTEL - IIT Kharagpur\nReact - The Complete Guide May' 2025\nUdemy",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 21,
+        "char_count": 118,
+        "section_path": "Document_1dd41182 > General > Certifications",
+        "content_hash": "7e3183d6af1738f4",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_4",
+        "child_ids": [],
+        "entities_present": [
+          "' 2025 (EntityCategory.DATE)",
+          "NPTEL (EntityCategory.ORGANIZATION)"
+        ],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_10",
+      "parent_chunk_id": "chk_p_1dd41182_p1_5",
+      "chunk_type": "child",
+      "chunk_index": 10,
+      "content": "- Achieved top 10% in the NXT WAVE DSA contest Nov' 2024\n- Solved 300+ problems on Data Structures and Algorithms.",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Achievements | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\n- Achieved top 10% in the NXT WAVE DSA contest Nov' 2024\n- Solved 300+ problems on Data Structures and Algorithms.",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 21,
+        "char_count": 114,
+        "section_path": "Document_1dd41182 > General > Achievements",
+        "content_hash": "80ab6b1b0cd5faf4",
+        "strategy": "recursive",
+        "content_type": "list",
+        "parent_id": "chk_p_1dd41182_p1_5",
+        "child_ids": [],
+        "entities_present": [
+          "10% (EntityCategory.PERCENT)",
+          "NXT (EntityCategory.ORGANIZATION)",
+          "' 2024 (EntityCategory.DATE)",
+          "300 (EntityCategory.MISC)",
+          "Data Structures (EntityCategory.ORGANIZATION)",
+          "Algorithms (EntityCategory.PERSON)",
+          "Algorithms (EntityCategory.PERSON)"
+        ],
+        "keywords_present": [
+          "nxt wave dsa contest nov"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_11",
+      "parent_chunk_id": "chk_p_1dd41182_p1_6",
+      "chunk_type": "child",
+      "chunk_index": 11,
+      "content": "Languages: C++, Python, JavaScript, SQL\nSkills: Data Structures and Algorithms, Responsive Web Design, Backend Development, Object-Oriented\nProgramming, RESTful API Development, Prompt Engineering, LLM Integration, Agentic Workflows, Multi-Agent\nSystems, RAG Architecture, Tool Calling, Function Calling, Semantic Search, Embeddings, Workflow Orchestration",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Technical Skills | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nLanguages: C++, Python, JavaScript, SQL\nSkills: Data Structures and Algorithms, Responsive Web Design, Backend Development, Object-Oriented\nProgramming, RESTful API Development, Prompt Engineering, LLM Integration, Agentic Workflows, Multi-Agent\nSystems, RAG Architecture, Tool Calling, Function Calling, Semantic Search, Embeddings, Workflow Orchestration",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 39,
+        "char_count": 356,
+        "section_path": "Document_1dd41182 > General > Technical Skills",
+        "content_hash": "2ef229e8961072ba",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_6",
+        "child_ids": [],
+        "entities_present": [
+          "Data Structures (EntityCategory.ORGANIZATION)",
+          "Algorithms (EntityCategory.PERSON)",
+          "JavaScript (EntityCategory.ORGANIZATION)",
+          "SQL (EntityCategory.ORGANIZATION)",
+          "Algorithms (EntityCategory.PERSON)",
+          "Backend Development (EntityCategory.ORGANIZATION)",
+          "API Development (EntityCategory.ORGANIZATION)",
+          "Agentic Workflows (EntityCategory.PERSON)",
+          "Multi (EntityCategory.LOCATION)",
+          "RAG Architecture (EntityCategory.PERSON)"
+        ],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_12",
+      "parent_chunk_id": "chk_p_1dd41182_p1_6",
+      "chunk_type": "child",
+      "chunk_index": 12,
+      "content": "Technologies/Frameworks: React.js, Node.js, Express.js, LangChain, LangGraph, MongoDB, MySQL, ChromaDB,\nTailwind CSS, Bootstrap\nTools: Git, GitHub, Postman, LLM APIs, Basic CI/CD",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Technical Skills | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nTechnologies/Frameworks: React.js, Node.js, Express.js, LangChain, LangGraph, MongoDB, MySQL, ChromaDB,\nTailwind CSS, Bootstrap\nTools: Git, GitHub, Postman, LLM APIs, Basic CI/CD",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 20,
+        "char_count": 178,
+        "section_path": "Document_1dd41182 > General > Technical Skills",
+        "content_hash": "f104845b67e09098",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_6",
+        "child_ids": [],
+        "entities_present": [
+          "SQL (EntityCategory.ORGANIZATION)",
+          "Node.js (EntityCategory.LOCATION)",
+          "Express.js (EntityCategory.LOCATION)",
+          "LangChain (EntityCategory.ORGANIZATION)",
+          "LangGraph (EntityCategory.ORGANIZATION)",
+          "CSS (EntityCategory.ORGANIZATION)",
+          "Bootstrap\nTools: Git, GitHub (EntityCategory.ORGANIZATION)",
+          "LLM (EntityCategory.ORGANIZATION)"
+        ],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_13",
+      "parent_chunk_id": "chk_p_1dd41182_p1_7",
+      "chunk_type": "child",
+      "chunk_index": 13,
+      "content": "Lovely Professional University Aug' 2022 - Jun' 2026\nBachelors in Computer Science - CGPA - 7.00 Phagwara, Punjab\nSasi Junior College Jul' 2020 - May' 2022\nIntermediate - Percentage - 85.3%. Mandapeta, Andhra Pradesh\nSri Chaitanya Techno School Jun' 2016 - Apr' 2020\nMatriculation - Percentage - 100% Mandapeta, Andhra Pradesh",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Education | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nLovely Professional University Aug' 2022 - Jun' 2026\nBachelors in Computer Science - CGPA - 7.00 Phagwara, Punjab\nSasi Junior College Jul' 2020 - May' 2022\nIntermediate - Percentage - 85.3%. Mandapeta, Andhra Pradesh\nSri Chaitanya Techno School Jun' 2016 - Apr' 2020\nMatriculation - Percentage - 100% Mandapeta, Andhra Pradesh",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 51,
+        "char_count": 326,
+        "section_path": "Document_1dd41182 > General > Education",
+        "content_hash": "4df2619ef41c0d84",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_7",
+        "child_ids": [],
+        "entities_present": [
+          "Andhra Pradesh (EntityCategory.PERSON)",
+          "2026 (EntityCategory.DATE)",
+          "' 2026 (EntityCategory.DATE)",
+          "Lovely Professional University Aug' 2022 - Jun' (EntityCategory.ORGANIZATION)",
+          "2026 (EntityCategory.DATE)",
+          "Phagwara (EntityCategory.PERSON)",
+          "Punjab\nSasi Junior College Jul' (EntityCategory.ORGANIZATION)",
+          "2020 - May' 2022 (EntityCategory.DATE)",
+          "Mandapeta, (EntityCategory.ORGANIZATION)",
+          "Andhra Pradesh (EntityCategory.PERSON)"
+        ],
+        "keywords_present": [
+          "sri chaitanya techno school jun",
+          "lovely professional university aug",
+          "sasi junior college jul"
+        ],
+        "custom": {}
+      }
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "chk_p_1dd41182_p1_1",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "Pilla Sai Durga Charan\nMandapeta, Andhra Pradesh, 533308\n+91-9032857104 pillacharan2004@gmail.com https://www.linkedin.com/in/charanpilla/ charanpilla2004",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nPilla Sai Durga Charan\nMandapeta, Andhra Pradesh, 533308\n+91-9032857104 pillacharan2004@gmail.com https://www.linkedin.com/in/charanpilla/ charanpilla2004",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 12,
+        "char_count": 154,
+        "section_path": "Document_1dd41182",
+        "content_hash": "de072d1323f06931",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_1dd41182_p1_1"
+        ],
+        "entities_present": [
+          "Pilla Sai Durga (EntityCategory.PERSON)",
+          "Andhra Pradesh (EntityCategory.PERSON)",
+          "533308 (EntityCategory.DATE)",
+          "91-9032857104 (EntityCategory.PHONE)",
+          "pillacharan2004@gmail.com (EntityCategory.EMAIL)",
+          "Mandapeta, (EntityCategory.ORGANIZATION)",
+          "Andhra Pradesh (EntityCategory.PERSON)",
+          "Andhra Pradesh (EntityCategory.PERSON)"
+        ],
+        "keywords_present": [
+          "pilla sai durga charan"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_p_1dd41182_p1_2",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "Nov' 2026\nMeeting Intelligence | React.js| Node.js| Express.js| MySQL| LLM APIs| REST APIs|\nDesigned and developed an executive platform to automate multi-speaker meeting\n- transcription, identify discussion participants, and streamline corporate attendance compliance.\nImplemented an AI-driven synthesis pipeline that categorizes conversations into seven operational\n- buckets, extracting verified action items, project blockers, and confirmed decisions.\nBuilt an authoritative verification engine that validates employee identities against corporate registries,\n- enforces four-slot scheduling boundaries, and maintains an immutable compliance audit trail.\nCXO OS| | React.js|Node.js|Express.js |MySQL| LLM APIs| Aug' 2026\nDesigned and developed an enterprise platform to centralize strategic planning, track organizational\n- milestones, and manage multi-company operations.\nImplemented AI-powered market intelligence capabilities to evaluate competitor activities, analyze industry trends,\n- and generate data-driven strategic recommendations.\nBuilt financial and executive management modules covering startup valuation, funding readiness, investor pipeline\n- tracking, portfolio monitoring, and board governance.\nBussiness Valuation |React.js|Node.js|Express.js|Express.js|MySQL|LLM APIs| RAG Pipeline| Jun' 2026\nBuilt an AI-powered business valuation platform that analyzes financial data, revenue metrics, market benchmarks,\n- and company performance to generate comprehensive valuation insights.",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Projects | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nNov' 2026\nMeeting Intelligence | React.js| Node.js| Express.js| MySQL| LLM APIs| REST APIs|\nDesigned and developed an executive platform to automate multi-speaker meeting\n- transcription, identify discussion participants, and streamline corporate attendance compliance.\nImplemented an AI-driven synthesis pipeline that categorizes conversations into seven operational\n- buckets, extracting verified action items, project blockers, and confirmed decisions.\nBuilt an authoritative verification engine that validates employee identities against corporate registries,\n- enforces four-slot scheduling boundaries, and maintains an immutable compliance audit trail.\nCXO OS| | React.js|Node.js|Express.js |MySQL| LLM APIs| Aug' 2026\nDesigned and developed an enterprise platform to centralize strategic planning, track organizational\n- milestones, and manage multi-company operations.\nImplemented AI-powered market intelligence capabilities to evaluate competitor activities, analyze industry trends,\n- and generate data-driven strategic recommendations.\nBuilt financial and executive management modules covering startup valuation, funding readiness, investor pipeline\n- tracking, portfolio monitoring, and board governance.\nBussiness Valuation |React.js|Node.js|Express.js|Express.js|MySQL|LLM APIs| RAG Pipeline| Jun' 2026\nBuilt an AI-powered business valuation platform that analyzes financial data, revenue metrics, market benchmarks,\n- and company performance to generate comprehensive valuation insights.",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 175,
+        "char_count": 1502,
+        "section_path": "Document_1dd41182 > General > Projects",
+        "content_hash": "18161e4d3a1a651f",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_1dd41182_p1_2",
+          "chk_c_1dd41182_p1_3",
+          "chk_c_1dd41182_p1_4",
+          "chk_c_1dd41182_p1_5",
+          "chk_c_1dd41182_p1_6"
+        ],
+        "entities_present": [
+          "seven (EntityCategory.MISC)",
+          "four (EntityCategory.MISC)",
+          "CXO OS| (EntityCategory.ORGANIZATION)",
+          "2026 (EntityCategory.DATE)",
+          "' 2026 (EntityCategory.DATE)",
+          "SQL (EntityCategory.ORGANIZATION)",
+          "Multi (EntityCategory.LOCATION)",
+          "Node.js (EntityCategory.LOCATION)",
+          "Express.js (EntityCategory.LOCATION)",
+          "LLM (EntityCategory.ORGANIZATION)"
+        ],
+        "keywords_present": [
+          "executive management modules covering startup valuation",
+          "extracting verified action items",
+          "immutable compliance audit trail"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_p_1dd41182_p1_3",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 2,
+      "content": "Built an AI-powered business valuation platform that analyzes financial data, revenue metrics, market benchmarks,\n- and company performance to generate comprehensive valuation insights.\nIntegrated multiple data sources and valuation methodologies to improve valuation accuracy and provide\n- comparative market analysis for businesses and startups.\nImplemented secure user authentication, company data management, and personalized dashboards for generating\n- and accessing detailed valuation reports.",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Projects | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nBuilt an AI-powered business valuation platform that analyzes financial data, revenue metrics, market benchmarks,\n- and company performance to generate comprehensive valuation insights.\nIntegrated multiple data sources and valuation methodologies to improve valuation accuracy and provide\n- comparative market analysis for businesses and startups.\nImplemented secure user authentication, company data management, and personalized dashboards for generating\n- and accessing detailed valuation reports.",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 62,
+        "char_count": 499,
+        "section_path": "Document_1dd41182 > General > Projects",
+        "content_hash": "2473d2e694a56e1a",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_1dd41182_p1_7",
+          "chk_c_1dd41182_p1_8"
+        ],
+        "entities_present": [
+          "businesses (EntityCategory.ORGANIZATION)",
+          "generating (EntityCategory.ORGANIZATION)",
+          "Multi (EntityCategory.LOCATION)"
+        ],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_p_1dd41182_p1_4",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "Privacy and Security in Online Social Media Apr' 2025\nNPTEL - IIT Kharagpur\nReact - The Complete Guide May' 2025\nUdemy",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Certifications | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nPrivacy and Security in Online Social Media Apr' 2025\nNPTEL - IIT Kharagpur\nReact - The Complete Guide May' 2025\nUdemy",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 21,
+        "char_count": 118,
+        "section_path": "Document_1dd41182 > General > Certifications",
+        "content_hash": "7e3183d6af1738f4",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_1dd41182_p1_9"
+        ],
+        "entities_present": [
+          "' 2025 (EntityCategory.DATE)",
+          "NPTEL (EntityCategory.ORGANIZATION)"
+        ],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_p_1dd41182_p1_5",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "- Achieved top 10% in the NXT WAVE DSA contest Nov' 2024\n- Solved 300+ problems on Data Structures and Algorithms.",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Achievements | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\n- Achieved top 10% in the NXT WAVE DSA contest Nov' 2024\n- Solved 300+ problems on Data Structures and Algorithms.",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 21,
+        "char_count": 114,
+        "section_path": "Document_1dd41182 > General > Achievements",
+        "content_hash": "80ab6b1b0cd5faf4",
+        "strategy": "recursive",
+        "content_type": "list",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_1dd41182_p1_10"
+        ],
+        "entities_present": [
+          "10% (EntityCategory.PERCENT)",
+          "NXT (EntityCategory.ORGANIZATION)",
+          "' 2024 (EntityCategory.DATE)",
+          "300 (EntityCategory.MISC)",
+          "Data Structures (EntityCategory.ORGANIZATION)",
+          "Algorithms (EntityCategory.PERSON)",
+          "Algorithms (EntityCategory.PERSON)"
+        ],
+        "keywords_present": [
+          "nxt wave dsa contest nov"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_p_1dd41182_p1_6",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "Languages: C++, Python, JavaScript, SQL\nSkills: Data Structures and Algorithms, Responsive Web Design, Backend Development, Object-Oriented\nProgramming, RESTful API Development, Prompt Engineering, LLM Integration, Agentic Workflows, Multi-Agent\nSystems, RAG Architecture, Tool Calling, Function Calling, Semantic Search, Embeddings, Workflow Orchestration\nTechnologies/Frameworks: React.js, Node.js, Express.js, LangChain, LangGraph, MongoDB, MySQL, ChromaDB,\nTailwind CSS, Bootstrap\nTools: Git, GitHub, Postman, LLM APIs, Basic CI/CD",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Technical Skills | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nLanguages: C++, Python, JavaScript, SQL\nSkills: Data Structures and Algorithms, Responsive Web Design, Backend Development, Object-Oriented\nProgramming, RESTful API Development, Prompt Engineering, LLM Integration, Agentic Workflows, Multi-Agent\nSystems, RAG Architecture, Tool Calling, Function Calling, Semantic Search, Embeddings, Workflow Orchestration\nTechnologies/Frameworks: React.js, Node.js, Express.js, LangChain, LangGraph, MongoDB, MySQL, ChromaDB,\nTailwind CSS, Bootstrap\nTools: Git, GitHub, Postman, LLM APIs, Basic CI/CD",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 59,
+        "char_count": 535,
+        "section_path": "Document_1dd41182 > General > Technical Skills",
+        "content_hash": "13a5360e0c76316d",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_1dd41182_p1_11",
+          "chk_c_1dd41182_p1_12"
+        ],
+        "entities_present": [
+          "Data Structures (EntityCategory.ORGANIZATION)",
+          "Algorithms (EntityCategory.PERSON)",
+          "JavaScript (EntityCategory.ORGANIZATION)",
+          "SQL (EntityCategory.ORGANIZATION)",
+          "Algorithms (EntityCategory.PERSON)",
+          "Backend Development (EntityCategory.ORGANIZATION)",
+          "API Development (EntityCategory.ORGANIZATION)",
+          "Agentic Workflows (EntityCategory.PERSON)",
+          "Multi (EntityCategory.LOCATION)",
+          "RAG Architecture (EntityCategory.PERSON)"
+        ],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_p_1dd41182_p1_7",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "Lovely Professional University Aug' 2022 - Jun' 2026\nBachelors in Computer Science - CGPA - 7.00 Phagwara, Punjab\nSasi Junior College Jul' 2020 - May' 2022\nIntermediate - Percentage - 85.3%. Mandapeta, Andhra Pradesh\nSri Chaitanya Techno School Jun' 2016 - Apr' 2020\nMatriculation - Percentage - 100% Mandapeta, Andhra Pradesh",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Education | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nLovely Professional University Aug' 2022 - Jun' 2026\nBachelors in Computer Science - CGPA - 7.00 Phagwara, Punjab\nSasi Junior College Jul' 2020 - May' 2022\nIntermediate - Percentage - 85.3%. Mandapeta, Andhra Pradesh\nSri Chaitanya Techno School Jun' 2016 - Apr' 2020\nMatriculation - Percentage - 100% Mandapeta, Andhra Pradesh",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 51,
+        "char_count": 326,
+        "section_path": "Document_1dd41182 > General > Education",
+        "content_hash": "4df2619ef41c0d84",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_1dd41182_p1_13"
+        ],
+        "entities_present": [
+          "Andhra Pradesh (EntityCategory.PERSON)",
+          "2026 (EntityCategory.DATE)",
+          "' 2026 (EntityCategory.DATE)",
+          "Lovely Professional University Aug' 2022 - Jun' (EntityCategory.ORGANIZATION)",
+          "2026 (EntityCategory.DATE)",
+          "Phagwara (EntityCategory.PERSON)",
+          "Punjab\nSasi Junior College Jul' (EntityCategory.ORGANIZATION)",
+          "2020 - May' 2022 (EntityCategory.DATE)",
+          "Mandapeta, (EntityCategory.ORGANIZATION)",
+          "Andhra Pradesh (EntityCategory.PERSON)"
+        ],
+        "keywords_present": [
+          "sri chaitanya techno school jun",
+          "lovely professional university aug",
+          "sasi junior college jul"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_1",
+      "parent_chunk_id": "chk_p_1dd41182_p1_1",
+      "chunk_type": "child",
+      "chunk_index": 1,
+      "content": "Pilla Sai Durga Charan\nMandapeta, Andhra Pradesh, 533308\n+91-9032857104 pillacharan2004@gmail.com https://www.linkedin.com/in/charanpilla/ charanpilla2004",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nPilla Sai Durga Charan\nMandapeta, Andhra Pradesh, 533308\n+91-9032857104 pillacharan2004@gmail.com https://www.linkedin.com/in/charanpilla/ charanpilla2004",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 12,
+        "char_count": 154,
+        "section_path": "Document_1dd41182",
+        "content_hash": "de072d1323f06931",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_1",
+        "child_ids": [],
+        "entities_present": [
+          "Pilla Sai Durga (EntityCategory.PERSON)",
+          "Andhra Pradesh (EntityCategory.PERSON)",
+          "533308 (EntityCategory.DATE)",
+          "91-9032857104 (EntityCategory.PHONE)",
+          "pillacharan2004@gmail.com (EntityCategory.EMAIL)",
+          "Mandapeta, (EntityCategory.ORGANIZATION)",
+          "Andhra Pradesh (EntityCategory.PERSON)",
+          "Andhra Pradesh (EntityCategory.PERSON)"
+        ],
+        "keywords_present": [
+          "pilla sai durga charan"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_2",
+      "parent_chunk_id": "chk_p_1dd41182_p1_2",
+      "chunk_type": "child",
+      "chunk_index": 2,
+      "content": "Nov' 2026\nMeeting Intelligence | React.js| Node.js| Express.js| MySQL| LLM APIs| REST APIs|\nDesigned and developed an executive platform to automate multi-speaker meeting\n- transcription, identify discussion participants, and streamline corporate attendance compliance.\nImplemented an AI-driven synthesis pipeline that categorizes conversations into seven operational",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Projects | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nNov' 2026\nMeeting Intelligence | React.js| Node.js| Express.js| MySQL| LLM APIs| REST APIs|\nDesigned and developed an executive platform to automate multi-speaker meeting\n- transcription, identify discussion participants, and streamline corporate attendance compliance.\nImplemented an AI-driven synthesis pipeline that categorizes conversations into seven operational",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 44,
+        "char_count": 367,
+        "section_path": "Document_1dd41182 > General > Projects",
+        "content_hash": "5389ab2be787ba9c",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_2",
+        "child_ids": [],
+        "entities_present": [
+          "seven (EntityCategory.MISC)",
+          "2026 (EntityCategory.DATE)",
+          "' 2026 (EntityCategory.DATE)",
+          "SQL (EntityCategory.ORGANIZATION)",
+          "Multi (EntityCategory.LOCATION)",
+          "Node.js (EntityCategory.LOCATION)",
+          "Express.js (EntityCategory.LOCATION)",
+          "LLM (EntityCategory.ORGANIZATION)",
+          "2026 (EntityCategory.DATE)"
+        ],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_3",
+      "parent_chunk_id": "chk_p_1dd41182_p1_2",
+      "chunk_type": "child",
+      "chunk_index": 3,
+      "content": "- buckets, extracting verified action items, project blockers, and confirmed decisions.\nBuilt an authoritative verification engine that validates employee identities against corporate registries,\n- enforces four-slot scheduling boundaries, and maintains an immutable compliance audit trail.\nCXO OS| | React.js|Node.js|Express.js |MySQL| LLM APIs| Aug' 2026",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Projects | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\n- buckets, extracting verified action items, project blockers, and confirmed decisions.\nBuilt an authoritative verification engine that validates employee identities against corporate registries,\n- enforces four-slot scheduling boundaries, and maintains an immutable compliance audit trail.\nCXO OS| | React.js|Node.js|Express.js |MySQL| LLM APIs| Aug' 2026",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 44,
+        "char_count": 356,
+        "section_path": "Document_1dd41182 > General > Projects",
+        "content_hash": "772120c5d6e81596",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_2",
+        "child_ids": [],
+        "entities_present": [
+          "four (EntityCategory.MISC)",
+          "CXO OS| (EntityCategory.ORGANIZATION)",
+          "2026 (EntityCategory.DATE)",
+          "' 2026 (EntityCategory.DATE)",
+          "SQL (EntityCategory.ORGANIZATION)",
+          "Node.js (EntityCategory.LOCATION)",
+          "Express.js (EntityCategory.LOCATION)",
+          "LLM (EntityCategory.ORGANIZATION)",
+          "2026 (EntityCategory.DATE)"
+        ],
+        "keywords_present": [
+          "extracting verified action items",
+          "immutable compliance audit trail"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_4",
+      "parent_chunk_id": "chk_p_1dd41182_p1_2",
+      "chunk_type": "child",
+      "chunk_index": 4,
+      "content": "Designed and developed an enterprise platform to centralize strategic planning, track organizational\n- milestones, and manage multi-company operations.\nImplemented AI-powered market intelligence capabilities to evaluate competitor activities, analyze industry trends,\n- and generate data-driven strategic recommendations.",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Projects | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nDesigned and developed an enterprise platform to centralize strategic planning, track organizational\n- milestones, and manage multi-company operations.\nImplemented AI-powered market intelligence capabilities to evaluate competitor activities, analyze industry trends,\n- and generate data-driven strategic recommendations.",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 36,
+        "char_count": 321,
+        "section_path": "Document_1dd41182 > General > Projects",
+        "content_hash": "af146c3ad2ca825f",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_2",
+        "child_ids": [],
+        "entities_present": [
+          "Multi (EntityCategory.LOCATION)"
+        ],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_5",
+      "parent_chunk_id": "chk_p_1dd41182_p1_2",
+      "chunk_type": "child",
+      "chunk_index": 5,
+      "content": "Built financial and executive management modules covering startup valuation, funding readiness, investor pipeline\n- tracking, portfolio monitoring, and board governance.\nBussiness Valuation |React.js|Node.js|Express.js|Express.js|MySQL|LLM APIs| RAG Pipeline| Jun' 2026\nBuilt an AI-powered business valuation platform that analyzes financial data, revenue metrics, market benchmarks,",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Projects | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nBuilt financial and executive management modules covering startup valuation, funding readiness, investor pipeline\n- tracking, portfolio monitoring, and board governance.\nBussiness Valuation |React.js|Node.js|Express.js|Express.js|MySQL|LLM APIs| RAG Pipeline| Jun' 2026\nBuilt an AI-powered business valuation platform that analyzes financial data, revenue metrics, market benchmarks,",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 42,
+        "char_count": 383,
+        "section_path": "Document_1dd41182 > General > Projects",
+        "content_hash": "9eff154072af765f",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_2",
+        "child_ids": [],
+        "entities_present": [
+          "2026 (EntityCategory.DATE)",
+          "' 2026 (EntityCategory.DATE)",
+          "SQL (EntityCategory.ORGANIZATION)",
+          "Node.js (EntityCategory.LOCATION)",
+          "Express.js (EntityCategory.LOCATION)",
+          "LLM (EntityCategory.ORGANIZATION)",
+          "2026 (EntityCategory.DATE)"
+        ],
+        "keywords_present": [
+          "executive management modules covering startup valuation"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_6",
+      "parent_chunk_id": "chk_p_1dd41182_p1_2",
+      "chunk_type": "child",
+      "chunk_index": 6,
+      "content": "- and company performance to generate comprehensive valuation insights.",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Projects | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\n- and company performance to generate comprehensive valuation insights.",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 9,
+        "char_count": 71,
+        "section_path": "Document_1dd41182 > General > Projects",
+        "content_hash": "5bf9ba8db1495daa",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_2",
+        "child_ids": [],
+        "entities_present": [],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_7",
+      "parent_chunk_id": "chk_p_1dd41182_p1_3",
+      "chunk_type": "child",
+      "chunk_index": 7,
+      "content": "Built an AI-powered business valuation platform that analyzes financial data, revenue metrics, market benchmarks,\n- and company performance to generate comprehensive valuation insights.\nIntegrated multiple data sources and valuation methodologies to improve valuation accuracy and provide\n- comparative market analysis for businesses and startups.",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Projects | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nBuilt an AI-powered business valuation platform that analyzes financial data, revenue metrics, market benchmarks,\n- and company performance to generate comprehensive valuation insights.\nIntegrated multiple data sources and valuation methodologies to improve valuation accuracy and provide\n- comparative market analysis for businesses and startups.",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 44,
+        "char_count": 347,
+        "section_path": "Document_1dd41182 > General > Projects",
+        "content_hash": "09af19a148c4e7f8",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_3",
+        "child_ids": [],
+        "entities_present": [
+          "businesses (EntityCategory.ORGANIZATION)",
+          "Multi (EntityCategory.LOCATION)"
+        ],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_8",
+      "parent_chunk_id": "chk_p_1dd41182_p1_3",
+      "chunk_type": "child",
+      "chunk_index": 8,
+      "content": "Implemented secure user authentication, company data management, and personalized dashboards for generating\n- and accessing detailed valuation reports.",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Projects | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nImplemented secure user authentication, company data management, and personalized dashboards for generating\n- and accessing detailed valuation reports.",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 18,
+        "char_count": 151,
+        "section_path": "Document_1dd41182 > General > Projects",
+        "content_hash": "ed835e37259907e8",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_3",
+        "child_ids": [],
+        "entities_present": [
+          "generating (EntityCategory.ORGANIZATION)"
+        ],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_9",
+      "parent_chunk_id": "chk_p_1dd41182_p1_4",
+      "chunk_type": "child",
+      "chunk_index": 9,
+      "content": "Privacy and Security in Online Social Media Apr' 2025\nNPTEL - IIT Kharagpur\nReact - The Complete Guide May' 2025\nUdemy",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Certifications | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nPrivacy and Security in Online Social Media Apr' 2025\nNPTEL - IIT Kharagpur\nReact - The Complete Guide May' 2025\nUdemy",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 21,
+        "char_count": 118,
+        "section_path": "Document_1dd41182 > General > Certifications",
+        "content_hash": "7e3183d6af1738f4",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_4",
+        "child_ids": [],
+        "entities_present": [
+          "' 2025 (EntityCategory.DATE)",
+          "NPTEL (EntityCategory.ORGANIZATION)"
+        ],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_10",
+      "parent_chunk_id": "chk_p_1dd41182_p1_5",
+      "chunk_type": "child",
+      "chunk_index": 10,
+      "content": "- Achieved top 10% in the NXT WAVE DSA contest Nov' 2024\n- Solved 300+ problems on Data Structures and Algorithms.",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Achievements | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\n- Achieved top 10% in the NXT WAVE DSA contest Nov' 2024\n- Solved 300+ problems on Data Structures and Algorithms.",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 21,
+        "char_count": 114,
+        "section_path": "Document_1dd41182 > General > Achievements",
+        "content_hash": "80ab6b1b0cd5faf4",
+        "strategy": "recursive",
+        "content_type": "list",
+        "parent_id": "chk_p_1dd41182_p1_5",
+        "child_ids": [],
+        "entities_present": [
+          "10% (EntityCategory.PERCENT)",
+          "NXT (EntityCategory.ORGANIZATION)",
+          "' 2024 (EntityCategory.DATE)",
+          "300 (EntityCategory.MISC)",
+          "Data Structures (EntityCategory.ORGANIZATION)",
+          "Algorithms (EntityCategory.PERSON)",
+          "Algorithms (EntityCategory.PERSON)"
+        ],
+        "keywords_present": [
+          "nxt wave dsa contest nov"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_11",
+      "parent_chunk_id": "chk_p_1dd41182_p1_6",
+      "chunk_type": "child",
+      "chunk_index": 11,
+      "content": "Languages: C++, Python, JavaScript, SQL\nSkills: Data Structures and Algorithms, Responsive Web Design, Backend Development, Object-Oriented\nProgramming, RESTful API Development, Prompt Engineering, LLM Integration, Agentic Workflows, Multi-Agent\nSystems, RAG Architecture, Tool Calling, Function Calling, Semantic Search, Embeddings, Workflow Orchestration",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Technical Skills | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nLanguages: C++, Python, JavaScript, SQL\nSkills: Data Structures and Algorithms, Responsive Web Design, Backend Development, Object-Oriented\nProgramming, RESTful API Development, Prompt Engineering, LLM Integration, Agentic Workflows, Multi-Agent\nSystems, RAG Architecture, Tool Calling, Function Calling, Semantic Search, Embeddings, Workflow Orchestration",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 39,
+        "char_count": 356,
+        "section_path": "Document_1dd41182 > General > Technical Skills",
+        "content_hash": "2ef229e8961072ba",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_6",
+        "child_ids": [],
+        "entities_present": [
+          "Data Structures (EntityCategory.ORGANIZATION)",
+          "Algorithms (EntityCategory.PERSON)",
+          "JavaScript (EntityCategory.ORGANIZATION)",
+          "SQL (EntityCategory.ORGANIZATION)",
+          "Algorithms (EntityCategory.PERSON)",
+          "Backend Development (EntityCategory.ORGANIZATION)",
+          "API Development (EntityCategory.ORGANIZATION)",
+          "Agentic Workflows (EntityCategory.PERSON)",
+          "Multi (EntityCategory.LOCATION)",
+          "RAG Architecture (EntityCategory.PERSON)"
+        ],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_12",
+      "parent_chunk_id": "chk_p_1dd41182_p1_6",
+      "chunk_type": "child",
+      "chunk_index": 12,
+      "content": "Technologies/Frameworks: React.js, Node.js, Express.js, LangChain, LangGraph, MongoDB, MySQL, ChromaDB,\nTailwind CSS, Bootstrap\nTools: Git, GitHub, Postman, LLM APIs, Basic CI/CD",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Technical Skills | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nTechnologies/Frameworks: React.js, Node.js, Express.js, LangChain, LangGraph, MongoDB, MySQL, ChromaDB,\nTailwind CSS, Bootstrap\nTools: Git, GitHub, Postman, LLM APIs, Basic CI/CD",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 20,
+        "char_count": 178,
+        "section_path": "Document_1dd41182 > General > Technical Skills",
+        "content_hash": "f104845b67e09098",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_6",
+        "child_ids": [],
+        "entities_present": [
+          "SQL (EntityCategory.ORGANIZATION)",
+          "Node.js (EntityCategory.LOCATION)",
+          "Express.js (EntityCategory.LOCATION)",
+          "LangChain (EntityCategory.ORGANIZATION)",
+          "LangGraph (EntityCategory.ORGANIZATION)",
+          "CSS (EntityCategory.ORGANIZATION)",
+          "Bootstrap\nTools: Git, GitHub (EntityCategory.ORGANIZATION)",
+          "LLM (EntityCategory.ORGANIZATION)"
+        ],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_1dd41182_p1_13",
+      "parent_chunk_id": "chk_p_1dd41182_p1_7",
+      "chunk_type": "child",
+      "chunk_index": 13,
+      "content": "Lovely Professional University Aug' 2022 - Jun' 2026\nBachelors in Computer Science - CGPA - 7.00 Phagwara, Punjab\nSasi Junior College Jul' 2020 - May' 2022\nIntermediate - Percentage - 85.3%. Mandapeta, Andhra Pradesh\nSri Chaitanya Techno School Jun' 2016 - Apr' 2020\nMatriculation - Percentage - 100% Mandapeta, Andhra Pradesh",
+      "contextualized_content": "[Document: Document_1dd41182 | Section: Document_1dd41182 > General > Education | Page: 1 | Domain: HUMAN_RESOURCES | Type: RESUME]\nLovely Professional University Aug' 2022 - Jun' 2026\nBachelors in Computer Science - CGPA - 7.00 Phagwara, Punjab\nSasi Junior College Jul' 2020 - May' 2022\nIntermediate - Percentage - 85.3%. Mandapeta, Andhra Pradesh\nSri Chaitanya Techno School Jun' 2016 - Apr' 2020\nMatriculation - Percentage - 100% Mandapeta, Andhra Pradesh",
+      "metadata": {
+        "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+        "tenant_id": "abc",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 51,
+        "char_count": 326,
+        "section_path": "Document_1dd41182 > General > Education",
+        "content_hash": "4df2619ef41c0d84",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_1dd41182_p1_7",
+        "child_ids": [],
+        "entities_present": [
+          "Andhra Pradesh (EntityCategory.PERSON)",
+          "2026 (EntityCategory.DATE)",
+          "' 2026 (EntityCategory.DATE)",
+          "Lovely Professional University Aug' 2022 - Jun' (EntityCategory.ORGANIZATION)",
+          "2026 (EntityCategory.DATE)",
+          "Phagwara (EntityCategory.PERSON)",
+          "Punjab\nSasi Junior College Jul' (EntityCategory.ORGANIZATION)",
+          "2020 - May' 2022 (EntityCategory.DATE)",
+          "Mandapeta, (EntityCategory.ORGANIZATION)",
+          "Andhra Pradesh (EntityCategory.PERSON)"
+        ],
+        "keywords_present": [
+          "sri chaitanya techno school jun",
+          "lovely professional university aug",
+          "sasi junior college jul"
+        ],
+        "custom": {}
+      }
+    }
+  ],
+  "parent_child_map": [
+    {
+      "parent_id": "chk_p_1dd41182_p1_1",
+      "parent_content": "Pilla Sai Durga Charan\nMandapeta, Andhra Pradesh, 533308\n+91-9032857104 pillacharan2004@gmail.com https://www.linkedin.com/in/charanpilla/ charanpilla2004",
+      "child_chunk_ids": [
+        "chk_c_1dd41182_p1_1"
+      ],
+      "page_number": 1,
+      "section_path": "Document_1dd41182",
+      "token_count": 12
+    },
+    {
+      "parent_id": "chk_p_1dd41182_p1_2",
+      "parent_content": "Nov' 2026\nMeeting Intelligence | React.js| Node.js| Express.js| MySQL| LLM APIs| REST APIs|\nDesigned and developed an executive platform to automate multi-speaker meeting\n- transcription, identify discussion participants, and streamline corporate attendance compliance.\nImplemented an AI-driven synthesis pipeline that categorizes conversations into seven operational\n- buckets, extracting verified action items, project blockers, and confirmed decisions.\nBuilt an authoritative verification engine that validates employee identities against corporate registries,\n- enforces four-slot scheduling boundaries, and maintains an immutable compliance audit trail.\nCXO OS| | React.js|Node.js|Express.js |MySQL| LLM APIs| Aug' 2026\nDesigned and developed an enterprise platform to centralize strategic planning, track organizational\n- milestones, and manage multi-company operations.\nImplemented AI-powered market intelligence capabilities to evaluate competitor activities, analyze industry trends,\n- and generate data-driven strategic recommendations.\nBuilt financial and executive management modules covering startup valuation, funding readiness, investor pipeline\n- tracking, portfolio monitoring, and board governance.\nBussiness Valuation |React.js|Node.js|Express.js|Express.js|MySQL|LLM APIs| RAG Pipeline| Jun' 2026\nBuilt an AI-powered business valuation platform that analyzes financial data, revenue metrics, market benchmarks,\n- and company performance to generate comprehensive valuation insights.",
+      "child_chunk_ids": [
+        "chk_c_1dd41182_p1_2",
+        "chk_c_1dd41182_p1_3",
+        "chk_c_1dd41182_p1_4",
+        "chk_c_1dd41182_p1_5",
+        "chk_c_1dd41182_p1_6"
+      ],
+      "page_number": 1,
+      "section_path": "Document_1dd41182 > General > Projects",
+      "token_count": 175
+    },
+    {
+      "parent_id": "chk_p_1dd41182_p1_3",
+      "parent_content": "Built an AI-powered business valuation platform that analyzes financial data, revenue metrics, market benchmarks,\n- and company performance to generate comprehensive valuation insights.\nIntegrated multiple data sources and valuation methodologies to improve valuation accuracy and provide\n- comparative market analysis for businesses and startups.\nImplemented secure user authentication, company data management, and personalized dashboards for generating\n- and accessing detailed valuation reports.",
+      "child_chunk_ids": [
+        "chk_c_1dd41182_p1_7",
+        "chk_c_1dd41182_p1_8"
+      ],
+      "page_number": 1,
+      "section_path": "Document_1dd41182 > General > Projects",
+      "token_count": 62
+    },
+    {
+      "parent_id": "chk_p_1dd41182_p1_4",
+      "parent_content": "Privacy and Security in Online Social Media Apr' 2025\nNPTEL - IIT Kharagpur\nReact - The Complete Guide May' 2025\nUdemy",
+      "child_chunk_ids": [
+        "chk_c_1dd41182_p1_9"
+      ],
+      "page_number": 1,
+      "section_path": "Document_1dd41182 > General > Certifications",
+      "token_count": 21
+    },
+    {
+      "parent_id": "chk_p_1dd41182_p1_5",
+      "parent_content": "- Achieved top 10% in the NXT WAVE DSA contest Nov' 2024\n- Solved 300+ problems on Data Structures and Algorithms.",
+      "child_chunk_ids": [
+        "chk_c_1dd41182_p1_10"
+      ],
+      "page_number": 1,
+      "section_path": "Document_1dd41182 > General > Achievements",
+      "token_count": 21
+    },
+    {
+      "parent_id": "chk_p_1dd41182_p1_6",
+      "parent_content": "Languages: C++, Python, JavaScript, SQL\nSkills: Data Structures and Algorithms, Responsive Web Design, Backend Development, Object-Oriented\nProgramming, RESTful API Development, Prompt Engineering, LLM Integration, Agentic Workflows, Multi-Agent\nSystems, RAG Architecture, Tool Calling, Function Calling, Semantic Search, Embeddings, Workflow Orchestration\nTechnologies/Frameworks: React.js, Node.js, Express.js, LangChain, LangGraph, MongoDB, MySQL, ChromaDB,\nTailwind CSS, Bootstrap\nTools: Git, GitHub, Postman, LLM APIs, Basic CI/CD",
+      "child_chunk_ids": [
+        "chk_c_1dd41182_p1_11",
+        "chk_c_1dd41182_p1_12"
+      ],
+      "page_number": 1,
+      "section_path": "Document_1dd41182 > General > Technical Skills",
+      "token_count": 59
+    },
+    {
+      "parent_id": "chk_p_1dd41182_p1_7",
+      "parent_content": "Lovely Professional University Aug' 2022 - Jun' 2026\nBachelors in Computer Science - CGPA - 7.00 Phagwara, Punjab\nSasi Junior College Jul' 2020 - May' 2022\nIntermediate - Percentage - 85.3%. Mandapeta, Andhra Pradesh\nSri Chaitanya Techno School Jun' 2016 - Apr' 2020\nMatriculation - Percentage - 100% Mandapeta, Andhra Pradesh",
+      "child_chunk_ids": [
+        "chk_c_1dd41182_p1_13"
+      ],
+      "page_number": 1,
+      "section_path": "Document_1dd41182 > General > Education",
+      "token_count": 51
+    }
+  ],
+  "strategy_distribution": {
+    "recursive": 8
+  },
+  "quality": {
+    "total_evaluated": 20,
+    "empty_chunks_rejected": 0,
+    "boundary_integrity_score": 1.0,
+    "parent_child_integrity_score": 1.0,
+    "duplicate_chunks_pruned": 0,
+    "validation_status": "PASSED",
+    "validation_notes": []
+  },
+  "processing_duration_ms": 1.43
+}

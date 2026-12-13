@@ -1,0 +1,171 @@
+{
+  "document_id": "06abd108-06d6-47e6-ae0c-745ad04bc902",
+  "tenant_id": "default_tenant",
+  "processing_status": "completed",
+  "cleaned_content": {
+    "text": "TECHFLOW CORP SERVICES AGREEMENT\nAgreement Date: 15 October 2026\nParty A: TechFlow Corp Ltd\nParty B: Global Logistics LLC\nFee: $75,000 payable upon delivery.",
+    "page_count": 1,
+    "pages": [
+      {
+        "page_number": 1,
+        "text": "TECHFLOW CORP SERVICES AGREEMENT\nAgreement Date: 15 October 2026\nParty A: TechFlow Corp Ltd\nParty B: Global Logistics LLC\nFee: $75,000 payable upon delivery.",
+        "original_char_count": 157,
+        "cleaned_char_count": 157,
+        "stripped_lines": []
+      }
+    ],
+    "word_count": 24,
+    "char_count": 157
+  },
+  "classification": {
+    "document_type": "contract",
+    "domain": "legal",
+    "language": "en",
+    "confidence": 0.745
+  },
+  "entities": [
+    {
+      "text": "TECHFLOW CORP",
+      "type": "ORGANIZATION",
+      "normalized_value": "TECHFLOW CORP",
+      "page": 1,
+      "start": 0,
+      "end": 13,
+      "confidence": 0.88,
+      "verified": true,
+      "source_text": "TECHFLOW CORP SERVICES AGREEMENT Agreement",
+      "extraction_method": "rule"
+    },
+    {
+      "text": "TechFlow Corp Ltd",
+      "type": "ORGANIZATION",
+      "normalized_value": "TechFlow Corp Ltd",
+      "page": 1,
+      "start": 74,
+      "end": 91,
+      "confidence": 0.88,
+      "verified": true,
+      "source_text": "ate: 15 October 2026 Party A: TechFlow Corp Ltd Party B: Global Logistics LLC",
+      "extraction_method": "rule"
+    },
+    {
+      "text": "Global Logistics LLC",
+      "type": "ORGANIZATION",
+      "normalized_value": "Global Logistics LLC",
+      "page": 1,
+      "start": 101,
+      "end": 121,
+      "confidence": 0.88,
+      "verified": true,
+      "source_text": "A: TechFlow Corp Ltd Party B: Global Logistics LLC Fee: $75,000 payable upon del",
+      "extraction_method": "rule"
+    },
+    {
+      "text": "$75,000",
+      "type": "MONEY",
+      "normalized_value": "75,000",
+      "page": 1,
+      "start": 127,
+      "end": 134,
+      "confidence": 0.95,
+      "verified": true,
+      "source_text": "B: Global Logistics LLC Fee: $75,000 payable upon delivery.",
+      "extraction_method": "regex"
+    },
+    {
+      "text": "15 October 2026",
+      "type": "DATE",
+      "normalized_value": "15 October 2026",
+      "page": 1,
+      "start": 49,
+      "end": 64,
+      "confidence": 0.95,
+      "verified": true,
+      "source_text": "CES AGREEMENT Agreement Date: 15 October 2026 Party A: TechFlow Corp Ltd Pa",
+      "extraction_method": "regex"
+    }
+  ],
+  "resolved_entities": [
+    {
+      "canonical_name": "TechFlow Corp Ltd",
+      "type": "ORGANIZATION",
+      "aliases": [
+        "TECHFLOW CORP"
+      ],
+      "mention_count": 2,
+      "pages": [
+        1
+      ]
+    },
+    {
+      "canonical_name": "Global Logistics LLC",
+      "type": "ORGANIZATION",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ]
+    },
+    {
+      "canonical_name": "$75,000",
+      "type": "MONEY",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ]
+    },
+    {
+      "canonical_name": "15 October 2026",
+      "type": "DATE",
+      "aliases": [],
+      "mention_count": 1,
+      "pages": [
+        1
+      ]
+    }
+  ],
+  "keywords": [
+    "techflow corp services agreement",
+    "techflow corp ltd",
+    "global logistics llc",
+    "payable upon delivery",
+    "agreement date",
+    "october",
+    "party",
+    "fee"
+  ],
+  "summary": "TECHFLOW CORP SERVICES AGREEMENT\nAgreement Date: 15 October 2026\nParty A: TechFlow Corp Ltd\nParty B: Global Logistics LLC\nFee: $75,000 payable upon delivery.",
+  "relationships": [],
+  "quality": {
+    "validation_status": "passed",
+    "requires_human_review": false,
+    "factual_consistency_score": 1.0,
+    "noise_reduction_percentage": 0.0,
+    "issues": [],
+    "quality_status": "PASSED",
+    "metrics": {
+      "factual_consistency_score": 1.0,
+      "classification_confidence": 0.745,
+      "entity_grounding_score": 1.0,
+      "relationship_grounding_score": 1.0,
+      "summary_grounding_score": 0.95,
+      "noise_reduction_ratio": 0.0
+    },
+    "checks": {
+      "input_integrity": true,
+      "entity_evidence": true,
+      "relationship_evidence": true,
+      "domain_invariants": true
+    },
+    "requires_review": false,
+    "warnings": []
+  },
+  "provenance": {
+    "source_document_id": "06abd108-06d6-47e6-ae0c-745ad04bc902",
+    "source_agent": "agent_01_document_ingestion",
+    "enrichment_agent": "agent_02_document_cleaning_enrichment",
+    "processing_version": "1.0.0",
+    "processed_at": "2026-11-19T08:12:26.063837Z"
+  }
+}

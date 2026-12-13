@@ -1,0 +1,67 @@
+{
+  "manifest_version": "1.0.0",
+  "document_id": "1dd41182-2ab6-4b72-83ec-48633e37f07b",
+  "version": 1,
+  "tenant_id": "abc",
+  "file_name": "Charan_Pilla.pdf",
+  "file_hash": "87ff9c14f979e99fb188b32df889ee2cd1843e0d8a2cf32040143646f2d4c107",
+  "mime_type": "application/pdf",
+  "file_size_bytes": 691597,
+  "pipeline_type": "mixed_pdf",
+  "primary_engine": "pdfplumber",
+  "total_pages": 1,
+  "pages": [
+    {
+      "page_number": 1,
+      "classification": "digital",
+      "width": 612.0,
+      "height": 792.0,
+      "rotation": 0,
+      "has_tables": false,
+      "has_images": true,
+      "has_ocr": false,
+      "character_count": 3132,
+      "element_count": 1,
+      "average_ocr_confidence": null
+    }
+  ],
+  "elements": [
+    {
+      "element_id": "elem_6f1ba00645c1",
+      "page_number": 1,
+      "reading_order_index": 1,
+      "element_type": "paragraph",
+      "text": "Pilla Sai Durga Charan\nMandapeta, Andhra Pradesh, 533308\n+91-9032857104 pillacharan2004@gmail.com https://www.linkedin.com/in/charanpilla/ charanpilla2004\nPROJECTS\nNov’ 2026\nMeeting Intelligence | React.js| Node.js| Express.js| MySQL| LLM APIs| REST APIs|\nDesigned and developed an executive platform to automate multi-speaker meeting\n•\ntranscription, identify discussion participants, and streamline corporate attendance compliance.\nImplemented an AI-driven synthesis pipeline that categorizes conversations into seven operational\n•\nbuckets, extracting verified action items, project blockers, and confirmed decisions.\nBuilt an authoritative verification engine that validates employee identities against corporate registries,\n•\nenforces four-slot scheduling boundaries, and maintains an immutable compliance audit trail.\nCXO OS| | React.js|Node.js|Express.js |MySQL| LLM APIs| Aug’ 2026\nDesigned and developed an enterprise platform to centralize strategic planning, track organizational\n•\nmilestones, and manage multi-company operations.\nImplemented AI-powered market intelligence capabilities to evaluate competitor activities, analyze industry trends,\n•\nand generate data-driven strategic recommendations.\nBuilt financial and executive management modules covering startup valuation, funding readiness, investor pipeline\n•\ntracking, portfolio monitoring, and board governance.\nBussiness Valuation |React.js|Node.js|Express.js|Express.js|MySQL|LLM APIs| RAG Pipeline| Jun’ 2026\nBuilt an AI-powered business valuation platform that analyzes financial data, revenue metrics, market benchmarks,\n•\nand company performance to generate comprehensive valuation insights.\nIntegrated multiple data sources and valuation methodologies to improve valuation accuracy and provide\n•\ncomparative market analysis for businesses and startups.\nImplemented secure user authentication, company data management, and personalized dashboards for generating\n•\nand accessing detailed valuation reports.\nCERTIFICATIONS\nPrivacy and Security in Online Social Media Apr’ 2025\nNPTEL - IIT Kharagpur\nReact – The Complete Guide May’ 2025\nUdemy\nACHIEVEMENTS\n• Achieved top 10% in the NXT WAVE DSA contest Nov’ 2024\n• Solved 300+ problems on Data Structures and Algorithms.\nTECHNICAL SKILLS\nLanguages: C++, Python, JavaScript, SQL\nSkills: Data Structures and Algorithms, Responsive Web Design, Backend Development, Object-Oriented\nProgramming, RESTful API Development, Prompt Engineering, LLM Integration, Agentic Workflows, Multi-Agent\nSystems, RAG Architecture, Tool Calling, Function Calling, Semantic Search, Embeddings, Workflow Orchestration\nTechnologies/Frameworks: React.js, Node.js, Express.js, LangChain, LangGraph, MongoDB, MySQL, ChromaDB,\nTailwind CSS, Bootstrap\nTools: Git, GitHub, Postman, LLM APIs, Basic CI/CD\nEDUCATION\nLovely Professional University Aug’ 2022 – Jun’ 2026\nBachelors in Computer Science - CGPA – 7.00 Phagwara, Punjab\nSasi Junior College Jul’ 2020 – May’ 2022\nIntermediate - Percentage - 85.3%. Mandapeta, Andhra Pradesh\nSri Chaitanya Techno School Jun’ 2016 – Apr’ 2020\nMatriculation - Percentage - 100% Mandapeta, Andhra Pradesh",
+      "raw_text": "Pilla Sai Durga Charan\nMandapeta, Andhra Pradesh, 533308\n+91-9032857104 pillacharan2004@gmail.com https://www.linkedin.com/in/charanpilla/ charanpilla2004\nPROJECTS\nNov’ 2026\nMeeting Intelligence | React.js| Node.js| Express.js| MySQL| LLM APIs| REST APIs|\nDesigned and developed an executive platform to automate multi-speaker meeting\n•\ntranscription, identify discussion participants, and streamline corporate attendance compliance.\nImplemented an AI-driven synthesis pipeline that categorizes conversations into seven operational\n•\nbuckets, extracting verified action items, project blockers, and confirmed decisions.\nBuilt an authoritative verification engine that validates employee identities against corporate registries,\n•\nenforces four-slot scheduling boundaries, and maintains an immutable compliance audit trail.\nCXO OS| | React.js|Node.js|Express.js |MySQL| LLM APIs| Aug’ 2026\nDesigned and developed an enterprise platform to centralize strategic planning, track organizational\n•\nmilestones, and manage multi-company operations.\nImplemented AI-powered market intelligence capabilities to evaluate competitor activities, analyze industry trends,\n•\nand generate data-driven strategic recommendations.\nBuilt financial and executive management modules covering startup valuation, funding readiness, investor pipeline\n•\ntracking, portfolio monitoring, and board governance.\nBussiness Valuation |React.js|Node.js|Express.js|Express.js|MySQL|LLM APIs| RAG Pipeline| Jun’ 2026\nBuilt an AI-powered business valuation platform that analyzes financial data, revenue metrics, market benchmarks,\n•\nand company performance to generate comprehensive valuation insights.\nIntegrated multiple data sources and valuation methodologies to improve valuation accuracy and provide\n•\ncomparative market analysis for businesses and startups.\nImplemented secure user authentication, company data management, and personalized dashboards for generating\n•\nand accessing detailed valuation reports.\nCERTIFICATIONS\nPrivacy and Security in Online Social Media Apr’ 2025\nNPTEL - IIT Kharagpur\nReact – The Complete Guide May’ 2025\nUdemy\nACHIEVEMENTS\n• Achieved top 10% in the NXT WAVE DSA contest Nov’ 2024\n• Solved 300+ problems on Data Structures and Algorithms.\nTECHNICAL SKILLS\nLanguages: C++, Python, JavaScript, SQL\nSkills: Data Structures and Algorithms, Responsive Web Design, Backend Development, Object-Oriented\nProgramming, RESTful API Development, Prompt Engineering, LLM Integration, Agentic Workflows, Multi-Agent\nSystems, RAG Architecture, Tool Calling, Function Calling, Semantic Search, Embeddings, Workflow Orchestration\nTechnologies/Frameworks: React.js, Node.js, Express.js, LangChain, LangGraph, MongoDB, MySQL, ChromaDB,\nTailwind CSS, Bootstrap\nTools: Git, GitHub, Postman, LLM APIs, Basic CI/CD\nEDUCATION\nLovely Professional University Aug’ 2022 – Jun’ 2026\nBachelors in Computer Science - CGPA – 7.00 Phagwara, Punjab\nSasi Junior College Jul’ 2020 – May’ 2022\nIntermediate - Percentage - 85.3%. Mandapeta, Andhra Pradesh\nSri Chaitanya Techno School Jun’ 2016 – Apr’ 2020\nMatriculation - Percentage - 100% Mandapeta, Andhra Pradesh",
+      "bounding_box": null,
+      "confidence": 0.98,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 384,
+        "tenant_id": "abc"
+      }
+    }
+  ],
+  "artifacts": {
+    "raw_document_path": "/Users/charanpilla/Desktop/Agent/storage_data/uploads/abc/87ff9c14f979e99fb188b32df889ee2cd1843e0d8a2cf32040143646f2d4c107_Charan_Pilla.pdf",
+    "manifest_path": "tenants/abc/documents/1dd41182-2ab6-4b72-83ec-48633e37f07b/manifest.json",
+    "extracted_json_path": "tenants/abc/documents/1dd41182-2ab6-4b72-83ec-48633e37f07b/extracted.json",
+    "image_artifacts_dir": null,
+    "thumbnail_path": null
+  },
+  "quality_metrics": {
+    "ocr_confidence_score": 1.0,
+    "extraction_duration_ms": 342.31,
+    "total_characters": 3132,
+    "total_elements": 1,
+    "total_tables": 0,
+    "total_images": 0,
+    "total_formulas": 0,
+    "estimated_tokens": 783,
+    "warnings": []
+  },
+  "custom_metadata": {},
+  "ingested_at": "2026-12-12T08:39:04.228941Z",
+  "completed_at": "2026-12-12T08:39:04.228916Z"
+}

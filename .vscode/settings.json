@@ -1,0 +1,8 @@
+{
+  "python.defaultInterpreterPath": "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3",
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}",
+    "${workspaceFolder}/multi_agent_rag"
+  ],
+  "python.analysis.typeCheckingMode": "basic"
+}

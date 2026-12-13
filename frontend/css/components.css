@@ -1,0 +1,62 @@
+/* Component Specific Styles for Steppers, Pipeline Nodes, and Cards */
+
+/* Stepper Node Transitions */
+.step-node {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.step-node.active .step-icon {
+  border-color: #2dd4bf;
+  background-color: rgba(20, 184, 166, 0.2);
+  color: #2dd4bf;
+  box-shadow: 0 0 15px rgba(45, 212, 191, 0.4);
+}
+
+.step-node.completed .step-icon {
+  border-color: #10b981;
+  background-color: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+}
+
+.step-node.error .step-icon {
+  border-color: #f43f5e;
+  background-color: rgba(244, 63, 94, 0.2);
+  color: #fb7185;
+}
+
+/* Pipeline Connecting Bar */
+.pipeline-track {
+  position: relative;
+  overflow: hidden;
+}
+
+.pipeline-track::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(45, 212, 191, 0.6), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Agent Pill Tab Switcher */
+.agent-pill-btn.active {
+  background: rgba(20, 184, 166, 0.15);
+  border-color: rgba(45, 212, 191, 0.4);
+  color: #2dd4bf;
+  font-weight: 700;
+}
+
+/* Dropzone dragover effect */
+.dropzone-active {
+  border-color: #2dd4bf !important;
+  background-color: rgba(20, 184, 166, 0.05) !important;
+}
+

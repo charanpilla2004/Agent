@@ -1,0 +1,26 @@
+{
+  "job_id": "job_idx_cb5c7e1d3517",
+  "document_id": "aa632167-b5b6-461d-8bec-78b0e15ffe9a",
+  "tenant_id": "default_tenant",
+  "document_version": 1,
+  "index_version": "v1",
+  "status": "COMPLETED",
+  "contract_version": "1.0.0",
+  "dense_collection": "rag_chunks_bge_small_v1",
+  "sparse_collection": "rag_sparse_bm25",
+  "total_vectors_indexed": 515,
+  "vector_dimension": 384,
+  "model_name": "BAAI/bge-small-en-v1.5",
+  "indexing_quality": {
+    "total_chunks_received": 515,
+    "dense_vectors_indexed": 515,
+    "sparse_vectors_indexed": 515,
+    "embedding_failures": 0,
+    "index_latency_ms": 366.73,
+    "reconciliation_passed": true,
+    "status": "COMPLETED"
+  },
+  "processing_duration_ms": 366.73,
+  "created_at": "2026-11-25T18:22:54.549189+00:00",
+  "active_version": true
+}

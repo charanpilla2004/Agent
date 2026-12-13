@@ -1,0 +1,413 @@
+{
+  "document_id": "doc_e2e_test_999",
+  "tenant_id": "default_tenant",
+  "status": "COMPLETED",
+  "contract_version": "1.0.0",
+  "total_parent_chunks": 3,
+  "total_child_chunks": 3,
+  "total_chunks": 6,
+  "parent_chunks": [
+    {
+      "chunk_id": "chk_p_doc_e2e__p1_1",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "The company delivered exceptional performance in fiscal year 2025.\nRevenue reached $50M representing 40% growth year over year.",
+      "contextualized_content": "[Document: Document_doc_e2e_ | Section: Document_doc_e2e_ > Executive Summary | Page: 1 | Domain: FINANCE | Type: FINANCIAL_REPORT]\nThe company delivered exceptional performance in fiscal year 2025.\nRevenue reached $50M representing 40% growth year over year.",
+      "metadata": {
+        "document_id": "doc_e2e_test_999",
+        "tenant_id": "default_tenant",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 18,
+        "char_count": 127,
+        "section_path": "Document_doc_e2e_ > Executive Summary",
+        "content_hash": "cac425e91ebb5814",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_doc_e2e__p1_1"
+        ],
+        "entities_present": [
+          "fiscal year 2025 (EntityCategory.DATE)"
+        ],
+        "keywords_present": [
+          "revenue"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_p_doc_e2e__p1_2",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "| Year | Revenue | Net Margin |",
+      "contextualized_content": "[Document: Document_doc_e2e_ | Section: Document_doc_e2e_ > Executive Summary > Financial Performance | Page: 1 | Domain: FINANCE | Type: FINANCIAL_REPORT]\n| Year | Revenue | Net Margin |",
+      "metadata": {
+        "document_id": "doc_e2e_test_999",
+        "tenant_id": "default_tenant",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 8,
+        "char_count": 31,
+        "section_path": "Document_doc_e2e_ > Executive Summary > Financial Performance",
+        "content_hash": "22577dbd5d64db42",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_doc_e2e__p1_2"
+        ],
+        "entities_present": [],
+        "keywords_present": [
+          "revenue",
+          "margin"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_p_doc_e2e__p1_3",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "```python\ndef deploy_pipeline(config: dict) -> bool:\n    print('Deploying multi-agent microservices')\n    return True\n```",
+      "contextualized_content": "[Document: Document_doc_e2e_ | Section: Document_doc_e2e_ > Executive Summary > Technical Architecture | Page: 1 | Domain: FINANCE | Type: FINANCIAL_REPORT]\n```python\ndef deploy_pipeline(config: dict) -> bool:\n    print('Deploying multi-agent microservices')\n    return True\n```",
+      "metadata": {
+        "document_id": "doc_e2e_test_999",
+        "tenant_id": "default_tenant",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 12,
+        "char_count": 121,
+        "section_path": "Document_doc_e2e_ > Executive Summary > Technical Architecture",
+        "content_hash": "f32738de02b7c8bd",
+        "strategy": "code_aware",
+        "content_type": "code",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_doc_e2e__p1_3"
+        ],
+        "entities_present": [],
+        "keywords_present": [],
+        "custom": {}
+      }
+    }
+  ],
+  "child_chunks": [
+    {
+      "chunk_id": "chk_c_doc_e2e__p1_1",
+      "parent_chunk_id": "chk_p_doc_e2e__p1_1",
+      "chunk_type": "child",
+      "chunk_index": 1,
+      "content": "The company delivered exceptional performance in fiscal year 2025.\nRevenue reached $50M representing 40% growth year over year.",
+      "contextualized_content": "[Document: Document_doc_e2e_ | Section: Document_doc_e2e_ > Executive Summary | Page: 1 | Domain: FINANCE | Type: FINANCIAL_REPORT]\nThe company delivered exceptional performance in fiscal year 2025.\nRevenue reached $50M representing 40% growth year over year.",
+      "metadata": {
+        "document_id": "doc_e2e_test_999",
+        "tenant_id": "default_tenant",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 18,
+        "char_count": 127,
+        "section_path": "Document_doc_e2e_ > Executive Summary",
+        "content_hash": "cac425e91ebb5814",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_doc_e2e__p1_1",
+        "child_ids": [],
+        "entities_present": [
+          "fiscal year 2025 (EntityCategory.DATE)"
+        ],
+        "keywords_present": [
+          "revenue"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_doc_e2e__p1_2",
+      "parent_chunk_id": "chk_p_doc_e2e__p1_2",
+      "chunk_type": "child",
+      "chunk_index": 2,
+      "content": "| Year | Revenue | Net Margin |",
+      "contextualized_content": "[Document: Document_doc_e2e_ | Section: Document_doc_e2e_ > Executive Summary > Financial Performance | Page: 1 | Domain: FINANCE | Type: FINANCIAL_REPORT]\n| Year | Revenue | Net Margin |",
+      "metadata": {
+        "document_id": "doc_e2e_test_999",
+        "tenant_id": "default_tenant",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 8,
+        "char_count": 31,
+        "section_path": "Document_doc_e2e_ > Executive Summary > Financial Performance",
+        "content_hash": "22577dbd5d64db42",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_doc_e2e__p1_2",
+        "child_ids": [],
+        "entities_present": [],
+        "keywords_present": [
+          "revenue",
+          "margin"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_doc_e2e__p1_3",
+      "parent_chunk_id": "chk_p_doc_e2e__p1_3",
+      "chunk_type": "child",
+      "chunk_index": 3,
+      "content": "```python\ndef deploy_pipeline(config: dict) -> bool:\n    print('Deploying multi-agent microservices')\n    return True\n```",
+      "contextualized_content": "[Document: Document_doc_e2e_ | Section: Document_doc_e2e_ > Executive Summary > Technical Architecture | Page: 1 | Domain: FINANCE | Type: FINANCIAL_REPORT]\n```python\ndef deploy_pipeline(config: dict) -> bool:\n    print('Deploying multi-agent microservices')\n    return True\n```",
+      "metadata": {
+        "document_id": "doc_e2e_test_999",
+        "tenant_id": "default_tenant",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 12,
+        "char_count": 121,
+        "section_path": "Document_doc_e2e_ > Executive Summary > Technical Architecture",
+        "content_hash": "f32738de02b7c8bd",
+        "strategy": "code_aware",
+        "content_type": "code",
+        "parent_id": "chk_p_doc_e2e__p1_3",
+        "child_ids": [],
+        "entities_present": [],
+        "keywords_present": [],
+        "custom": {}
+      }
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "chk_p_doc_e2e__p1_1",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "The company delivered exceptional performance in fiscal year 2025.\nRevenue reached $50M representing 40% growth year over year.",
+      "contextualized_content": "[Document: Document_doc_e2e_ | Section: Document_doc_e2e_ > Executive Summary | Page: 1 | Domain: FINANCE | Type: FINANCIAL_REPORT]\nThe company delivered exceptional performance in fiscal year 2025.\nRevenue reached $50M representing 40% growth year over year.",
+      "metadata": {
+        "document_id": "doc_e2e_test_999",
+        "tenant_id": "default_tenant",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 18,
+        "char_count": 127,
+        "section_path": "Document_doc_e2e_ > Executive Summary",
+        "content_hash": "cac425e91ebb5814",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_doc_e2e__p1_1"
+        ],
+        "entities_present": [
+          "fiscal year 2025 (EntityCategory.DATE)"
+        ],
+        "keywords_present": [
+          "revenue"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_p_doc_e2e__p1_2",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "| Year | Revenue | Net Margin |",
+      "contextualized_content": "[Document: Document_doc_e2e_ | Section: Document_doc_e2e_ > Executive Summary > Financial Performance | Page: 1 | Domain: FINANCE | Type: FINANCIAL_REPORT]\n| Year | Revenue | Net Margin |",
+      "metadata": {
+        "document_id": "doc_e2e_test_999",
+        "tenant_id": "default_tenant",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 8,
+        "char_count": 31,
+        "section_path": "Document_doc_e2e_ > Executive Summary > Financial Performance",
+        "content_hash": "22577dbd5d64db42",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_doc_e2e__p1_2"
+        ],
+        "entities_present": [],
+        "keywords_present": [
+          "revenue",
+          "margin"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_p_doc_e2e__p1_3",
+      "parent_chunk_id": null,
+      "chunk_type": "parent",
+      "chunk_index": 1,
+      "content": "```python\ndef deploy_pipeline(config: dict) -> bool:\n    print('Deploying multi-agent microservices')\n    return True\n```",
+      "contextualized_content": "[Document: Document_doc_e2e_ | Section: Document_doc_e2e_ > Executive Summary > Technical Architecture | Page: 1 | Domain: FINANCE | Type: FINANCIAL_REPORT]\n```python\ndef deploy_pipeline(config: dict) -> bool:\n    print('Deploying multi-agent microservices')\n    return True\n```",
+      "metadata": {
+        "document_id": "doc_e2e_test_999",
+        "tenant_id": "default_tenant",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 12,
+        "char_count": 121,
+        "section_path": "Document_doc_e2e_ > Executive Summary > Technical Architecture",
+        "content_hash": "f32738de02b7c8bd",
+        "strategy": "code_aware",
+        "content_type": "code",
+        "parent_id": null,
+        "child_ids": [
+          "chk_c_doc_e2e__p1_3"
+        ],
+        "entities_present": [],
+        "keywords_present": [],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_doc_e2e__p1_1",
+      "parent_chunk_id": "chk_p_doc_e2e__p1_1",
+      "chunk_type": "child",
+      "chunk_index": 1,
+      "content": "The company delivered exceptional performance in fiscal year 2025.\nRevenue reached $50M representing 40% growth year over year.",
+      "contextualized_content": "[Document: Document_doc_e2e_ | Section: Document_doc_e2e_ > Executive Summary | Page: 1 | Domain: FINANCE | Type: FINANCIAL_REPORT]\nThe company delivered exceptional performance in fiscal year 2025.\nRevenue reached $50M representing 40% growth year over year.",
+      "metadata": {
+        "document_id": "doc_e2e_test_999",
+        "tenant_id": "default_tenant",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 18,
+        "char_count": 127,
+        "section_path": "Document_doc_e2e_ > Executive Summary",
+        "content_hash": "cac425e91ebb5814",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_doc_e2e__p1_1",
+        "child_ids": [],
+        "entities_present": [
+          "fiscal year 2025 (EntityCategory.DATE)"
+        ],
+        "keywords_present": [
+          "revenue"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_doc_e2e__p1_2",
+      "parent_chunk_id": "chk_p_doc_e2e__p1_2",
+      "chunk_type": "child",
+      "chunk_index": 2,
+      "content": "| Year | Revenue | Net Margin |",
+      "contextualized_content": "[Document: Document_doc_e2e_ | Section: Document_doc_e2e_ > Executive Summary > Financial Performance | Page: 1 | Domain: FINANCE | Type: FINANCIAL_REPORT]\n| Year | Revenue | Net Margin |",
+      "metadata": {
+        "document_id": "doc_e2e_test_999",
+        "tenant_id": "default_tenant",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 8,
+        "char_count": 31,
+        "section_path": "Document_doc_e2e_ > Executive Summary > Financial Performance",
+        "content_hash": "22577dbd5d64db42",
+        "strategy": "recursive",
+        "content_type": "prose",
+        "parent_id": "chk_p_doc_e2e__p1_2",
+        "child_ids": [],
+        "entities_present": [],
+        "keywords_present": [
+          "revenue",
+          "margin"
+        ],
+        "custom": {}
+      }
+    },
+    {
+      "chunk_id": "chk_c_doc_e2e__p1_3",
+      "parent_chunk_id": "chk_p_doc_e2e__p1_3",
+      "chunk_type": "child",
+      "chunk_index": 3,
+      "content": "```python\ndef deploy_pipeline(config: dict) -> bool:\n    print('Deploying multi-agent microservices')\n    return True\n```",
+      "contextualized_content": "[Document: Document_doc_e2e_ | Section: Document_doc_e2e_ > Executive Summary > Technical Architecture | Page: 1 | Domain: FINANCE | Type: FINANCIAL_REPORT]\n```python\ndef deploy_pipeline(config: dict) -> bool:\n    print('Deploying multi-agent microservices')\n    return True\n```",
+      "metadata": {
+        "document_id": "doc_e2e_test_999",
+        "tenant_id": "default_tenant",
+        "page_number": 1,
+        "start_char": 0,
+        "end_char": 0,
+        "token_count": 12,
+        "char_count": 121,
+        "section_path": "Document_doc_e2e_ > Executive Summary > Technical Architecture",
+        "content_hash": "f32738de02b7c8bd",
+        "strategy": "code_aware",
+        "content_type": "code",
+        "parent_id": "chk_p_doc_e2e__p1_3",
+        "child_ids": [],
+        "entities_present": [],
+        "keywords_present": [],
+        "custom": {}
+      }
+    }
+  ],
+  "parent_child_map": [
+    {
+      "parent_id": "chk_p_doc_e2e__p1_1",
+      "parent_content": "The company delivered exceptional performance in fiscal year 2025.\nRevenue reached $50M representing 40% growth year over year.",
+      "child_chunk_ids": [
+        "chk_c_doc_e2e__p1_1"
+      ],
+      "page_number": 1,
+      "section_path": "Document_doc_e2e_ > Executive Summary",
+      "token_count": 18
+    },
+    {
+      "parent_id": "chk_p_doc_e2e__p1_2",
+      "parent_content": "| Year | Revenue | Net Margin |",
+      "child_chunk_ids": [
+        "chk_c_doc_e2e__p1_2"
+      ],
+      "page_number": 1,
+      "section_path": "Document_doc_e2e_ > Executive Summary > Financial Performance",
+      "token_count": 8
+    },
+    {
+      "parent_id": "chk_p_doc_e2e__p1_3",
+      "parent_content": "```python\ndef deploy_pipeline(config: dict) -> bool:\n    print('Deploying multi-agent microservices')\n    return True\n```",
+      "child_chunk_ids": [
+        "chk_c_doc_e2e__p1_3"
+      ],
+      "page_number": 1,
+      "section_path": "Document_doc_e2e_ > Executive Summary > Technical Architecture",
+      "token_count": 12
+    }
+  ],
+  "strategy_distribution": {
+    "recursive": 2,
+    "code_aware": 1
+  },
+  "quality": {
+    "total_evaluated": 6,
+    "empty_chunks_rejected": 0,
+    "boundary_integrity_score": 1.0,
+    "parent_child_integrity_score": 1.0,
+    "duplicate_chunks_pruned": 0,
+    "validation_status": "PASSED",
+    "validation_notes": []
+  },
+  "processing_duration_ms": 0.33
+}

@@ -1,0 +1,179 @@
+{
+  "manifest_version": "1.0.0",
+  "document_id": "dd24a6a2-778b-47bb-8c40-95f2bbf0e80d",
+  "version": 2,
+  "tenant_id": "default_tenant",
+  "file_name": "AI VC Readiness & Fundraising Intelligence Agent.pdf",
+  "file_hash": "a560fecf2ad4b6ac2f23cbfabea9b203e6616ae744df7ee25f98a515bc644c87",
+  "mime_type": "application/pdf",
+  "file_size_bytes": 165309,
+  "pipeline_type": "digital_pdf",
+  "primary_engine": "pdfplumber",
+  "total_pages": 3,
+  "pages": [
+    {
+      "page_number": 1,
+      "classification": "digital",
+      "width": 594.95996,
+      "height": 841.91998,
+      "rotation": 0,
+      "has_tables": true,
+      "has_images": false,
+      "has_ocr": false,
+      "character_count": 2042,
+      "element_count": 2,
+      "average_ocr_confidence": null
+    },
+    {
+      "page_number": 2,
+      "classification": "digital",
+      "width": 594.95996,
+      "height": 841.91998,
+      "rotation": 0,
+      "has_tables": true,
+      "has_images": false,
+      "has_ocr": false,
+      "character_count": 2417,
+      "element_count": 2,
+      "average_ocr_confidence": null
+    },
+    {
+      "page_number": 3,
+      "classification": "digital",
+      "width": 594.95996,
+      "height": 841.91998,
+      "rotation": 0,
+      "has_tables": true,
+      "has_images": false,
+      "has_ocr": false,
+      "character_count": 610,
+      "element_count": 2,
+      "average_ocr_confidence": null
+    }
+  ],
+  "elements": [
+    {
+      "element_id": "elem_9cc21e9aa496",
+      "page_number": 1,
+      "reading_order_index": 1,
+      "element_type": "table",
+      "text": "VC READINESS ASSESSMENT\nDatabricks\nOverall score: 88/100 · Confidence: Low · 31/10/2026\nDatabricks is a category-defining late-stage enterprise software company. It possesses massive scale and a strong competitive moat. The assessment reflects its\nmaturity, though it highlights the need for rigorous financial transparency typical of pre-IPO or late-stage private equity diligence.\nReadiness scorecard\n\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvidence: Provided company profile\n\nMarket & Wedge: 20/20\nWhat helped: Massive TAM ($200B); Clear 'Why Now' tied to AI agents\nWhat reduced: None identified\nEvidence: Market size estimate; Competitive landscape\n\nTraction & Business Performance: 23/25\nWhat helped: $7B ARR; 80% growth rate\nWhat reduced: Missing specific customer count and retention metrics\nEvidence: Revenue data\n\nDefensibility & Moat: 14/15\nWhat helped: Multi-cloud lakehouse architecture; Unity Catalog governance\nWhat reduced: Intense competition from hyperscalers\nEvidence: Product architecture description\n\nFinancial Health & Governance: 9/15\nWhat helped: Legally incorporated; IP assigned\nWhat reduced: Missing burn rate, cash on hand, and unit economics\nEvidence: Financial health section\nCalculated metrics\nImplied Monthly Run-Rate (MRR): $583,333,333 (Annual Revenue ÷ 12)\nStrengths\n\nMassive Revenue Scale\nEvidence: $7B ARR\nDemonstrates undeniable product-market fit and enterprise-grade reliability.\n\nStrategic Positioning\nEvidence: Multi-cloud lakehouse architecture\nAvoids vendor lock-in, making the platform highly attractive to large enterprises.\nRisks to address\n\nLack of Unit Economic Transparency · Medium priority\nEvidence: CAC, LTV, and Gross Margin missing\nInvestors need to know if the cost to acquire customers is sustainable at scale.\nSuggested action: Prepare a detailed cohort analysis and unit economic breakdown.",
+      "raw_text": "[['VC READINESS ASSESSMENT\\nDatabricks\\nOverall score: 88/100 · Confidence: Low · 31/10/2026\\nDatabricks is a category-defining late-stage enterprise software company. It possesses massive scale and a strong competitive moat. The assessment reflects its\\nmaturity, though it highlights the need for rigorous financial transparency typical of pre-IPO or late-stage private equity diligence.'], ['Readiness scorecard'], [''], ['Team & Execution: 22/25\\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\\nWhat reduced: Founder equity documentation not provided\\nEvidence: Provided company profile'], [''], [\"Market & Wedge: 20/20\\nWhat helped: Massive TAM ($200B); Clear 'Why Now' tied to AI agents\\nWhat reduced: None identified\\nEvidence: Market size estimate; Competitive landscape\"], [''], ['Traction & Business Performance: 23/25\\nWhat helped: $7B ARR; 80% growth rate\\nWhat reduced: Missing specific customer count and retention metrics\\nEvidence: Revenue data'], [''], ['Defensibility & Moat: 14/15\\nWhat helped: Multi-cloud lakehouse architecture; Unity Catalog governance\\nWhat reduced: Intense competition from hyperscalers\\nEvidence: Product architecture description'], [''], ['Financial Health & Governance: 9/15\\nWhat helped: Legally incorporated; IP assigned\\nWhat reduced: Missing burn rate, cash on hand, and unit economics\\nEvidence: Financial health section'], ['Calculated metrics'], ['Implied Monthly Run-Rate (MRR): $583,333,333 (Annual Revenue ÷ 12)\\nStrengths'], [''], ['Massive Revenue Scale\\nEvidence: $7B ARR\\nDemonstrates undeniable product-market fit and enterprise-grade reliability.'], [''], ['Strategic Positioning\\nEvidence: Multi-cloud lakehouse architecture\\nAvoids vendor lock-in, making the platform highly attractive to large enterprises.'], ['Risks to address'], [''], ['Lack of Unit Economic Transparency · Medium priority\\nEvidence: CAC, LTV, and Gross Margin missing\\nInvestors need to know if the cost to acquire customers is sustainable at scale.\\nSuggested action: Prepare a detailed cohort analysis and unit economic breakdown.']]",
+      "bounding_box": null,
+      "confidence": 0.95,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "rows": 21,
+        "cols": 1,
+        "word_count": 261,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_c203dc772d2d",
+      "page_number": 1,
+      "reading_order_index": 2,
+      "element_type": "paragraph",
+      "text": "31/10/2026, 12:09 AI VC Readiness & Fundraising Intelligence Agent\nVC READINESS ASSESSMENT\nDatabricks\nOverall score: 88/100 · Confidence: Low · 31/10/2026\nDatabricks is a category-defining late-stage enterprise software company. It possesses massive scale and a strong competitive moat. The assessment reflects its\nmaturity, though it highlights the need for rigorous financial transparency typical of pre-IPO or late-stage private equity diligence.\nReadiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvidence: Provided company profile\nMarket & Wedge: 20/20\nWhat helped: Massive TAM ($200B); Clear 'Why Now' tied to AI agents\nWhat reduced: None identified\nEvidence: Market size estimate; Competitive landscape\nTraction & Business Performance: 23/25\nWhat helped: $7B ARR; 80% growth rate\nWhat reduced: Missing specific customer count and retention metrics\nEvidence: Revenue data\nDefensibility & Moat: 14/15\nWhat helped: Multi-cloud lakehouse architecture; Unity Catalog governance\nWhat reduced: Intense competition from hyperscalers\nEvidence: Product architecture description\nFinancial Health & Governance: 9/15\nWhat helped: Legally incorporated; IP assigned\nWhat reduced: Missing burn rate, cash on hand, and unit economics\nEvidence: Financial health section\nCalculated metrics\nImplied Monthly Run-Rate (MRR): $583,333,333 (Annual Revenue ÷ 12)\nStrengths\nMassive Revenue Scale\nEvidence: $7B ARR\nDemonstrates undeniable product-market fit and enterprise-grade reliability.\nStrategic Positioning\nEvidence: Multi-cloud lakehouse architecture\nAvoids vendor lock-in, making the platform highly attractive to large enterprises.\nRisks to address\nLack of Unit Economic Transparency · Medium priority\nEvidence: CAC, LTV, and Gross Margin missing\nInvestors need to know if the cost to acquire customers is sustainable at scale.\nSuggested action: Prepare a detailed cohort analysis and unit economic breakdown.\nlocalhost:3000 1/3",
+      "raw_text": "31/10/2026, 12:09 AI VC Readiness & Fundraising Intelligence Agent\nVC READINESS ASSESSMENT\nDatabricks\nOverall score: 88/100 · Confidence: Low · 31/10/2026\nDatabricks is a category-defining late-stage enterprise software company. It possesses massive scale and a strong competitive moat. The assessment reflects its\nmaturity, though it highlights the need for rigorous financial transparency typical of pre-IPO or late-stage private equity diligence.\nReadiness scorecard\nTeam & Execution: 22/25\nWhat helped: Proven leadership under Ali Ghodsi; Strong technical pedigree\nWhat reduced: Founder equity documentation not provided\nEvidence: Provided company profile\nMarket & Wedge: 20/20\nWhat helped: Massive TAM ($200B); Clear 'Why Now' tied to AI agents\nWhat reduced: None identified\nEvidence: Market size estimate; Competitive landscape\nTraction & Business Performance: 23/25\nWhat helped: $7B ARR; 80% growth rate\nWhat reduced: Missing specific customer count and retention metrics\nEvidence: Revenue data\nDefensibility & Moat: 14/15\nWhat helped: Multi-cloud lakehouse architecture; Unity Catalog governance\nWhat reduced: Intense competition from hyperscalers\nEvidence: Product architecture description\nFinancial Health & Governance: 9/15\nWhat helped: Legally incorporated; IP assigned\nWhat reduced: Missing burn rate, cash on hand, and unit economics\nEvidence: Financial health section\nCalculated metrics\nImplied Monthly Run-Rate (MRR): $583,333,333 (Annual Revenue ÷ 12)\nStrengths\nMassive Revenue Scale\nEvidence: $7B ARR\nDemonstrates undeniable product-market fit and enterprise-grade reliability.\nStrategic Positioning\nEvidence: Multi-cloud lakehouse architecture\nAvoids vendor lock-in, making the platform highly attractive to large enterprises.\nRisks to address\nLack of Unit Economic Transparency · Medium priority\nEvidence: CAC, LTV, and Gross Margin missing\nInvestors need to know if the cost to acquire customers is sustainable at scale.\nSuggested action: Prepare a detailed cohort analysis and unit economic breakdown.\nlocalhost:3000 1/3",
+      "bounding_box": null,
+      "confidence": 0.98,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 272,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_d55beb70a267",
+      "page_number": 2,
+      "reading_order_index": 3,
+      "element_type": "table",
+      "text": "Biggest investor concern\nCompetitive Pressure from Hyperscalers\nMicrosoft, AWS, and Google are direct competitors\nHow does Databricks maintain pricing power and market share when cloud providers bundle their own data/AI tools?\nEvidence that would help: Provide data on multi-cloud adoption rates and customer stickiness (retention/churn).\nPriority improvements\n\n1. Formalize Financial Reporting\nWhy: Essential for late-stage institutional investors.\nHow: Compile a data room with audited financials, burn rates, and unit economics.\nProduce: Financial Data Room\n\n2. Document Customer Retention\nWhy: Proves the 'stickiness' of the platform.\nHow: Calculate Net Revenue Retention (NRR) and Gross Retention.\nProduce: Retention Report\n30 / 60 / 90 day roadmap\n30 days\n— ()\n— ()\n60 days\n— ()\n— ()\n90 days\n— ()\n— ()\nPitch deck readiness\nNeeds to focus on the transition from a data platform to an AI-agent infrastructure provider.\nMarket — Strong: TAM is well-defined.\nFinancials — Needs Work: Must include unit economics and burn metrics.\nDue diligence readiness\nModerate; requires more granular operational data.\nAudited Financials — Pending: Required for late-stage.\nCap Table — Pending: Must be clean and documented.\nInformation gaps\nPaying Customer Count: Validates customer adoption and market demand. How to obtain: Gather documented records before opening investor diligence.\nCash on Hand: Essential for calculating runway and insolvency risk. How to obtain: Gather documented records before opening investor diligence.\nMonthly Burn Rate: Essential for calculating how long current capital lasts. How to obtain: Gather documented records before opening investor diligence.\nCAC (Customer Acquisition Cost): Important for understanding sales efficiency and scale viability. How to obtain: Gather documented records before opening\ninvestor diligence.\nLTV (Customer Lifetime Value): Measures unit profitability and long-term customer worth. How to obtain: Gather documented records before opening investor\ndiligence.\nCustomer Retention & Churn Rate: Top metric VCs investigate to verify product-market fit. How to obtain: Gather documented records before opening investor\ndiligence.\nTarget raise and use of funds: Tie the fundraising ask to specific milestones. How to obtain: Gather documented records before opening investor diligence.",
+      "raw_text": "[['Biggest investor concern'], ['Competitive Pressure from Hyperscalers\\nMicrosoft, AWS, and Google are direct competitors\\nHow does Databricks maintain pricing power and market share when cloud providers bundle their own data/AI tools?\\nEvidence that would help: Provide data on multi-cloud adoption rates and customer stickiness (retention/churn).\\nPriority improvements'], [''], ['1. Formalize Financial Reporting\\nWhy: Essential for late-stage institutional investors.\\nHow: Compile a data room with audited financials, burn rates, and unit economics.\\nProduce: Financial Data Room'], [''], [\"2. Document Customer Retention\\nWhy: Proves the 'stickiness' of the platform.\\nHow: Calculate Net Revenue Retention (NRR) and Gross Retention.\\nProduce: Retention Report\"], ['30 / 60 / 90 day roadmap'], ['30 days\\n— ()\\n— ()\\n60 days\\n— ()\\n— ()\\n90 days\\n— ()\\n— ()\\nPitch deck readiness'], ['Needs to focus on the transition from a data platform to an AI-agent infrastructure provider.\\nMarket — Strong: TAM is well-defined.\\nFinancials — Needs Work: Must include unit economics and burn metrics.\\nDue diligence readiness'], ['Moderate; requires more granular operational data.\\nAudited Financials — Pending: Required for late-stage.\\nCap Table — Pending: Must be clean and documented.\\nInformation gaps'], ['Paying Customer Count: Validates customer adoption and market demand. How to obtain: Gather documented records before opening investor diligence.\\nCash on Hand: Essential for calculating runway and insolvency risk. How to obtain: Gather documented records before opening investor diligence.\\nMonthly Burn Rate: Essential for calculating how long current capital lasts. How to obtain: Gather documented records before opening investor diligence.\\nCAC (Customer Acquisition Cost): Important for understanding sales efficiency and scale viability. How to obtain: Gather documented records before opening\\ninvestor diligence.\\nLTV (Customer Lifetime Value): Measures unit profitability and long-term customer worth. How to obtain: Gather documented records before opening investor\\ndiligence.\\nCustomer Retention & Churn Rate: Top metric VCs investigate to verify product-market fit. How to obtain: Gather documented records before opening investor\\ndiligence.\\nTarget raise and use of funds: Tie the fundraising ask to specific milestones. How to obtain: Gather documented records before opening investor diligence.']]",
+      "bounding_box": null,
+      "confidence": 0.95,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "rows": 11,
+        "cols": 1,
+        "word_count": 333,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_ccc8bcd069e8",
+      "page_number": 2,
+      "reading_order_index": 4,
+      "element_type": "paragraph",
+      "text": "31/10/2026, 12:09 AI VC Readiness & Fundraising Intelligence Agent\nBiggest investor concern\nCompetitive Pressure from Hyperscalers\nMicrosoft, AWS, and Google are direct competitors\nHow does Databricks maintain pricing power and market share when cloud providers bundle their own data/AI tools?\nEvidence that would help: Provide data on multi-cloud adoption rates and customer stickiness (retention/churn).\nPriority improvements\n1. Formalize Financial Reporting\nWhy: Essential for late-stage institutional investors.\nHow: Compile a data room with audited financials, burn rates, and unit economics.\nProduce: Financial Data Room\n2. Document Customer Retention\nWhy: Proves the 'stickiness' of the platform.\nHow: Calculate Net Revenue Retention (NRR) and Gross Retention.\nProduce: Retention Report\n30 / 60 / 90 day roadmap\n30 days\n— ()\n— ()\n60 days\n— ()\n— ()\n90 days\n— ()\n— ()\nPitch deck readiness\nNeeds to focus on the transition from a data platform to an AI-agent infrastructure provider.\nMarket — Strong: TAM is well-defined.\nFinancials — Needs Work: Must include unit economics and burn metrics.\nDue diligence readiness\nModerate; requires more granular operational data.\nAudited Financials — Pending: Required for late-stage.\nCap Table — Pending: Must be clean and documented.\nInformation gaps\nPaying Customer Count: Validates customer adoption and market demand. How to obtain: Gather documented records before opening investor diligence.\nCash on Hand: Essential for calculating runway and insolvency risk. How to obtain: Gather documented records before opening investor diligence.\nMonthly Burn Rate: Essential for calculating how long current capital lasts. How to obtain: Gather documented records before opening investor diligence.\nCAC (Customer Acquisition Cost): Important for understanding sales efficiency and scale viability. How to obtain: Gather documented records before opening\ninvestor diligence.\nLTV (Customer Lifetime Value): Measures unit profitability and long-term customer worth. How to obtain: Gather documented records before opening investor\ndiligence.\nCustomer Retention & Churn Rate: Top metric VCs investigate to verify product-market fit. How to obtain: Gather documented records before opening investor\ndiligence.\nTarget raise and use of funds: Tie the fundraising ask to specific milestones. How to obtain: Gather documented records before opening investor diligence.\nlocalhost:3000 2/3",
+      "raw_text": "31/10/2026, 12:09 AI VC Readiness & Fundraising Intelligence Agent\nBiggest investor concern\nCompetitive Pressure from Hyperscalers\nMicrosoft, AWS, and Google are direct competitors\nHow does Databricks maintain pricing power and market share when cloud providers bundle their own data/AI tools?\nEvidence that would help: Provide data on multi-cloud adoption rates and customer stickiness (retention/churn).\nPriority improvements\n1. Formalize Financial Reporting\nWhy: Essential for late-stage institutional investors.\nHow: Compile a data room with audited financials, burn rates, and unit economics.\nProduce: Financial Data Room\n2. Document Customer Retention\nWhy: Proves the 'stickiness' of the platform.\nHow: Calculate Net Revenue Retention (NRR) and Gross Retention.\nProduce: Retention Report\n30 / 60 / 90 day roadmap\n30 days\n— ()\n— ()\n60 days\n— ()\n— ()\n90 days\n— ()\n— ()\nPitch deck readiness\nNeeds to focus on the transition from a data platform to an AI-agent infrastructure provider.\nMarket — Strong: TAM is well-defined.\nFinancials — Needs Work: Must include unit economics and burn metrics.\nDue diligence readiness\nModerate; requires more granular operational data.\nAudited Financials — Pending: Required for late-stage.\nCap Table — Pending: Must be clean and documented.\nInformation gaps\nPaying Customer Count: Validates customer adoption and market demand. How to obtain: Gather documented records before opening investor diligence.\nCash on Hand: Essential for calculating runway and insolvency risk. How to obtain: Gather documented records before opening investor diligence.\nMonthly Burn Rate: Essential for calculating how long current capital lasts. How to obtain: Gather documented records before opening investor diligence.\nCAC (Customer Acquisition Cost): Important for understanding sales efficiency and scale viability. How to obtain: Gather documented records before opening\ninvestor diligence.\nLTV (Customer Lifetime Value): Measures unit profitability and long-term customer worth. How to obtain: Gather documented records before opening investor\ndiligence.\nCustomer Retention & Churn Rate: Top metric VCs investigate to verify product-market fit. How to obtain: Gather documented records before opening investor\ndiligence.\nTarget raise and use of funds: Tie the fundraising ask to specific milestones. How to obtain: Gather documented records before opening investor diligence.\nlocalhost:3000 2/3",
+      "bounding_box": null,
+      "confidence": 0.98,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 344,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_7f306d463040",
+      "page_number": 3,
+      "reading_order_index": 5,
+      "element_type": "table",
+      "text": "Investor questions to prepare for\n\nCompetition: How do you differentiate against Microsoft Fabric?\nMicrosoft is a major partner and competitor.\nStrong approach: Focus on the 'Switzerland' strategy: neutrality and multi-cloud flexibility that hyperscalers cannot offer.\nInvestor profile fit\n\nLate-Stage Growth Equity\nMatches the scale and capital requirements of a $7B ARR company.\nStage: Series D+ · Check size: $100M+\nSectors: Enterprise SaaS, Data Infrastructure\n\nGenerated by AI VC Readiness & Fundraising Intelligence Agent",
+      "raw_text": "[['Investor questions to prepare for'], [''], [\"Competition: How do you differentiate against Microsoft Fabric?\\nMicrosoft is a major partner and competitor.\\nStrong approach: Focus on the 'Switzerland' strategy: neutrality and multi-cloud flexibility that hyperscalers cannot offer.\"], ['Investor profile fit'], [''], ['Late-Stage Growth Equity\\nMatches the scale and capital requirements of a $7B ARR company.\\nStage: Series D+ · Check size: $100M+\\nSectors: Enterprise SaaS, Data Infrastructure'], [''], ['Generated by AI VC Readiness & Fundraising Intelligence Agent']]",
+      "bounding_box": null,
+      "confidence": 0.95,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "rows": 8,
+        "cols": 1,
+        "word_count": 73,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_c31a38971c77",
+      "page_number": 3,
+      "reading_order_index": 6,
+      "element_type": "paragraph",
+      "text": "31/10/2026, 12:09 AI VC Readiness & Fundraising Intelligence Agent\nInvestor questions to prepare for\nCompetition: How do you differentiate against Microsoft Fabric?\nMicrosoft is a major partner and competitor.\nStrong approach: Focus on the 'Switzerland' strategy: neutrality and multi-cloud flexibility that hyperscalers cannot offer.\nInvestor profile fit\nLate-Stage Growth Equity\nMatches the scale and capital requirements of a $7B ARR company.\nStage: Series D+ · Check size: $100M+\nSectors: Enterprise SaaS, Data Infrastructure\nGenerated by AI VC Readiness & Fundraising Intelligence Agent\nlocalhost:3000 3/3",
+      "raw_text": "31/10/2026, 12:09 AI VC Readiness & Fundraising Intelligence Agent\nInvestor questions to prepare for\nCompetition: How do you differentiate against Microsoft Fabric?\nMicrosoft is a major partner and competitor.\nStrong approach: Focus on the 'Switzerland' strategy: neutrality and multi-cloud flexibility that hyperscalers cannot offer.\nInvestor profile fit\nLate-Stage Growth Equity\nMatches the scale and capital requirements of a $7B ARR company.\nStage: Series D+ · Check size: $100M+\nSectors: Enterprise SaaS, Data Infrastructure\nGenerated by AI VC Readiness & Fundraising Intelligence Agent\nlocalhost:3000 3/3",
+      "bounding_box": null,
+      "confidence": 0.98,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 84,
+        "tenant_id": "default_tenant"
+      }
+    }
+  ],
+  "artifacts": {
+    "raw_document_path": "/Users/charanpilla/Desktop/Agent/storage_data/uploads/default_tenant/a560fecf2ad4b6ac2f23cbfabea9b203e6616ae744df7ee25f98a515bc644c87_AI VC Readiness & Fundraising Intelligence Agent.pdf",
+    "manifest_path": "tenants/default_tenant/documents/dd24a6a2-778b-47bb-8c40-95f2bbf0e80d/manifest.json",
+    "extracted_json_path": "tenants/default_tenant/documents/dd24a6a2-778b-47bb-8c40-95f2bbf0e80d/extracted.json",
+    "image_artifacts_dir": null,
+    "thumbnail_path": null
+  },
+  "quality_metrics": {
+    "ocr_confidence_score": 1.0,
+    "extraction_duration_ms": 353.8,
+    "total_characters": 9893,
+    "total_elements": 6,
+    "total_tables": 3,
+    "total_images": 0,
+    "total_formulas": 0,
+    "estimated_tokens": 2473,
+    "warnings": []
+  },
+  "custom_metadata": {},
+  "ingested_at": "2026-11-19T11:23:54.594595Z",
+  "completed_at": "2026-11-19T11:23:54.594580Z"
+}

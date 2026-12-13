@@ -1,0 +1,21 @@
+{
+  "include": [
+    "backend",
+    "agents",
+    "database",
+    "shared",
+    "multi_agent_rag",
+    "tests"
+  ],
+  "exclude": [
+    "**/__pycache__",
+    "storage_data"
+  ],
+  "extraPaths": [
+    ".",
+    "./multi_agent_rag"
+  ],
+  "pythonVersion": "3.13",
+  "typeCheckingMode": "basic",
+  "reportMissingModuleSource": false
+}

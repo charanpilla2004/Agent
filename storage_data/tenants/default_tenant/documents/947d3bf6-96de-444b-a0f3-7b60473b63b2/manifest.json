@@ -1,0 +1,69 @@
+{
+  "manifest_version": "1.0.0",
+  "document_id": "947d3bf6-96de-444b-a0f3-7b60473b63b2",
+  "version": 1,
+  "tenant_id": "default_tenant",
+  "file_name": "financial_q3.csv",
+  "file_hash": "3a6fd7961695c5199c2f9680a02513ba34ddc20ca9b6bc24a6fbe2c7fce45fcb",
+  "mime_type": "text/csv",
+  "file_size_bytes": 118,
+  "pipeline_type": "spreadsheet",
+  "primary_engine": "csv-parser",
+  "total_pages": 1,
+  "pages": [
+    {
+      "page_number": 1,
+      "classification": "digital",
+      "width": 0.0,
+      "height": 0.0,
+      "rotation": 0,
+      "has_tables": true,
+      "has_images": false,
+      "has_ocr": false,
+      "character_count": 138,
+      "element_count": 1,
+      "average_ocr_confidence": null
+    }
+  ],
+  "elements": [
+    {
+      "element_id": "elem_454b6d5f48f7",
+      "page_number": 1,
+      "reading_order_index": 1,
+      "element_type": "table",
+      "text": "quarter | revenue | net_income | active_users\nQ1 2024 | 12.5M | 3.2M | 145000\nQ2 2024 | 14.8M | 4.1M | 168000\nQ3 2024 | 18.2M | 5.4M | 210000",
+      "raw_text": "quarter | revenue | net_income | active_users\nQ1 2024 | 12.5M | 3.2M | 145000\nQ2 2024 | 14.8M | 4.1M | 168000\nQ3 2024 | 18.2M | 5.4M | 210000",
+      "bounding_box": null,
+      "confidence": 1.0,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "delimiter": ",",
+        "row_count": 4,
+        "word_count": 31,
+        "tenant_id": "default_tenant"
+      }
+    }
+  ],
+  "artifacts": {
+    "raw_document_path": "/Users/charanpilla/Desktop/Agent/storage_data/uploads/default_tenant/3a6fd7961695c5199c2f9680a02513ba34ddc20ca9b6bc24a6fbe2c7fce45fcb_financial_q3.csv",
+    "manifest_path": "tenants/default_tenant/documents/947d3bf6-96de-444b-a0f3-7b60473b63b2/manifest.json",
+    "extracted_json_path": "tenants/default_tenant/documents/947d3bf6-96de-444b-a0f3-7b60473b63b2/extracted.json",
+    "image_artifacts_dir": null,
+    "thumbnail_path": null
+  },
+  "quality_metrics": {
+    "ocr_confidence_score": 1.0,
+    "extraction_duration_ms": 4.07,
+    "total_characters": 141,
+    "total_elements": 1,
+    "total_tables": 1,
+    "total_images": 0,
+    "total_formulas": 0,
+    "estimated_tokens": 35,
+    "warnings": []
+  },
+  "custom_metadata": {},
+  "ingested_at": "2026-11-16T17:32:24.330044Z",
+  "completed_at": "2026-11-16T17:32:24.330036Z"
+}

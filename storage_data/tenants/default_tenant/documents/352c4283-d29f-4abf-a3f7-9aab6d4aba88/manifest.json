@@ -1,0 +1,67 @@
+{
+  "manifest_version": "1.0.0",
+  "document_id": "352c4283-d29f-4abf-a3f7-9aab6d4aba88",
+  "version": 1,
+  "tenant_id": "default_tenant",
+  "file_name": "Tax_Invoice.txt",
+  "file_hash": "b2cdfd0340456d308c24e99cc0ab1f70df532439036a3ce16333106274d6916f",
+  "mime_type": "text/plain",
+  "file_size_bytes": 129,
+  "pipeline_type": "structured_text",
+  "primary_engine": "plain-text",
+  "total_pages": 1,
+  "pages": [
+    {
+      "page_number": 1,
+      "classification": "digital",
+      "width": 0.0,
+      "height": 0.0,
+      "rotation": 0,
+      "has_tables": false,
+      "has_images": false,
+      "has_ocr": false,
+      "character_count": 129,
+      "element_count": 1,
+      "average_ocr_confidence": null
+    }
+  ],
+  "elements": [
+    {
+      "element_id": "elem_d98a5b95e285",
+      "page_number": 1,
+      "reading_order_index": 1,
+      "element_type": "paragraph",
+      "text": "ABC TECHNOLOGIES PVT LTD INVOICE\nInvoice Number: INV-2026-105 Date: 12 November 2026\nBill To: XYZ Solutions Pvt Ltd\nTotal: 118000",
+      "raw_text": null,
+      "bounding_box": null,
+      "confidence": 1.0,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 20,
+        "tenant_id": "default_tenant"
+      }
+    }
+  ],
+  "artifacts": {
+    "raw_document_path": "/Users/charanpilla/Desktop/Agent/storage_data/uploads/default_tenant/b2cdfd0340456d308c24e99cc0ab1f70df532439036a3ce16333106274d6916f_Tax_Invoice.txt",
+    "manifest_path": "tenants/default_tenant/documents/352c4283-d29f-4abf-a3f7-9aab6d4aba88/manifest.json",
+    "extracted_json_path": "tenants/default_tenant/documents/352c4283-d29f-4abf-a3f7-9aab6d4aba88/extracted.json",
+    "image_artifacts_dir": null,
+    "thumbnail_path": null
+  },
+  "quality_metrics": {
+    "ocr_confidence_score": 1.0,
+    "extraction_duration_ms": 6.33,
+    "total_characters": 129,
+    "total_elements": 1,
+    "total_tables": 0,
+    "total_images": 0,
+    "total_formulas": 0,
+    "estimated_tokens": 32,
+    "warnings": []
+  },
+  "custom_metadata": {},
+  "ingested_at": "2026-11-19T07:49:40.337000Z",
+  "completed_at": "2026-11-19T07:49:40.336993Z"
+}

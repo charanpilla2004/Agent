@@ -1,0 +1,69 @@
+{
+  "manifest_version": "1.0.0",
+  "document_id": "d16f1b70-aef2-4fe4-bb27-1ae548a75b2e",
+  "version": 2,
+  "tenant_id": "default_tenant",
+  "file_name": "test_flow.csv",
+  "file_hash": "bb44ce08672c9d13f74887f7b2ec0fe2c215da5c50da6b5670c0029f2ad63ffe",
+  "mime_type": "text/csv",
+  "file_size_bytes": 47,
+  "pipeline_type": "spreadsheet",
+  "primary_engine": "csv-parser",
+  "total_pages": 1,
+  "pages": [
+    {
+      "page_number": 1,
+      "classification": "digital",
+      "width": 0.0,
+      "height": 0.0,
+      "rotation": 0,
+      "has_tables": true,
+      "has_images": false,
+      "has_ocr": false,
+      "character_count": 56,
+      "element_count": 1,
+      "average_ocr_confidence": null
+    }
+  ],
+  "elements": [
+    {
+      "element_id": "elem_37c682a3d6b0",
+      "page_number": 1,
+      "reading_order_index": 1,
+      "element_type": "table",
+      "text": "ID | Metric | Value\n1 | Accuracy | 98.5\n2 | Latency | 12ms",
+      "raw_text": "ID | Metric | Value\n1 | Accuracy | 98.5\n2 | Latency | 12ms",
+      "bounding_box": null,
+      "confidence": 1.0,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "delimiter": ",",
+        "row_count": 3,
+        "word_count": 15,
+        "tenant_id": "default_tenant"
+      }
+    }
+  ],
+  "artifacts": {
+    "raw_document_path": "/Users/charanpilla/Desktop/Agent/storage_data/uploads/default_tenant/bb44ce08672c9d13f74887f7b2ec0fe2c215da5c50da6b5670c0029f2ad63ffe_test_flow.csv",
+    "manifest_path": "tenants/default_tenant/documents/d16f1b70-aef2-4fe4-bb27-1ae548a75b2e/manifest.json",
+    "extracted_json_path": "tenants/default_tenant/documents/d16f1b70-aef2-4fe4-bb27-1ae548a75b2e/extracted.json",
+    "image_artifacts_dir": null,
+    "thumbnail_path": null
+  },
+  "quality_metrics": {
+    "ocr_confidence_score": 1.0,
+    "extraction_duration_ms": 6.19,
+    "total_characters": 58,
+    "total_elements": 1,
+    "total_tables": 1,
+    "total_images": 0,
+    "total_formulas": 0,
+    "estimated_tokens": 14,
+    "warnings": []
+  },
+  "custom_metadata": {},
+  "ingested_at": "2026-11-17T04:27:41.099773Z",
+  "completed_at": "2026-11-17T04:27:41.099765Z"
+}

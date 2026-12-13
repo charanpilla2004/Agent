@@ -1,0 +1,52 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.env
+.venv
+venv/
+ENV/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local storage uploads and extracted artifacts
+storage_data/uploads/*
+!storage_data/uploads/.gitkeep
+storage_data/extracted/*
+!storage_data/extracted/.gitkeep
+storage_data/images/*
+!storage_data/images/.gitkeep
+storage_data/temporary/*
+!storage_data/temporary/.gitkeep
+
+# Logs and DB
+*.log
+*.sqlite
+*.sqlite3
+.pytest_cache/
+.coverage
+htmlcov/
+

@@ -1,0 +1,87 @@
+<!-- TOP GLOBAL HEADER -->
+<header class="bg-dark-900 border-b border-slate-800 sticky top-0 z-50 backdrop-blur-md bg-opacity-95">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    
+    <!-- Brand Title & Active Agent Pill -->
+    <div class="flex items-center space-x-3">
+      <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-teal-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-teal-500/20">
+        <i data-lucide="layers" class="h-6 w-6 text-white"></i>
+      </div>
+      <div>
+        <div class="flex items-center space-x-2">
+          <h1 class="text-lg font-bold tracking-tight text-white">Multi-Agent RAG</h1>
+          <span class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-teal-500/20 text-teal-400 border border-teal-500/30 flex items-center space-x-1">
+            <span class="h-1.5 w-1.5 rounded-full bg-teal-400 animate-pulse"></span>
+            <span id="headerActiveAgentName">A1: Ingestion Active</span>
+          </span>
+        </div>
+        <p class="text-xs text-slate-400">Collaborative Multi-Agent Ingestion, Retrieval & Synthesis</p>
+      </div>
+    </div>
+
+    <!-- Agent Pipeline Chain Overview -->
+    <div class="hidden lg:flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-dark-950 border border-slate-800 text-xs">
+      <span class="text-teal-400 font-bold flex items-center space-x-1">
+        <span class="h-1.5 w-1.5 rounded-full bg-teal-400"></span>
+        <span>A1: Ingestion</span>
+      </span>
+      <span class="text-slate-600">→</span>
+      <span class="text-indigo-400 font-medium flex items-center space-x-1">
+        <span class="h-1.5 w-1.5 rounded-full bg-indigo-400"></span>
+        <span>A2: Cleaning</span>
+      </span>
+      <span class="text-slate-600">→</span>
+      <span class="text-amber-400 font-bold flex items-center space-x-1">
+        <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+        <span>A3: Chunking</span>
+      </span>
+      <span class="text-slate-600">→</span>
+      <span class="text-sky-400 font-bold flex items-center space-x-1">
+        <span class="h-1.5 w-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+        <span>A4: Indexing</span>
+      </span>
+      <span class="text-slate-600">→</span>
+      <span class="text-slate-500 font-medium flex items-center space-x-0.5"><span>🔒</span><span>A5: Router</span></span>
+      <span class="text-slate-600">→</span>
+      <span class="text-slate-500 font-medium flex items-center space-x-0.5"><span>🔒</span><span>A6: Retrieval</span></span>
+      <span class="text-slate-600">→</span>
+      <span class="text-slate-500 font-medium flex items-center space-x-0.5"><span>🔒</span><span>A7: Synthesis</span></span>
+    </div>
+
+    <!-- Tenant & User Context -->
+    <div class="flex items-center space-x-3">
+      <!-- Tenant Selector -->
+      <div class="flex items-center space-x-1.5 bg-dark-950 border border-slate-800 rounded-lg px-2.5 py-1 text-xs">
+        <i data-lucide="building" class="w-3.5 h-3.5 text-slate-400"></i>
+        <span class="text-slate-500 font-medium">Tenant:</span>
+        <select id="tenantSelect" onchange="window.onTenantChange()" class="bg-transparent text-white font-medium focus:outline-none cursor-pointer">
+          <option value="default_tenant" class="bg-dark-900 text-white">default_tenant</option>
+          <option value="enterprise_alpha" class="bg-dark-900 text-white">enterprise_alpha</option>
+          <option value="finance_team" class="bg-dark-900 text-white">finance_team</option>
+          <option value="test_tenant" class="bg-dark-900 text-white">test_tenant</option>
+        </select>
+      </div>
+
+      <!-- Service Status Indicator -->
+      <div class="flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium">
+        <span class="h-2 w-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span>Live</span>
+      </div>
+
+      <!-- Auth Context Pill -->
+      <div id="authContainer" class="flex items-center space-x-2 border-l border-slate-800 pl-2">
+        <a href="/login" id="loginBtnLink" style="display: flex;" class="px-3 py-1 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition items-center space-x-1.5 shadow-md shadow-teal-500/20">
+          <i data-lucide="log-in" class="h-3.5 w-3.5"></i>
+          <span>Sign In</span>
+        </a>
+        <div id="userProfilePill" style="display: none;" class="items-center space-x-2 bg-dark-850 border border-slate-700/80 rounded-lg px-2.5 py-1 text-xs">
+          <div class="h-5 w-5 rounded-full bg-gradient-to-tr from-teal-500 to-indigo-500 flex items-center justify-center text-[10px] font-black text-white" id="userInitial">C</div>
+          <span id="userNameLabel" class="font-semibold text-slate-100 max-w-[90px] truncate">charan</span>
+          <span id="userRoleBadge" class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-teal-500/20 text-teal-400 border border-teal-500/30">EDITOR</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</header>
+

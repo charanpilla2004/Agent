@@ -1,0 +1,2009 @@
+{
+  "manifest_version": "1.0.0",
+  "document_id": "9cbfa711-c3b7-4571-a79c-41d2a64724fc",
+  "version": 1,
+  "tenant_id": "default_tenant",
+  "file_name": "Internship agreement Aboorvan.pdf",
+  "file_hash": "7245644cae95804625a268adaaf1aa57812e0d18a6def0dd1cf58224b92cc021",
+  "mime_type": "application/pdf",
+  "file_size_bytes": 102181,
+  "pipeline_type": "scanned_pdf",
+  "primary_engine": "scanned-ocr-pytesseract",
+  "total_pages": 1,
+  "pages": [
+    {
+      "page_number": 1,
+      "classification": "scanned",
+      "width": 1224.0,
+      "height": 1584.0,
+      "rotation": 0,
+      "has_tables": false,
+      "has_images": true,
+      "has_ocr": true,
+      "character_count": 563,
+      "element_count": 91,
+      "average_ocr_confidence": 0.947
+    }
+  ],
+  "elements": [
+    {
+      "element_id": "elem_63e129758962",
+      "page_number": 1,
+      "reading_order_index": 1,
+      "element_type": "paragraph",
+      "text": "MYBLOCKS",
+      "raw_text": "MYBLOCKS",
+      "bounding_box": {
+        "x0": 0.25735294117647056,
+        "y0": 0.0928030303030303,
+        "x1": 0.7573529411764706,
+        "y1": 0.1452020202020202,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.9,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_252cde6332da",
+      "page_number": 1,
+      "reading_order_index": 2,
+      "element_type": "paragraph",
+      "text": "Date:",
+      "raw_text": "Date:",
+      "bounding_box": {
+        "x0": 0.18218954248366012,
+        "y0": 0.21022727272727273,
+        "x1": 0.22549019607843138,
+        "y1": 0.22095959595959597,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.95,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_0c49132dc957",
+      "page_number": 1,
+      "reading_order_index": 3,
+      "element_type": "paragraph",
+      "text": "Jun",
+      "raw_text": "Jun",
+      "bounding_box": {
+        "x0": 0.23774509803921567,
+        "y0": 0.21022727272727273,
+        "x1": 0.2696078431372549,
+        "y1": 0.22095959595959597,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.95,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_cae4f99815f0",
+      "page_number": 1,
+      "reading_order_index": 4,
+      "element_type": "paragraph",
+      "text": "29th",
+      "raw_text": "29th",
+      "bounding_box": {
+        "x0": 0.2761437908496732,
+        "y0": 0.21022727272727273,
+        "x1": 0.31209150326797386,
+        "y1": 0.22095959595959597,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.95,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_673982064c67",
+      "page_number": 1,
+      "reading_order_index": 5,
+      "element_type": "paragraph",
+      "text": "INTERNSHIP",
+      "raw_text": "INTERNSHIP",
+      "bounding_box": {
+        "x0": 0.38643790849673204,
+        "y0": 0.24053030303030304,
+        "x1": 0.49673202614379086,
+        "y1": 0.25126262626262624,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.95,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_772974447ee1",
+      "page_number": 1,
+      "reading_order_index": 6,
+      "element_type": "paragraph",
+      "text": "CERTIFICATE",
+      "raw_text": "CERTIFICATE",
+      "bounding_box": {
+        "x0": 0.5032679738562091,
+        "y0": 0.24053030303030304,
+        "x1": 0.6225490196078431,
+        "y1": 0.25126262626262624,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.95,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_064f650aadc4",
+      "page_number": 1,
+      "reading_order_index": 7,
+      "element_type": "paragraph",
+      "text": "This",
+      "raw_text": "This",
+      "bounding_box": {
+        "x0": 0.18137254901960784,
+        "y0": 0.3005050505050505,
+        "x1": 0.21568627450980393,
+        "y1": 0.30997474747474746,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_91e01bee7c8e",
+      "page_number": 1,
+      "reading_order_index": 8,
+      "element_type": "paragraph",
+      "text": "is",
+      "raw_text": "is",
+      "bounding_box": {
+        "x0": 0.22140522875816993,
+        "y0": 0.3005050505050505,
+        "x1": 0.23447712418300654,
+        "y1": 0.30997474747474746,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_888d8c8750d2",
+      "page_number": 1,
+      "reading_order_index": 9,
+      "element_type": "paragraph",
+      "text": "to",
+      "raw_text": "to",
+      "bounding_box": {
+        "x0": 0.23937908496732027,
+        "y0": 0.3005050505050505,
+        "x1": 0.2549019607843137,
+        "y1": 0.30997474747474746,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.97,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_770df426056b",
+      "page_number": 1,
+      "reading_order_index": 10,
+      "element_type": "paragraph",
+      "text": "certify",
+      "raw_text": "certify",
+      "bounding_box": {
+        "x0": 0.26062091503267976,
+        "y0": 0.3005050505050505,
+        "x1": 0.3104575163398693,
+        "y1": 0.3125,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_84a20bb6ca86",
+      "page_number": 1,
+      "reading_order_index": 11,
+      "element_type": "paragraph",
+      "text": "that",
+      "raw_text": "that",
+      "bounding_box": {
+        "x0": 0.315359477124183,
+        "y0": 0.3005050505050505,
+        "x1": 0.3464052287581699,
+        "y1": 0.30997474747474746,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.93,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_7b2fc8541779",
+      "page_number": 1,
+      "reading_order_index": 12,
+      "element_type": "paragraph",
+      "text": "Mr.MG",
+      "raw_text": "Mr.MG",
+      "bounding_box": {
+        "x0": 0.352124183006536,
+        "y0": 0.3005050505050505,
+        "x1": 0.4019607843137255,
+        "y1": 0.30997474747474746,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.9,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_7b96b1049552",
+      "page_number": 1,
+      "reading_order_index": 13,
+      "element_type": "paragraph",
+      "text": "Aboorvan",
+      "raw_text": "Aboorvan",
+      "bounding_box": {
+        "x0": 0.4076797385620915,
+        "y0": 0.3005050505050505,
+        "x1": 0.4861111111111111,
+        "y1": 0.30997474747474746,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.92,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_d4e9e6450c2b",
+      "page_number": 1,
+      "reading_order_index": 14,
+      "element_type": "paragraph",
+      "text": "has",
+      "raw_text": "has",
+      "bounding_box": {
+        "x0": 0.49673202614379086,
+        "y0": 0.3005050505050505,
+        "x1": 0.5245098039215687,
+        "y1": 0.30997474747474746,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.95,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_a2d62708d8a4",
+      "page_number": 1,
+      "reading_order_index": 15,
+      "element_type": "paragraph",
+      "text": "successfully",
+      "raw_text": "successfully",
+      "bounding_box": {
+        "x0": 0.5302287581699346,
+        "y0": 0.3005050505050505,
+        "x1": 0.6315359477124183,
+        "y1": 0.3125,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_932f526526ef",
+      "page_number": 1,
+      "reading_order_index": 16,
+      "element_type": "paragraph",
+      "text": "completed",
+      "raw_text": "completed",
+      "bounding_box": {
+        "x0": 0.636437908496732,
+        "y0": 0.3005050505050505,
+        "x1": 0.7197712418300654,
+        "y1": 0.3125,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_0319dd46301d",
+      "page_number": 1,
+      "reading_order_index": 17,
+      "element_type": "paragraph",
+      "text": "an",
+      "raw_text": "an",
+      "bounding_box": {
+        "x0": 0.7254901960784313,
+        "y0": 0.30303030303030304,
+        "x1": 0.744281045751634,
+        "y1": 0.30997474747474746,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_ff4f69b8df64",
+      "page_number": 1,
+      "reading_order_index": 18,
+      "element_type": "paragraph",
+      "text": "Internship",
+      "raw_text": "Internship",
+      "bounding_box": {
+        "x0": 0.18218954248366012,
+        "y0": 0.31565656565656564,
+        "x1": 0.2622549019607843,
+        "y1": 0.32765151515151514,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.95,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_0fd22b32e236",
+      "page_number": 1,
+      "reading_order_index": 19,
+      "element_type": "paragraph",
+      "text": "with",
+      "raw_text": "with",
+      "bounding_box": {
+        "x0": 0.27205882352941174,
+        "y0": 0.31565656565656564,
+        "x1": 0.3055555555555556,
+        "y1": 0.32512626262626265,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.93,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_a8454fd34ad5",
+      "page_number": 1,
+      "reading_order_index": 20,
+      "element_type": "paragraph",
+      "text": "Myblocks",
+      "raw_text": "Myblocks",
+      "bounding_box": {
+        "x0": 0.31209150326797386,
+        "y0": 0.31565656565656564,
+        "x1": 0.3872549019607843,
+        "y1": 0.32765151515151514,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.93,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_db38aabf10f7",
+      "page_number": 1,
+      "reading_order_index": 21,
+      "element_type": "paragraph",
+      "text": "for",
+      "raw_text": "for",
+      "bounding_box": {
+        "x0": 0.3929738562091503,
+        "y0": 0.31502525252525254,
+        "x1": 0.4158496732026144,
+        "y1": 0.32512626262626265,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_aa4b25b804e6",
+      "page_number": 1,
+      "reading_order_index": 22,
+      "element_type": "paragraph",
+      "text": "months.",
+      "raw_text": "months.",
+      "bounding_box": {
+        "x0": 0.434640522875817,
+        "y0": 0.31565656565656564,
+        "x1": 0.49836601307189543,
+        "y1": 0.32512626262626265,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_f7af13001721",
+      "page_number": 1,
+      "reading_order_index": 23,
+      "element_type": "paragraph",
+      "text": "During",
+      "raw_text": "During",
+      "bounding_box": {
+        "x0": 0.505718954248366,
+        "y0": 0.31565656565656564,
+        "x1": 0.5580065359477124,
+        "y1": 0.32765151515151514,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_39f705ce5249",
+      "page_number": 1,
+      "reading_order_index": 24,
+      "element_type": "paragraph",
+      "text": "the",
+      "raw_text": "the",
+      "bounding_box": {
+        "x0": 0.5637254901960784,
+        "y0": 0.31565656565656564,
+        "x1": 0.5890522875816994,
+        "y1": 0.32512626262626265,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.97,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_e8603319accd",
+      "page_number": 1,
+      "reading_order_index": 25,
+      "element_type": "paragraph",
+      "text": "internship",
+      "raw_text": "internship",
+      "bounding_box": {
+        "x0": 0.5947712418300654,
+        "y0": 0.31565656565656564,
+        "x1": 0.6748366013071896,
+        "y1": 0.32765151515151514,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_a66d5849556c",
+      "page_number": 1,
+      "reading_order_index": 26,
+      "element_type": "paragraph",
+      "text": "period,",
+      "raw_text": "period,",
+      "bounding_box": {
+        "x0": 0.6813725490196079,
+        "y0": 0.31565656565656564,
+        "x1": 0.7352941176470589,
+        "y1": 0.32765151515151514,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_ba8a6f01465a",
+      "page_number": 1,
+      "reading_order_index": 27,
+      "element_type": "paragraph",
+      "text": "he",
+      "raw_text": "he",
+      "bounding_box": {
+        "x0": 0.7418300653594772,
+        "y0": 0.31565656565656564,
+        "x1": 0.7606209150326797,
+        "y1": 0.32512626262626265,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_c3f4e60c7d53",
+      "page_number": 1,
+      "reading_order_index": 28,
+      "element_type": "paragraph",
+      "text": "worked",
+      "raw_text": "worked",
+      "bounding_box": {
+        "x0": 0.18137254901960784,
+        "y0": 0.3301767676767677,
+        "x1": 0.23937908496732027,
+        "y1": 0.3402777777777778,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_28dcc7b89c4a",
+      "page_number": 1,
+      "reading_order_index": 29,
+      "element_type": "paragraph",
+      "text": "on",
+      "raw_text": "on",
+      "bounding_box": {
+        "x0": 0.24591503267973855,
+        "y0": 0.3327020202020202,
+        "x1": 0.2647058823529412,
+        "y1": 0.3402777777777778,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_23e5cac2162e",
+      "page_number": 1,
+      "reading_order_index": 30,
+      "element_type": "paragraph",
+      "text": "projects",
+      "raw_text": "projects",
+      "bounding_box": {
+        "x0": 0.27124183006535946,
+        "y0": 0.3301767676767677,
+        "x1": 0.33578431372549017,
+        "y1": 0.3428030303030303,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_de355decc9b3",
+      "page_number": 1,
+      "reading_order_index": 31,
+      "element_type": "paragraph",
+      "text": "related",
+      "raw_text": "related",
+      "bounding_box": {
+        "x0": 0.3415032679738562,
+        "y0": 0.3301767676767677,
+        "x1": 0.3954248366013072,
+        "y1": 0.3402777777777778,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_4db0c1c9c709",
+      "page_number": 1,
+      "reading_order_index": 32,
+      "element_type": "paragraph",
+      "text": "to",
+      "raw_text": "to",
+      "bounding_box": {
+        "x0": 0.4011437908496732,
+        "y0": 0.33080808080808083,
+        "x1": 0.4166666666666667,
+        "y1": 0.3402777777777778,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_e6a76dc0ede7",
+      "page_number": 1,
+      "reading_order_index": 33,
+      "element_type": "paragraph",
+      "text": "Machine",
+      "raw_text": "Machine",
+      "bounding_box": {
+        "x0": 0.42320261437908496,
+        "y0": 0.3301767676767677,
+        "x1": 0.48937908496732024,
+        "y1": 0.3402777777777778,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_86ebf491bc78",
+      "page_number": 1,
+      "reading_order_index": 34,
+      "element_type": "paragraph",
+      "text": "Learning,",
+      "raw_text": "Learning,",
+      "bounding_box": {
+        "x0": 0.4950980392156863,
+        "y0": 0.3301767676767677,
+        "x1": 0.5694444444444444,
+        "y1": 0.3428030303030303,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_aaaf6ae14536",
+      "page_number": 1,
+      "reading_order_index": 35,
+      "element_type": "paragraph",
+      "text": "and",
+      "raw_text": "and",
+      "bounding_box": {
+        "x0": 0.5751633986928104,
+        "y0": 0.3301767676767677,
+        "x1": 0.6045751633986928,
+        "y1": 0.3402777777777778,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.93,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_8c1b2ada41be",
+      "page_number": 1,
+      "reading_order_index": 36,
+      "element_type": "paragraph",
+      "text": "Fullstack-",
+      "raw_text": "Fullstack-",
+      "bounding_box": {
+        "x0": 0.6111111111111112,
+        "y0": 0.3301767676767677,
+        "x1": 0.6887254901960784,
+        "y1": 0.3402777777777778,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.92,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_0bb5c82bec59",
+      "page_number": 1,
+      "reading_order_index": 37,
+      "element_type": "paragraph",
+      "text": "React.",
+      "raw_text": "React.",
+      "bounding_box": {
+        "x0": 0.6944444444444444,
+        "y0": 0.3301767676767677,
+        "x1": 0.7434640522875817,
+        "y1": 0.3402777777777778,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_9898d50cb585",
+      "page_number": 1,
+      "reading_order_index": 38,
+      "element_type": "paragraph",
+      "text": "Throughout",
+      "raw_text": "Throughout",
+      "bounding_box": {
+        "x0": 0.18137254901960784,
+        "y0": 0.35984848484848486,
+        "x1": 0.2761437908496732,
+        "y1": 0.37184343434343436,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_6e9d56067689",
+      "page_number": 1,
+      "reading_order_index": 39,
+      "element_type": "paragraph",
+      "text": "the",
+      "raw_text": "the",
+      "bounding_box": {
+        "x0": 0.28104575163398693,
+        "y0": 0.35984848484848486,
+        "x1": 0.3055555555555556,
+        "y1": 0.3693181818181818,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_a18676f503dd",
+      "page_number": 1,
+      "reading_order_index": 40,
+      "element_type": "paragraph",
+      "text": "internship,",
+      "raw_text": "internship,",
+      "bounding_box": {
+        "x0": 0.31209150326797386,
+        "y0": 0.35984848484848486,
+        "x1": 0.39624183006535946,
+        "y1": 0.37184343434343436,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.95,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_f372574b7c6b",
+      "page_number": 1,
+      "reading_order_index": 41,
+      "element_type": "paragraph",
+      "text": "he",
+      "raw_text": "he",
+      "bounding_box": {
+        "x0": 0.4027777777777778,
+        "y0": 0.35984848484848486,
+        "x1": 0.4215686274509804,
+        "y1": 0.3693181818181818,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_57b1b92531a5",
+      "page_number": 1,
+      "reading_order_index": 42,
+      "element_type": "paragraph",
+      "text": "demonstrated",
+      "raw_text": "demonstrated",
+      "bounding_box": {
+        "x0": 0.4272875816993464,
+        "y0": 0.35984848484848486,
+        "x1": 0.5277777777777778,
+        "y1": 0.3693181818181818,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_62f5c68525e7",
+      "page_number": 1,
+      "reading_order_index": 43,
+      "element_type": "paragraph",
+      "text": "the",
+      "raw_text": "the",
+      "bounding_box": {
+        "x0": 0.5433006535947712,
+        "y0": 0.35984848484848486,
+        "x1": 0.5678104575163399,
+        "y1": 0.3693181818181818,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_383b117fce51",
+      "page_number": 1,
+      "reading_order_index": 44,
+      "element_type": "paragraph",
+      "text": "ability",
+      "raw_text": "ability",
+      "bounding_box": {
+        "x0": 0.5735294117647058,
+        "y0": 0.35984848484848486,
+        "x1": 0.6217320261437909,
+        "y1": 0.37184343434343436,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_32d6522e5d93",
+      "page_number": 1,
+      "reading_order_index": 45,
+      "element_type": "paragraph",
+      "text": "to",
+      "raw_text": "to",
+      "bounding_box": {
+        "x0": 0.6266339869281046,
+        "y0": 0.35984848484848486,
+        "x1": 0.6421568627450981,
+        "y1": 0.3693181818181818,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_d3cbc336773d",
+      "page_number": 1,
+      "reading_order_index": 46,
+      "element_type": "paragraph",
+      "text": "work",
+      "raw_text": "work",
+      "bounding_box": {
+        "x0": 0.6470588235294118,
+        "y0": 0.35984848484848486,
+        "x1": 0.6862745098039216,
+        "y1": 0.3693181818181818,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.95,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_0d571cde255f",
+      "page_number": 1,
+      "reading_order_index": 47,
+      "element_type": "paragraph",
+      "text": "independently",
+      "raw_text": "independently",
+      "bounding_box": {
+        "x0": 0.6919934640522876,
+        "y0": 0.35984848484848486,
+        "x1": 0.8055555555555556,
+        "y1": 0.37184343434343436,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.95,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_12ffd66ef7dc",
+      "page_number": 1,
+      "reading_order_index": 48,
+      "element_type": "paragraph",
+      "text": "and",
+      "raw_text": "and",
+      "bounding_box": {
+        "x0": 0.18137254901960784,
+        "y0": 0.375,
+        "x1": 0.2107843137254902,
+        "y1": 0.38446969696969696,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_60969377185e",
+      "page_number": 1,
+      "reading_order_index": 49,
+      "element_type": "paragraph",
+      "text": "effectively",
+      "raw_text": "effectively",
+      "bounding_box": {
+        "x0": 0.21650326797385622,
+        "y0": 0.37436868686868685,
+        "x1": 0.29820261437908496,
+        "y1": 0.3869949494949495,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_4a9d5ba19286",
+      "page_number": 1,
+      "reading_order_index": 50,
+      "element_type": "paragraph",
+      "text": "handle",
+      "raw_text": "handle",
+      "bounding_box": {
+        "x0": 0.3047385620915033,
+        "y0": 0.37436868686868685,
+        "x1": 0.35784313725490197,
+        "y1": 0.38446969696969696,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_720935717dc3",
+      "page_number": 1,
+      "reading_order_index": 51,
+      "element_type": "paragraph",
+      "text": "assigned",
+      "raw_text": "assigned",
+      "bounding_box": {
+        "x0": 0.3627450980392157,
+        "y0": 0.375,
+        "x1": 0.4354575163398693,
+        "y1": 0.3869949494949495,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.93,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_3ede36f2e3a4",
+      "page_number": 1,
+      "reading_order_index": 52,
+      "element_type": "paragraph",
+      "text": "responsibilities.His",
+      "raw_text": "responsibilities.His",
+      "bounding_box": {
+        "x0": 0.4411764705882353,
+        "y0": 0.375,
+        "x1": 0.5947712418300654,
+        "y1": 0.3869949494949495,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.88,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_1c0afb6ed72c",
+      "page_number": 1,
+      "reading_order_index": 53,
+      "element_type": "paragraph",
+      "text": "contributions",
+      "raw_text": "contributions",
+      "bounding_box": {
+        "x0": 0.6013071895424836,
+        "y0": 0.375,
+        "x1": 0.7075163398692811,
+        "y1": 0.38446969696969696,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_d200f3cd432b",
+      "page_number": 1,
+      "reading_order_index": 54,
+      "element_type": "paragraph",
+      "text": "and",
+      "raw_text": "and",
+      "bounding_box": {
+        "x0": 0.7132352941176471,
+        "y0": 0.375,
+        "x1": 0.7426470588235294,
+        "y1": 0.38446969696969696,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_100bf0f73106",
+      "page_number": 1,
+      "reading_order_index": 55,
+      "element_type": "paragraph",
+      "text": "conduct",
+      "raw_text": "conduct",
+      "bounding_box": {
+        "x0": 0.7483660130718954,
+        "y0": 0.375,
+        "x1": 0.8137254901960784,
+        "y1": 0.38446969696969696,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_7adedc0d8f46",
+      "page_number": 1,
+      "reading_order_index": 56,
+      "element_type": "paragraph",
+      "text": "during",
+      "raw_text": "during",
+      "bounding_box": {
+        "x0": 0.18218954248366012,
+        "y0": 0.38952020202020204,
+        "x1": 0.23284313725490197,
+        "y1": 0.40214646464646464,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_e53c6b5b0ad3",
+      "page_number": 1,
+      "reading_order_index": 57,
+      "element_type": "paragraph",
+      "text": "the",
+      "raw_text": "the",
+      "bounding_box": {
+        "x0": 0.238562091503268,
+        "y0": 0.38952020202020204,
+        "x1": 0.2638888888888889,
+        "y1": 0.3996212121212121,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_c1b24e2a565e",
+      "page_number": 1,
+      "reading_order_index": 58,
+      "element_type": "paragraph",
+      "text": "internship",
+      "raw_text": "internship",
+      "bounding_box": {
+        "x0": 0.2696078431372549,
+        "y0": 0.38952020202020204,
+        "x1": 0.34967320261437906,
+        "y1": 0.40214646464646464,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_5749268d4d4a",
+      "page_number": 1,
+      "reading_order_index": 59,
+      "element_type": "paragraph",
+      "text": "were",
+      "raw_text": "were",
+      "bounding_box": {
+        "x0": 0.3553921568627451,
+        "y0": 0.39204545454545453,
+        "x1": 0.3929738562091503,
+        "y1": 0.3996212121212121,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_c5339736fd4c",
+      "page_number": 1,
+      "reading_order_index": 60,
+      "element_type": "paragraph",
+      "text": "good.",
+      "raw_text": "good.",
+      "bounding_box": {
+        "x0": 0.39869281045751637,
+        "y0": 0.38952020202020204,
+        "x1": 0.44362745098039214,
+        "y1": 0.40214646464646464,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_33c3b7111c5c",
+      "page_number": 1,
+      "reading_order_index": 61,
+      "element_type": "paragraph",
+      "text": "We",
+      "raw_text": "We",
+      "bounding_box": {
+        "x0": 0.18137254901960784,
+        "y0": 0.41919191919191917,
+        "x1": 0.20588235294117646,
+        "y1": 0.4286616161616162,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_09605b26ae96",
+      "page_number": 1,
+      "reading_order_index": 62,
+      "element_type": "paragraph",
+      "text": "wish",
+      "raw_text": "wish",
+      "bounding_box": {
+        "x0": 0.2107843137254902,
+        "y0": 0.41919191919191917,
+        "x1": 0.24754901960784315,
+        "y1": 0.4286616161616162,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_c0f82560dbb3",
+      "page_number": 1,
+      "reading_order_index": 63,
+      "element_type": "paragraph",
+      "text": "him",
+      "raw_text": "him",
+      "bounding_box": {
+        "x0": 0.2540849673202614,
+        "y0": 0.41919191919191917,
+        "x1": 0.2826797385620915,
+        "y1": 0.4286616161616162,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_66933f5bdcb7",
+      "page_number": 1,
+      "reading_order_index": 64,
+      "element_type": "paragraph",
+      "text": "all",
+      "raw_text": "all",
+      "bounding_box": {
+        "x0": 0.29330065359477125,
+        "y0": 0.41919191919191917,
+        "x1": 0.3104575163398693,
+        "y1": 0.4286616161616162,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.94,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_0d02994ed694",
+      "page_number": 1,
+      "reading_order_index": 65,
+      "element_type": "paragraph",
+      "text": "the",
+      "raw_text": "the",
+      "bounding_box": {
+        "x0": 0.3161764705882353,
+        "y0": 0.41919191919191917,
+        "x1": 0.3415032679738562,
+        "y1": 0.4286616161616162,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_10f58ad323a6",
+      "page_number": 1,
+      "reading_order_index": 66,
+      "element_type": "paragraph",
+      "text": "best",
+      "raw_text": "best",
+      "bounding_box": {
+        "x0": 0.3472222222222222,
+        "y0": 0.41919191919191917,
+        "x1": 0.380718954248366,
+        "y1": 0.4286616161616162,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_16c31df78620",
+      "page_number": 1,
+      "reading_order_index": 67,
+      "element_type": "paragraph",
+      "text": "in",
+      "raw_text": "in",
+      "bounding_box": {
+        "x0": 0.3872549019607843,
+        "y0": 0.41919191919191917,
+        "x1": 0.39950980392156865,
+        "y1": 0.4286616161616162,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_c4b8154b9442",
+      "page_number": 1,
+      "reading_order_index": 68,
+      "element_type": "paragraph",
+      "text": "his",
+      "raw_text": "his",
+      "bounding_box": {
+        "x0": 0.4068627450980392,
+        "y0": 0.41919191919191917,
+        "x1": 0.42892156862745096,
+        "y1": 0.4286616161616162,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_4294efd26d19",
+      "page_number": 1,
+      "reading_order_index": 69,
+      "element_type": "paragraph",
+      "text": "future",
+      "raw_text": "future",
+      "bounding_box": {
+        "x0": 0.434640522875817,
+        "y0": 0.41919191919191917,
+        "x1": 0.4820261437908497,
+        "y1": 0.4286616161616162,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_97f488d174e7",
+      "page_number": 1,
+      "reading_order_index": 70,
+      "element_type": "paragraph",
+      "text": "academic",
+      "raw_text": "academic",
+      "bounding_box": {
+        "x0": 0.4877450980392157,
+        "y0": 0.41919191919191917,
+        "x1": 0.5637254901960784,
+        "y1": 0.4286616161616162,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_8f7c825ebca9",
+      "page_number": 1,
+      "reading_order_index": 71,
+      "element_type": "paragraph",
+      "text": "and",
+      "raw_text": "and",
+      "bounding_box": {
+        "x0": 0.5694444444444444,
+        "y0": 0.41919191919191917,
+        "x1": 0.5980392156862745,
+        "y1": 0.4286616161616162,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_180d91f1d298",
+      "page_number": 1,
+      "reading_order_index": 72,
+      "element_type": "paragraph",
+      "text": "professional",
+      "raw_text": "professional",
+      "bounding_box": {
+        "x0": 0.6045751633986928,
+        "y0": 0.4185606060606061,
+        "x1": 0.7034313725490197,
+        "y1": 0.4311868686868687,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.93,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_f16925e378e8",
+      "page_number": 1,
+      "reading_order_index": 73,
+      "element_type": "paragraph",
+      "text": "you",
+      "raw_text": "you",
+      "bounding_box": {
+        "x0": 0.18137254901960784,
+        "y0": 0.43623737373737376,
+        "x1": 0.2099673202614379,
+        "y1": 0.4463383838383838,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_afd1b6a33294",
+      "page_number": 1,
+      "reading_order_index": 74,
+      "element_type": "paragraph",
+      "text": "have",
+      "raw_text": "have",
+      "bounding_box": {
+        "x0": 0.2173202614379085,
+        "y0": 0.43434343434343436,
+        "x1": 0.2540849673202614,
+        "y1": 0.4438131313131313,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_19a10b73fa61",
+      "page_number": 1,
+      "reading_order_index": 75,
+      "element_type": "paragraph",
+      "text": "any",
+      "raw_text": "any",
+      "bounding_box": {
+        "x0": 0.25980392156862747,
+        "y0": 0.43623737373737376,
+        "x1": 0.2883986928104575,
+        "y1": 0.4463383838383838,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_c21576fa1c80",
+      "page_number": 1,
+      "reading_order_index": 76,
+      "element_type": "paragraph",
+      "text": "questions",
+      "raw_text": "questions",
+      "bounding_box": {
+        "x0": 0.29411764705882354,
+        "y0": 0.4337121212121212,
+        "x1": 0.37254901960784315,
+        "y1": 0.4463383838383838,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_8b78b5250a30",
+      "page_number": 1,
+      "reading_order_index": 77,
+      "element_type": "paragraph",
+      "text": "please",
+      "raw_text": "please",
+      "bounding_box": {
+        "x0": 0.37826797385620914,
+        "y0": 0.43434343434343436,
+        "x1": 0.4297385620915033,
+        "y1": 0.4463383838383838,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_13886d4f3676",
+      "page_number": 1,
+      "reading_order_index": 78,
+      "element_type": "paragraph",
+      "text": "contact",
+      "raw_text": "contact",
+      "bounding_box": {
+        "x0": 0.4354575163398693,
+        "y0": 0.43434343434343436,
+        "x1": 0.4950980392156863,
+        "y1": 0.4438131313131313,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_fc9c74daecd9",
+      "page_number": 1,
+      "reading_order_index": 79,
+      "element_type": "paragraph",
+      "text": "at",
+      "raw_text": "at",
+      "bounding_box": {
+        "x0": 0.5,
+        "y0": 0.43434343434343436,
+        "x1": 0.5147058823529411,
+        "y1": 0.4438131313131313,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.93,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_93ceffdc3b01",
+      "page_number": 1,
+      "reading_order_index": 80,
+      "element_type": "paragraph",
+      "text": "0484-2955379.",
+      "raw_text": "0484-2955379.",
+      "bounding_box": {
+        "x0": 0.5204248366013072,
+        "y0": 0.4337121212121212,
+        "x1": 0.6323529411764706,
+        "y1": 0.4438131313131313,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.9,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_cf240a0bfc0d",
+      "page_number": 1,
+      "reading_order_index": 81,
+      "element_type": "paragraph",
+      "text": "For",
+      "raw_text": "For",
+      "bounding_box": {
+        "x0": 0.18218954248366012,
+        "y0": 0.4943181818181818,
+        "x1": 0.21160130718954248,
+        "y1": 0.5050505050505051,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.93,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_e88cfec329fb",
+      "page_number": 1,
+      "reading_order_index": 82,
+      "element_type": "paragraph",
+      "text": "Myblocks",
+      "raw_text": "Myblocks",
+      "bounding_box": {
+        "x0": 0.2173202614379085,
+        "y0": 0.4943181818181818,
+        "x1": 0.29983660130718953,
+        "y1": 0.5075757575757576,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.73,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_3a46c0a22e7e",
+      "page_number": 1,
+      "reading_order_index": 83,
+      "element_type": "paragraph",
+      "text": "Name:Manu",
+      "raw_text": "Name:Manu",
+      "bounding_box": {
+        "x0": 0.18218954248366012,
+        "y0": 0.6363636363636364,
+        "x1": 0.28513071895424835,
+        "y1": 0.6470959595959596,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.91,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_7e88794d8f6c",
+      "page_number": 1,
+      "reading_order_index": 84,
+      "element_type": "paragraph",
+      "text": "S",
+      "raw_text": "S",
+      "bounding_box": {
+        "x0": 0.2916666666666667,
+        "y0": 0.6363636363636364,
+        "x1": 0.3022875816993464,
+        "y1": 0.6470959595959596,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.92,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_14a9bde60899",
+      "page_number": 1,
+      "reading_order_index": 85,
+      "element_type": "paragraph",
+      "text": "Designation:HR",
+      "raw_text": "Designation:HR",
+      "bounding_box": {
+        "x0": 0.18218954248366012,
+        "y0": 0.6672979797979798,
+        "x1": 0.3194444444444444,
+        "y1": 0.6805555555555556,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.89,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_678b384c4c18",
+      "page_number": 1,
+      "reading_order_index": 86,
+      "element_type": "paragraph",
+      "text": "Manager",
+      "raw_text": "Manager",
+      "bounding_box": {
+        "x0": 0.32598039215686275,
+        "y0": 0.6672979797979798,
+        "x1": 0.4011437908496732,
+        "y1": 0.6805555555555556,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.96,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_ed948c510cc7",
+      "page_number": 1,
+      "reading_order_index": 87,
+      "element_type": "paragraph",
+      "text": "IT",
+      "raw_text": "IT",
+      "bounding_box": {
+        "x0": 0.2181372549019608,
+        "y0": 0.9337121212121212,
+        "x1": 0.23039215686274508,
+        "y1": 0.9438131313131313,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.92,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_631690d11bfc",
+      "page_number": 1,
+      "reading_order_index": 88,
+      "element_type": "paragraph",
+      "text": "Park,Kalapurackal",
+      "raw_text": "Park,Kalapurackal",
+      "bounding_box": {
+        "x0": 0.2361111111111111,
+        "y0": 0.9330808080808081,
+        "x1": 0.3700980392156863,
+        "y1": 0.9463383838383839,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.92,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    },
+    {
+      "element_id": "elem_52402f8a679a",
+      "page_number": 1,
+      "reading_order_index": 89,
+      "element_type": "paragraph",
+      "text": "Rd,Vallathol",
+      "raw_text": "Rd,Vallathol",
+      "bounding_box": {
+        "x0": 0.37663398692810457,
+        "y0": 0.9330808080808081,
+        "x1": 0.46568627450980393,
+        "y1": 0.9457070707070707,
+        "coordinate_system": "normalized"
+      },
+      "confidence": 0.92,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "word_count": 1,
+        "tenant_id": "default_tenant"
+      }
+    }
+  ],
+  "artifacts": {
+    "raw_document_path": "/Users/charanpilla/Desktop/Agent/storage_data/uploads/default_tenant/7245644cae95804625a268adaaf1aa57812e0d18a6def0dd1cf58224b92cc021_Internship agreement Aboorvan.pdf",
+    "manifest_path": "tenants/default_tenant/documents/9cbfa711-c3b7-4571-a79c-41d2a64724fc/manifest.json",
+    "extracted_json_path": "tenants/default_tenant/documents/9cbfa711-c3b7-4571-a79c-41d2a64724fc/extracted.json",
+    "image_artifacts_dir": null,
+    "thumbnail_path": null
+  },
+  "quality_metrics": {
+    "ocr_confidence_score": 0.947,
+    "extraction_duration_ms": 4984.44,
+    "total_characters": 558,
+    "total_elements": 89,
+    "total_tables": 0,
+    "total_images": 0,
+    "total_formulas": 0,
+    "estimated_tokens": 139,
+    "warnings": []
+  },
+  "custom_metadata": {},
+  "ingested_at": "2026-11-22T16:11:07.570083Z",
+  "completed_at": "2026-11-22T16:11:07.570068Z"
+}

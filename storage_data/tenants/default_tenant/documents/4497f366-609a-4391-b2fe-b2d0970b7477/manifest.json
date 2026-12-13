@@ -1,0 +1,69 @@
+{
+  "manifest_version": "1.0.0",
+  "document_id": "4497f366-609a-4391-b2fe-b2d0970b7477",
+  "version": 1,
+  "tenant_id": "default_tenant",
+  "file_name": "Quarterly_Results_2026.csv",
+  "file_hash": "a34618a3e81e88e85e25f1b253bf8ee7e3abebd93cf2387fa2239fee5e5a15da",
+  "mime_type": "text/csv",
+  "file_size_bytes": 94,
+  "pipeline_type": "spreadsheet",
+  "primary_engine": "csv-parser",
+  "total_pages": 1,
+  "pages": [
+    {
+      "page_number": 1,
+      "classification": "digital",
+      "width": 0.0,
+      "height": 0.0,
+      "rotation": 0,
+      "has_tables": true,
+      "has_images": false,
+      "has_ocr": false,
+      "character_count": 107,
+      "element_count": 1,
+      "average_ocr_confidence": null
+    }
+  ],
+  "elements": [
+    {
+      "element_id": "elem_8c3d7a05e277",
+      "page_number": 1,
+      "reading_order_index": 1,
+      "element_type": "table",
+      "text": "Quarter | Revenue_M | Operating_Margin\nQ1_2026 | 145.2 | 28.5%\nQ2_2026 | 168.9 | 31.2%\nQ3_2026 | 192.4 | 33.0%",
+      "raw_text": "Quarter | Revenue_M | Operating_Margin\nQ1_2026 | 145.2 | 28.5%\nQ2_2026 | 168.9 | 31.2%\nQ3_2026 | 192.4 | 33.0%",
+      "bounding_box": null,
+      "confidence": 1.0,
+      "parent_element_id": null,
+      "level": 0,
+      "properties": {
+        "delimiter": ",",
+        "row_count": 4,
+        "word_count": 20,
+        "tenant_id": "default_tenant"
+      }
+    }
+  ],
+  "artifacts": {
+    "raw_document_path": "/Users/charanpilla/Desktop/Agent/storage_data/uploads/default_tenant/a34618a3e81e88e85e25f1b253bf8ee7e3abebd93cf2387fa2239fee5e5a15da_Quarterly_Results_2026.csv",
+    "manifest_path": "tenants/default_tenant/documents/4497f366-609a-4391-b2fe-b2d0970b7477/manifest.json",
+    "extracted_json_path": "tenants/default_tenant/documents/4497f366-609a-4391-b2fe-b2d0970b7477/extracted.json",
+    "image_artifacts_dir": null,
+    "thumbnail_path": null
+  },
+  "quality_metrics": {
+    "ocr_confidence_score": 1.0,
+    "extraction_duration_ms": 13.6,
+    "total_characters": 110,
+    "total_elements": 1,
+    "total_tables": 1,
+    "total_images": 0,
+    "total_formulas": 0,
+    "estimated_tokens": 27,
+    "warnings": []
+  },
+  "custom_metadata": {},
+  "ingested_at": "2026-11-18T04:16:05.548275Z",
+  "completed_at": "2026-11-18T04:16:05.548252Z"
+}

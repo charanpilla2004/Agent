@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Agent RAG | Agent 01: Document Ingestion & Live Orchestration Flow</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              400: '#2dd4bf',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              900: '#134e4a',
+            },
+            dark: {
+              800: '#1e293b',
+              850: '#172033',
+              900: '#0f172a',
+              950: '#080d1a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    code, pre {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 3px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="bg-dark-950 text-slate-100 min-h-screen flex flex-col custom-scrollbar">
+
+  <!-- TOP HEADER -->
+  <header class="bg-dark-900 border-b border-slate-800 sticky top-0 z-50 backdrop-blur-md bg-opacity-95">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Brand & Active Agent Pill -->
+      <div class="flex items-center space-x-3">
+        <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-brand-500/20">
+          <i data-lucide="layers" class="h-6 w-6 text-white"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <h1 class="text-lg font-bold tracking-tight text-white">Multi-Agent RAG</h1>
+            <span class="text-xs px-2.5 py-0.5 rounded-full font-bold bg-brand-500/20 text-brand-400 border border-brand-500/30 flex items-center space-x-1">
+              <span class="h-1.5 w-1.5 rounded-full bg-brand-400 animate-pulse"></span>
+              <span>Agent 01: Ingestion Active</span>
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Multimodal Parsing, Layout Preservation & Manifest Assembly</p>
+        </div>
+      </div>
+
+      <!-- Agent Flow Topology Overview -->
+      <div class="hidden lg:flex items-center space-x-2 px-3 py-1.5 rounded-full bg-dark-950 border border-slate-800 text-xs">
+        <span class="flex items-center space-x-1.5 text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/30">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>A1: Ingestion</span>
+        </span>
+        <span class="text-slate-600">➔</span>
+        <span class="text-indigo-400 font-medium">A2: Cleaning</span>
+        <span class="text-slate-600">➔</span>
+        <span class="text-amber-400 font-bold flex items-center space-x-1">
+          <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+          <span>A3: Chunking</span>
+        </span>
+        <span class="text-slate-600">➔</span>
+        <span class="text-slate-500 font-medium flex items-center space-x-0.5"><span>🔒</span><span>A4: Indexing</span></span>
+        <span class="text-slate-600">➔</span>
+        <span class="text-slate-500 font-medium flex items-center space-x-0.5"><span>🔒</span><span>A5: Router</span></span>
+        <span class="text-slate-600">➔</span>
+        <span class="text-slate-500 font-medium flex items-center space-x-0.5"><span>🔒</span><span>A6: Retrieval</span></span>
+        <span class="text-slate-600">➔</span>
+        <span class="text-slate-500 font-medium flex items-center space-x-0.5"><span>🔒</span><span>A7: Synthesis</span></span>
+      </div>
+
+      <!-- Tenant & Health & Auth Controls -->
+      <div class="flex items-center space-x-3">
+        <!-- Tenant Selector -->
+        <div class="flex items-center space-x-2 bg-dark-850 border border-slate-700/80 rounded-lg px-2.5 py-1 text-xs">
+          <i data-lucide="building-2" class="h-3.5 w-3.5 text-slate-400"></i>
+          <span class="text-slate-400">Tenant:</span>
+          <select id="tenantSelect" onchange="onTenantChange()" class="bg-transparent text-white font-medium focus:outline-none cursor-pointer">
+            <option value="default_tenant" class="bg-dark-900">default_tenant</option>
+            <option value="legal_ops" class="bg-dark-900">legal_ops</option>
+            <option value="finance_dept" class="bg-dark-900">finance_dept</option>
+            <option value="engineering" class="bg-dark-900">engineering</option>
+          </select>
+        </div>
+
+        <!-- Live Status Pill -->
+        <div id="serviceStatusPill" class="flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium">
+          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="serviceStatusText">Live</span>
+        </div>
+
+        <a href="/docs" target="_blank" class="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition" title="Swagger API">
+          <i data-lucide="file-code-2" class="h-4 w-4"></i>
+        </a>
+
+        <!-- User Profile / Auth State Pill -->
+        <div id="authContainer" class="flex items-center space-x-2 border-l border-slate-800 pl-2">
+          <!-- Unauthenticated state -->
+          <a href="/login" id="loginBtnLink" style="display: flex;" class="px-3 py-1 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition items-center space-x-1.5 shadow-md shadow-brand-500/20">
+            <i data-lucide="log-in" class="h-3.5 w-3.5"></i>
+            <span>Sign In</span>
+          </a>
+
+          <!-- Authenticated state -->
+          <div id="userProfilePill" style="display: none;" class="items-center space-x-2 bg-dark-850 border border-slate-700/80 rounded-lg px-2.5 py-1 text-xs">
+            <div class="h-5 w-5 rounded-full bg-gradient-to-tr from-brand-500 to-indigo-500 flex items-center justify-center text-[10px] font-black text-white" id="userInitial">
+              A
+            </div>
+            <div class="flex items-center space-x-1">
+              <span id="userNameLabel" class="font-semibold text-slate-100 max-w-[90px] truncate">admin</span>
+              <span id="userRoleBadge" class="text-[9px] px-1.5 py-0.5 rounded font-bold bg-brand-500/20 text-brand-400 border border-brand-500/30">ADMIN</span>
+            </div>
+            <span class="text-[9px] text-emerald-400 font-mono border border-emerald-500/30 bg-emerald-500/10 px-1 rounded font-bold" title="Verified in SQLite Database">DB ✓</span>
+            <button onclick="handleSignOut()" title="Sign Out" class="p-1 text-slate-400 hover:text-rose-400 transition ml-1">
+              <i data-lucide="log-out" class="h-3.5 w-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION TABS -->
+  <div class="bg-dark-900/60 border-b border-slate-800 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex space-x-6 text-sm">
+      <!-- DEFAULT ACTIVE TAB: Agent 01 Ingestion & Data Flow -->
+      <button onclick="switchTab('ingestion')" id="tabBtn-ingestion" class="tab-btn flex items-center space-x-2 py-3 border-b-2 border-brand-500 text-brand-400 font-bold transition">
+        <i data-lucide="cpu" class="h-4 w-4"></i>
+        <span>Agent 01: Ingestion & Live Data Flow</span>
+      </button>
+
+      <!-- Document Catalog -->
+      <button onclick="switchTab('documents')" id="tabBtn-documents" class="tab-btn flex items-center space-x-2 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">
+        <i data-lucide="database" class="h-4 w-4"></i>
+        <span>Document Catalog</span>
+        <span id="docCountBadge" class="ml-1 text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">0</span>
+      </button>
+
+      <!-- Manifest & Elements Inspector -->
+      <button onclick="switchTab('inspector')" id="tabBtn-inspector" class="tab-btn flex items-center space-x-2 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">
+        <i data-lucide="scan-text" class="h-4 w-4"></i>
+        <span>Canonical Manifest Inspector</span>
+      </button>
+
+      <!-- Agent Topology & Handoff Map -->
+      <button onclick="switchTab('topology')" id="tabBtn-topology" class="tab-btn flex items-center space-x-2 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">
+        <i data-lucide="git-merge" class="h-4 w-4"></i>
+        <span>Agent Ecosystem & Handoff</span>
+      </button>
+
+      <!-- Agent Chat Assistant -->
+      <button onclick="switchTab('chat')" id="tabBtn-chat" class="tab-btn flex items-center space-x-2 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">
+        <i data-lucide="message-square" class="h-4 w-4"></i>
+        <span>Agent Chat Assistant</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN VIEW CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col space-y-6">
+
+    <!-- ================================================================= -->
+    <!-- TAB 1: AGENT 01 INGESTION ORCHESTRATION & LIVE DATA FLOW (DEFAULT) -->
+    <!-- ================================================================= -->
+    <div id="tabContent-ingestion" class="space-y-6">
+
+      <!-- ACTIVE WORKSPACE & USER AUTHENTICATION BANNER -->
+      <div id="dashAuthCard" style="display: none;" class="bg-gradient-to-r from-brand-950/60 via-dark-900 to-indigo-950/40 border border-brand-500/30 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center space-x-3.5 truncate">
+          <div class="h-12 w-12 rounded-2xl bg-gradient-to-tr from-brand-500 to-indigo-600 flex items-center justify-center text-white font-black text-lg shadow-lg shadow-brand-500/25 flex-shrink-0" id="dashUserAvatar">
+            U
+          </div>
+          <div class="space-y-0.5 truncate">
+            <div class="flex items-center space-x-2">
+              <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider">Logged In:</span>
+              <h3 id="dashUserName" class="text-base font-extrabold text-white">charan</h3>
+              <span id="dashUserRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-500/20 text-brand-400 border border-brand-500/30">EDITOR</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">SQLite DB ✓</span>
+            </div>
+            <p class="text-xs text-slate-400 font-mono">
+              Email: <span id="dashUserEmail" class="text-slate-200 font-medium">charan@gmail.com</span> • Workspace Tenant: <span id="dashUserTenant" class="text-indigo-400 font-bold">default_tenant</span>
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center space-x-2 flex-shrink-0">
+          <button onclick="window.location.href='/login'" class="px-3 py-1.5 rounded-xl bg-dark-950 hover:bg-dark-850 text-slate-300 border border-slate-700 text-xs font-semibold transition flex items-center space-x-1.5">
+            <i data-lucide="switch-camera" class="h-3.5 w-3.5"></i>
+            <span>Switch Account</span>
+          </button>
+          <button onclick="handleSignOut()" class="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-semibold transition flex items-center space-x-1.5">
+            <i data-lucide="log-out" class="h-3.5 w-3.5"></i>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- GUEST / UNREGISTERED BANNER -->
+      <div id="dashGuestCard" style="display: flex;" class="bg-dark-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center space-x-3.5">
+          <div class="h-11 w-11 rounded-2xl bg-dark-800 flex items-center justify-center text-slate-400 font-bold text-base flex-shrink-0">
+            <i data-lucide="user-x" class="h-5 w-5"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-white">Guest Workspace Mode</h3>
+            <p class="text-xs text-slate-400">You are browsing without an authenticated profile. Sign in to link document pipelines to your private database user.</p>
+          </div>
+        </div>
+        <a href="/login" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs flex items-center space-x-1.5 shadow-md shadow-brand-500/20 transition flex-shrink-0">
+          <i data-lucide="log-in" class="h-3.5 w-3.5"></i>
+          <span>Sign In to Account</span>
+        </a>
+      </div>
+
+      <!-- Handoff & Architecture Overview Card -->
+      <div class="bg-dark-900 border border-slate-800 rounded-2xl p-5 shadow-lg relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-32 bg-brand-500/10 blur-[90px] rounded-full pointer-events-none"></div>
+        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center space-x-2">
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-brand-500/20 text-brand-400 border border-brand-500/30 uppercase tracking-wider">Active Microservice</span>
+              <h2 class="text-base font-extrabold text-white">Agent 01: Document Ingestion Pipeline</h2>
+            </div>
+            <p class="text-xs text-slate-400 max-w-3xl">
+              Handles multimodal ingestion through 7 internal stages: <strong>Security Validation</strong> ➔ <strong>Layout Analysis</strong> ➔ <strong>Pipeline Routing</strong> ➔ <strong>Content Extraction</strong> ➔ <strong>Normalization</strong> ➔ <strong>Manifest Assembly</strong>. Once completed, emits the canonical <code>DocumentManifest</code> event to the EventBus targeting <strong>Agent 02 (Semantic Chunking & Enrichment)</strong>.
+            </p>
+          </div>
+          <div class="flex items-center space-x-2 bg-dark-950 border border-slate-800 p-2.5 rounded-xl text-xs">
+            <div class="text-right">
+              <p class="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Downstream Handoff Target</p>
+              <p class="font-bold text-indigo-400">Agent 02: Chunking & Enrichment</p>
+            </div>
+            <div class="h-8 w-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-xs">
+              A2
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INGESTION GRID: DROPZONE (5 COLS) & LIVE ORCHESTRATION STEPPER (7 COLS) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- LEFT COLUMN: DROPZONE & QUICK TEST CONTROLS (5 cols) -->
+        <div class="lg:col-span-5 space-y-5">
+          
+          <!-- Dropzone Card -->
+          <div class="bg-dark-900 rounded-2xl border border-slate-800 p-6 space-y-4 shadow-lg">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white flex items-center space-x-2">
+                <i data-lucide="upload-cloud" class="h-4 w-4 text-brand-400"></i>
+                <span>Document Ingestion Dropzone</span>
+              </h3>
+              <span class="text-[10px] text-slate-500 uppercase tracking-wider">Multi-Format</span>
+            </div>
+
+            <!-- Drag & Drop Box -->
+            <div id="dropZone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleFileDrop(event)"
+                 class="border-2 border-dashed border-slate-700 hover:border-brand-500 rounded-2xl p-6 text-center bg-dark-950/70 hover:bg-dark-850/60 transition cursor-pointer group flex flex-col items-center justify-center space-y-3">
+              <input type="file" id="fileInput" class="hidden" onchange="handleFileSelect(event)" />
+              <div class="h-12 w-12 rounded-2xl bg-dark-800 group-hover:bg-brand-500/10 flex items-center justify-center border border-slate-700 group-hover:border-brand-500/40 transition">
+                <i data-lucide="file-up" class="h-6 w-6 text-slate-400 group-hover:text-brand-400 transition"></i>
+              </div>
+              <div class="space-y-1">
+                <p class="text-xs font-semibold text-slate-200">Drag & drop files here, or <span class="text-brand-400 hover:underline">browse</span></p>
+                <p class="text-[10px] text-slate-400">PDF, DOCX, XLSX, CSV, HTML, PNG, JPG (up to 100MB)</p>
+              </div>
+            </div>
+
+            <!-- Selected File Pre-Flight Inspection Card -->
+            <div id="selectedFileCard" class="hidden bg-dark-850 border border-slate-700/80 rounded-xl p-3.5 flex items-center justify-between">
+              <div class="flex items-center space-x-3 truncate">
+                <div class="h-9 w-9 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="file-check" class="h-5 w-5"></i>
+                </div>
+                <div class="truncate">
+                  <p id="selectedFileName" class="text-xs font-semibold text-white truncate">document.pdf</p>
+                  <p id="selectedFileSize" class="text-[10px] text-slate-400">1.2 MB</p>
+                </div>
+              </div>
+              <button onclick="clearSelectedFile()" class="p-1 text-slate-400 hover:text-rose-400 transition">
+                <i data-lucide="x" class="h-4 w-4"></i>
+              </button>
+            </div>
+
+            <!-- Action Button -->
+            <button id="uploadBtn" onclick="submitUpload()" disabled
+                    class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-500 disabled:opacity-40 disabled:cursor-not-allowed font-bold text-xs text-white shadow-lg shadow-brand-500/20 transition flex items-center justify-center space-x-2">
+              <i data-lucide="zap" class="h-4 w-4"></i>
+              <span>Initiate Agent 01 Ingestion Pipeline</span>
+            </button>
+          </div>
+
+          <!-- Quick Scenario Generators & Error Testing -->
+          <div class="bg-dark-900 rounded-2xl border border-slate-800 p-5 space-y-3 shadow-lg">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center space-x-1.5">
+                <i data-lucide="flask-conical" class="h-3.5 w-3.5 text-amber-400"></i>
+                <span>One-Click Test Scenarios:</span>
+              </h4>
+              <span class="text-[10px] text-slate-500">Live Simulation</span>
+            </div>
+
+            <!-- Positive Tests -->
+            <div class="space-y-1.5">
+              <span class="text-[10px] font-semibold text-emerald-400 uppercase tracking-wider">Valid Document Pipelines:</span>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="injectSampleFile('html')" class="p-2.5 rounded-xl bg-dark-950 hover:bg-dark-850 border border-slate-800 text-left transition flex items-center space-x-2 text-xs">
+                  <i data-lucide="file-code" class="h-4 w-4 text-brand-400 flex-shrink-0"></i>
+                  <div class="truncate">
+                    <p class="font-semibold text-slate-200 truncate">Annual Report</p>
+                    <p class="text-[10px] text-slate-500">Structured HTML</p>
+                  </div>
+                </button>
+                <button onclick="injectSampleFile('csv')" class="p-2.5 rounded-xl bg-dark-950 hover:bg-dark-850 border border-slate-800 text-left transition flex items-center space-x-2 text-xs">
+                  <i data-lucide="table" class="h-4 w-4 text-emerald-400 flex-shrink-0"></i>
+                  <div class="truncate">
+                    <p class="font-semibold text-slate-200 truncate">Quarterly CSV</p>
+                    <p class="text-[10px] text-slate-500">Tabular Dataset</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Error Simulation Tests -->
+            <div class="space-y-1.5 pt-2 border-t border-slate-800/80">
+              <span class="text-[10px] font-semibold text-rose-400 uppercase tracking-wider">Error & Diagnostic Tracing:</span>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="injectErrorFile('invalid_ext')" class="p-2.5 rounded-xl bg-rose-500/5 hover:bg-rose-500/10 border border-rose-500/20 text-left transition flex items-center space-x-2 text-xs">
+                  <i data-lucide="shield-alert" class="h-4 w-4 text-rose-400 flex-shrink-0"></i>
+                  <div class="truncate">
+                    <p class="font-semibold text-rose-300 truncate">Test: Invalid Ext</p>
+                    <p class="text-[10px] text-slate-500">Step 1 Validation</p>
+                  </div>
+                </button>
+                <button onclick="injectErrorFile('corrupt_header')" class="p-2.5 rounded-xl bg-rose-500/5 hover:bg-rose-500/10 border border-rose-500/20 text-left transition flex items-center space-x-2 text-xs">
+                  <i data-lucide="alert-triangle" class="h-4 w-4 text-amber-400 flex-shrink-0"></i>
+                  <div class="truncate">
+                    <p class="font-semibold text-amber-300 truncate">Test: Corrupt Stream</p>
+                    <p class="text-[10px] text-slate-500">Step 2/4 Analysis</p>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: 7-STEP ORCHESTRATION STEPPER & TELEMETRY (7 cols) -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="bg-dark-900 rounded-2xl border border-slate-800 p-6 space-y-6 shadow-lg">
+            
+            <!-- Stepper Header -->
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-white flex items-center space-x-2">
+                  <i data-lucide="git-commit" class="h-4 w-4 text-brand-400"></i>
+                  <span>Agent 01: Internal Pipeline Stepper</span>
+                </h3>
+                <p class="text-[11px] text-slate-400">Live lifecycle tracking from validation to downstream handoff</p>
+              </div>
+              <div id="liveTimerPill" class="hidden text-xs text-slate-400 px-2.5 py-1 rounded-lg bg-dark-950 border border-slate-800 font-mono">
+                Duration: <span id="pipelineDuration" class="text-brand-400 font-bold">0ms</span>
+              </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-semibold">
+                <span id="currentStageLabel" class="text-slate-300">Ready for Document Ingestion</span>
+                <span id="progressPercentageLabel" class="text-brand-400 font-bold">0%</span>
+              </div>
+              <div class="w-full h-2.5 bg-dark-950 rounded-full overflow-hidden border border-slate-800">
+                <div id="progressBar" class="h-full bg-gradient-to-r from-brand-500 to-indigo-500 transition-all duration-300 w-0"></div>
+              </div>
+            </div>
+
+            <!-- 7-Stage Visual Nodes Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-center text-xs">
+              
+              <!-- Step 1: Validation -->
+              <div id="stepNode-1" class="p-2.5 rounded-xl border border-slate-800 bg-dark-950 space-y-1 transition">
+                <div class="w-6 h-6 mx-auto rounded-full bg-dark-800 flex items-center justify-center text-slate-400 text-[11px] font-bold step-icon">1</div>
+                <div class="font-bold text-slate-300 truncate">Validation</div>
+                <div class="text-[9px] text-slate-500">Security & Hash</div>
+              </div>
+
+              <!-- Step 2: Analysis -->
+              <div id="stepNode-2" class="p-2.5 rounded-xl border border-slate-800 bg-dark-950 space-y-1 transition">
+                <div class="w-6 h-6 mx-auto rounded-full bg-dark-800 flex items-center justify-center text-slate-400 text-[11px] font-bold step-icon">2</div>
+                <div class="font-bold text-slate-300 truncate">Analysis</div>
+                <div class="text-[9px] text-slate-500">Layout & Pages</div>
+              </div>
+
+              <!-- Step 3: Routing -->
+              <div id="stepNode-3" class="p-2.5 rounded-xl border border-slate-800 bg-dark-950 space-y-1 transition">
+                <div class="w-6 h-6 mx-auto rounded-full bg-dark-800 flex items-center justify-center text-slate-400 text-[11px] font-bold step-icon">3</div>
+                <div class="font-bold text-slate-300 truncate">Routing</div>
+                <div class="text-[9px] text-slate-500">Select Pipeline</div>
+              </div>
+
+              <!-- Step 4: Extraction -->
+              <div id="stepNode-4" class="p-2.5 rounded-xl border border-slate-800 bg-dark-950 space-y-1 transition">
+                <div class="w-6 h-6 mx-auto rounded-full bg-dark-800 flex items-center justify-center text-slate-400 text-[11px] font-bold step-icon">4</div>
+                <div class="font-bold text-slate-300 truncate">Extraction</div>
+                <div class="text-[9px] text-slate-500">Docling / Engine</div>
+              </div>
+
+              <!-- Step 5: Normalization -->
+              <div id="stepNode-5" class="p-2.5 rounded-xl border border-slate-800 bg-dark-950 space-y-1 transition">
+                <div class="w-6 h-6 mx-auto rounded-full bg-dark-800 flex items-center justify-center text-slate-400 text-[11px] font-bold step-icon">5</div>
+                <div class="font-bold text-slate-300 truncate">Normalize</div>
+                <div class="text-[9px] text-slate-500">Reading Order</div>
+              </div>
+
+              <!-- Step 6: Manifest -->
+              <div id="stepNode-6" class="p-2.5 rounded-xl border border-slate-800 bg-dark-950 space-y-1 transition">
+                <div class="w-6 h-6 mx-auto rounded-full bg-dark-800 flex items-center justify-center text-slate-400 text-[11px] font-bold step-icon">6</div>
+                <div class="font-bold text-slate-300 truncate">Manifest</div>
+                <div class="text-[9px] text-slate-500">DB & Storage</div>
+              </div>
+
+              <!-- Step 7: Handoff -->
+              <div id="stepNode-7" class="p-2.5 rounded-xl border border-slate-800 bg-dark-950 space-y-1 transition">
+                <div class="w-6 h-6 mx-auto rounded-full bg-dark-800 flex items-center justify-center text-slate-400 text-[11px] font-bold step-icon">7</div>
+                <div class="font-bold text-indigo-400 truncate">Handoff</div>
+                <div class="text-[9px] text-indigo-400/80">➔ Agent 02</div>
+              </div>
+
+            </div>
+
+            <!-- Error Diagnostic Banner (Displayed when an error occurs) -->
+            <div id="errorDiagCard" class="hidden bg-rose-500/10 border border-rose-500/30 rounded-2xl p-4 space-y-2.5">
+              <div class="flex items-center space-x-2 text-rose-400 font-bold text-xs">
+                <i data-lucide="alert-octagon" class="h-4 w-4 flex-shrink-0"></i>
+                <span id="errorDiagTitle">INGESTION ERROR OCCURRED</span>
+              </div>
+              <div class="space-y-1 text-xs">
+                <p class="text-slate-300"><strong class="text-rose-300">Failure Stage:</strong> <span id="errorFailedStep" class="font-mono text-white">--</span></p>
+                <p class="text-slate-300"><strong class="text-rose-300">Error Classification:</strong> <span id="errorClass" class="font-mono text-white">--</span></p>
+                <p class="text-slate-300"><strong class="text-rose-300">Root Cause:</strong> <span id="errorMsgText" class="text-rose-200">--</span></p>
+                <div class="p-2.5 rounded-xl bg-dark-950 border border-rose-500/20 text-[11px] text-amber-300/90 flex items-start space-x-2 mt-2">
+                  <i data-lucide="lightbulb" class="h-4 w-4 mt-0.5 text-amber-400 flex-shrink-0"></i>
+                  <div>
+                    <span class="font-bold">Recommended Fix: </span>
+                    <span id="errorRemediation">--</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Downstream Handoff Notice (Displayed when step 7 completes) -->
+            <div id="handoffBanner" class="hidden bg-indigo-500/10 border border-indigo-500/30 rounded-2xl p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2 text-indigo-400 font-bold text-xs">
+                  <i data-lucide="send" class="h-4 w-4"></i>
+                  <span>Downstream Event Handoff Dispatched</span>
+                </div>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-mono">Event: document.ingestion.completed</span>
+              </div>
+              <p id="handoffSummaryText" class="text-xs text-slate-300 leading-relaxed">
+                Agent 01 has completed ingestion and emitted the canonical manifest to the EventBus. Ready for Agent 02 (Semantic Chunking & Enrichment).
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- UPLOADED DOCUMENT COMPREHENSIVE DOSSIER                           -->
+      <!-- ================================================================= -->
+      <div id="uploadedDocDossier" class="hidden bg-dark-900 rounded-2xl border border-slate-800 p-6 space-y-6 shadow-xl transition-all">
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-800 gap-3">
+          <div class="flex items-center space-x-3">
+            <div class="h-11 w-11 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center font-bold text-lg flex-shrink-0">
+              <i data-lucide="file-check" class="h-6 w-6"></i>
+            </div>
+            <div class="truncate">
+              <div class="flex items-center space-x-2">
+                <h3 id="dossierFileName" class="text-base font-bold text-white truncate max-w-md">document.pdf</h3>
+                <span id="dossierStatusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                  PASSED ✓ COMPLETED
+                </span>
+              </div>
+              <p class="text-xs text-slate-400 font-mono flex items-center space-x-2 mt-0.5">
+                <span>ID: <span id="dossierDocId" class="text-slate-200">doc_xxx</span></span>
+                <button onclick="copyDocId()" class="text-brand-400 hover:text-brand-300" title="Copy Document ID">
+                  <i data-lucide="copy" class="h-3 w-3"></i>
+                </button>
+                <span>•</span>
+                <span>Tenant: <span id="dossierTenant" class="text-slate-300">default_tenant</span></span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="inspectDossierDoc()" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs flex items-center space-x-1.5 transition shadow-lg shadow-brand-500/20">
+              <i data-lucide="layers" class="h-3.5 w-3.5"></i>
+              <span>Inspect Layout & Blocks ➔</span>
+            </button>
+            <button onclick="copyDossierManifest()" class="px-3 py-1.5 rounded-xl bg-dark-950 hover:bg-dark-800 text-slate-300 border border-slate-700 font-semibold text-xs flex items-center space-x-1.5 transition">
+              <i data-lucide="file-code" class="h-3.5 w-3.5 text-indigo-400"></i>
+              <span>Copy Manifest JSON</span>
+            </button>
+            <button onclick="chatWithDossierDoc()" class="px-3 py-1.5 rounded-xl bg-dark-950 hover:bg-dark-800 text-slate-300 border border-slate-700 font-semibold text-xs flex items-center space-x-1.5 transition">
+              <i data-lucide="message-square" class="h-3.5 w-3.5 text-emerald-400"></i>
+              <span>Chat with Doc ➔</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Metric & Detail Cards Grid (4 Columns) -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
+          <!-- Card 1: File Specs -->
+          <div class="p-3.5 rounded-xl bg-dark-950 border border-slate-800/80 space-y-1">
+            <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider flex items-center space-x-1">
+              <i data-lucide="hard-drive" class="h-3 w-3 text-slate-500"></i>
+              <span>File Specifications</span>
+            </span>
+            <p id="dossierFileSize" class="text-sm font-bold text-white">--</p>
+            <p id="dossierMime" class="text-[11px] text-slate-400 font-mono truncate">--</p>
+          </div>
+
+          <!-- Card 2: Ingestion Route -->
+          <div class="p-3.5 rounded-xl bg-dark-950 border border-slate-800/80 space-y-1">
+            <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider flex items-center space-x-1">
+              <i data-lucide="cpu" class="h-3 w-3 text-brand-400"></i>
+              <span>Ingestion Pipeline</span>
+            </span>
+            <p id="dossierPipeline" class="text-sm font-bold text-brand-400">--</p>
+            <p id="dossierEngine" class="text-[11px] text-slate-400 font-mono">Engine: --</p>
+          </div>
+
+          <!-- Card 3: Extraction Output -->
+          <div class="p-3.5 rounded-xl bg-dark-950 border border-slate-800/80 space-y-1">
+            <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider flex items-center space-x-1">
+              <i data-lucide="boxes" class="h-3 w-3 text-emerald-400"></i>
+              <span>Extracted Elements</span>
+            </span>
+            <p id="dossierElementsCount" class="text-sm font-bold text-emerald-400">--</p>
+            <p id="dossierPagesCount" class="text-[11px] text-slate-400">-- Pages Identified</p>
+          </div>
+
+          <!-- Card 4: Quality & Tokens -->
+          <div class="p-3.5 rounded-xl bg-dark-950 border border-slate-800/80 space-y-1">
+            <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider flex items-center space-x-1">
+              <i data-lucide="sparkles" class="h-3 w-3 text-indigo-400"></i>
+              <span>Quality & Tokens</span>
+            </span>
+            <p id="dossierTokensCount" class="text-sm font-bold text-indigo-400">--</p>
+            <p id="dossierOcrScore" class="text-[11px] text-slate-400 font-mono">OCR Conf: 100%</p>
+          </div>
+        </div>
+
+        <!-- Technical Footprint & Storage Links -->
+        <div class="p-3.5 rounded-xl bg-dark-950/60 border border-slate-800/80 space-y-2 text-xs font-mono">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between text-slate-400 gap-1">
+            <span class="truncate"><strong class="text-slate-300">SHA-256 Hash:</strong> <span id="dossierHash" class="text-slate-200">--</span></span>
+            <span class="flex-shrink-0"><strong class="text-slate-300">Processing Time:</strong> <span id="dossierDuration" class="text-brand-400 font-bold">--</span></span>
+          </div>
+          <div class="text-slate-400 truncate">
+            <strong class="text-slate-300">Manifest Storage:</strong> <span id="dossierManifestPath" class="text-indigo-300 truncate">--</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- STEP-BY-STEP EXECUTION AUDIT MATRIX                               -->
+      <!-- ================================================================= -->
+      <div id="stepAuditMatrixCard" class="hidden bg-dark-900 rounded-2xl border border-slate-800 p-6 space-y-4 shadow-xl">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-white flex items-center space-x-2">
+              <i data-lucide="check-check" class="h-4 w-4 text-emerald-400"></i>
+              <span>Step-by-Step Execution Audit Matrix</span>
+            </h3>
+            <p class="text-xs text-slate-400">Deterministic verification of all 7 internal Agent 01 pipeline phases</p>
+          </div>
+          <span id="auditPassedCountBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+            0 / 7 Steps
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-dark-950 text-slate-400 uppercase tracking-wider border-b border-slate-800">
+              <tr>
+                <th class="py-2.5 px-3">Step # & Name</th>
+                <th class="py-2.5 px-3">Target Subsystem</th>
+                <th class="py-2.5 px-3">Audit Status</th>
+                <th class="py-2.5 px-3">Latency</th>
+                <th class="py-2.5 px-3">Execution Evidence / Telemetry</th>
+              </tr>
+            </thead>
+            <tbody id="stepAuditTableBody" class="divide-y divide-slate-800/60 font-mono text-slate-300">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- LIVE DATA FLOW EXECUTION LOG CONSOLE (FULL WIDTH) -->
+      <div class="bg-dark-900 rounded-2xl border border-slate-800 shadow-xl overflow-hidden">
+        
+        <!-- Console Header Bar -->
+        <div class="px-5 py-3.5 border-b border-slate-800 bg-dark-850/70 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center space-x-2.5">
+            <div class="h-3 w-3 rounded-full bg-emerald-400 animate-pulse"></div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-white">Live Data Flow & Execution Log Stream</h3>
+            <span id="logCountPill" class="text-[10px] px-2 py-0.5 rounded-full bg-dark-950 text-slate-400 font-mono border border-slate-800">0 Events</span>
+          </div>
+
+          <!-- Log Filter Buttons -->
+          <div class="flex items-center space-x-1.5 text-xs">
+            <button onclick="filterLogs('ALL')" id="filterBtn-ALL" class="px-2.5 py-1 rounded-lg bg-brand-600 text-white font-bold transition text-[11px]">All</button>
+            <button onclick="filterLogs('PASSED')" id="filterBtn-PASSED" class="px-2.5 py-1 rounded-lg bg-dark-950 hover:bg-dark-800 text-slate-400 transition text-[11px]">Passed Steps ✓</button>
+            <button onclick="filterLogs('ERROR')" id="filterBtn-ERROR" class="px-2.5 py-1 rounded-lg bg-dark-950 hover:bg-dark-800 text-slate-400 transition text-[11px]">Errors Only ✕</button>
+            <button onclick="filterLogs('INFO')" id="filterBtn-INFO" class="px-2.5 py-1 rounded-lg bg-dark-950 hover:bg-dark-800 text-slate-400 transition text-[11px]">Info</button>
+            <button onclick="clearLogsConsole()" class="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition ml-2" title="Clear Console">
+              <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrollable Log Output Feed -->
+        <div id="executionLogConsole" class="p-4 max-h-[380px] overflow-y-auto space-y-2 font-mono text-xs bg-dark-950/80 custom-scrollbar">
+          <div class="text-slate-500 italic p-3 text-center">
+            System ready. Select or drop a document above to observe real-time Agent 01 data flow and error logging.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- TAB 2: DOCUMENT CATALOG                                          -->
+    <!-- ================================================================= -->
+    <div id="tabContent-documents" class="hidden space-y-4">
+      <div class="bg-dark-900 rounded-2xl border border-slate-800 p-6 space-y-4 shadow-lg">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-white">Ingested Document Repository</h3>
+            <p class="text-xs text-slate-400">Canonical records and manifests persisted in the database</p>
+          </div>
+          <button onclick="fetchDocumentsList()" class="px-3 py-1.5 rounded-xl bg-dark-800 hover:bg-dark-700 text-xs font-semibold text-slate-200 border border-slate-700 flex items-center space-x-1.5 transition">
+            <i data-lucide="refresh-cw" class="h-3.5 w-3.5"></i>
+            <span>Refresh</span>
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-dark-950 text-slate-400 uppercase tracking-wider border-b border-slate-800">
+              <tr>
+                <th class="py-3 px-4">Document / ID</th>
+                <th class="py-3 px-4">MIME / Pipeline</th>
+                <th class="py-3 px-4">Pages</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="documentsTableBody" class="divide-y divide-slate-800/60 text-slate-300">
+              <tr>
+                <td colspan="5" class="py-8 text-center text-slate-500">Loading catalog...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- TAB 3: MANIFEST & ELEMENTS INSPECTOR                              -->
+    <!-- ================================================================= -->
+    <div id="tabContent-inspector" class="hidden space-y-4">
+      <div class="bg-dark-900 rounded-2xl border border-slate-800 p-6 space-y-5 shadow-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-white">Canonical DocumentManifest Inspector</h3>
+            <p class="text-xs text-slate-400">Inspect the extracted layout blocks, bounding boxes, and quality contract handed off downstream</p>
+          </div>
+          <select id="inspectorDocSelect" onchange="loadDocumentToInspect(this.value)" class="bg-dark-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+            <option value="">Select Document to Inspect...</option>
+          </select>
+        </div>
+
+        <!-- Quality Metrics Tiles -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3 rounded-xl bg-dark-950 border border-slate-800 space-y-0.5">
+            <span class="text-[10px] text-slate-500 font-semibold uppercase">OCR Confidence</span>
+            <p id="metricOcrConf" class="text-sm font-bold text-brand-400">--</p>
+          </div>
+          <div class="p-3 rounded-xl bg-dark-950 border border-slate-800 space-y-0.5">
+            <span class="text-[10px] text-slate-500 font-semibold uppercase">Processing Time</span>
+            <p id="metricDuration" class="text-sm font-bold text-white">--</p>
+          </div>
+          <div class="p-3 rounded-xl bg-dark-950 border border-slate-800 space-y-0.5">
+            <span class="text-[10px] text-slate-500 font-semibold uppercase">Characters Extracted</span>
+            <p id="metricChars" class="text-sm font-bold text-white">--</p>
+          </div>
+          <div class="p-3 rounded-xl bg-dark-950 border border-slate-800 space-y-0.5">
+            <span class="text-[10px] text-slate-500 font-semibold uppercase">Estimated Tokens</span>
+            <p id="metricTokens" class="text-sm font-bold text-indigo-400">--</p>
+          </div>
+        </div>
+
+        <!-- Manifest Tabs: Extracted Elements vs Raw JSON -->
+        <div class="border-t border-slate-800 pt-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Canonical Elements:</span>
+            <button onclick="copyManifestJson()" class="text-xs text-brand-400 hover:underline flex items-center space-x-1">
+              <i data-lucide="copy" class="h-3 w-3"></i>
+              <span>Copy Raw Manifest JSON</span>
+            </button>
+          </div>
+          <div id="inspectorElementsList" class="max-h-[420px] overflow-y-auto space-y-2 pr-2 custom-scrollbar">
+            <p class="text-slate-500 text-center py-10">Select a document from the dropdown above to view parsed elements.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- TAB 4: AGENT TOPOLOGY & HANDOFF MAP                              -->
+    <!-- ================================================================= -->
+    <div id="tabContent-topology" class="hidden space-y-4">
+      <div class="bg-dark-900 rounded-2xl border border-slate-800 p-6 space-y-6 shadow-lg">
+        <div>
+          <h3 class="text-sm font-bold text-white">Multi-Agent Ecosystem Architecture</h3>
+          <p class="text-xs text-slate-400">Real-time status of all 6 agents in the collaborative RAG mesh</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="agentTopologyGrid">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- TAB 5: AGENT CHAT ASSISTANT                                      -->
+    <!-- ================================================================= -->
+    <div id="tabContent-chat" class="hidden flex-1 flex flex-col lg:flex-row gap-6 min-h-[580px]">
+      
+      <!-- Chat Left Bar -->
+      <div class="lg:w-80 flex flex-col space-y-4">
+        <div class="bg-dark-900 border border-slate-800 rounded-2xl p-4 space-y-4 flex-1 flex flex-col shadow-lg">
+          <div class="space-y-1">
+            <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Chat Scope</span>
+            <select id="chatDocScope" class="w-full bg-dark-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none">
+              <option value="">All Ingested Documents</option>
+            </select>
+          </div>
+          <div class="space-y-2 flex-1">
+            <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Sample Questions:</span>
+            <div class="space-y-1.5 text-xs">
+              <button onclick="sendSuggestedPrompt(this.innerText)" class="w-full text-left p-2.5 rounded-xl bg-dark-950 hover:bg-dark-850 text-slate-300 hover:text-white border border-slate-800 transition">
+                "Summarize the key highlights from the report"
+              </button>
+              <button onclick="sendSuggestedPrompt(this.innerText)" class="w-full text-left p-2.5 rounded-xl bg-dark-950 hover:bg-dark-850 text-slate-300 hover:text-white border border-slate-800 transition">
+                "Show me all quarterly financial metrics in a table"
+              </button>
+            </div>
+          </div>
+          <button onclick="clearChatThread()" class="w-full py-1.5 text-xs text-slate-400 hover:text-slate-200 border-t border-slate-800 pt-3 transition flex items-center justify-center space-x-1.5">
+            <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+            <span>Clear Chat</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chat Feed -->
+      <div class="flex-1 flex flex-col bg-dark-900 border border-slate-800 rounded-2xl shadow-xl overflow-hidden min-h-[540px]">
+        <div class="px-5 py-3 border-b border-slate-800 bg-dark-850/60 flex items-center justify-between">
+          <h3 class="text-xs font-bold text-white flex items-center space-x-2">
+            <i data-lucide="sparkles" class="h-4 w-4 text-brand-400"></i>
+            <span>Agent Knowledge Assistant</span>
+          </h3>
+          <span class="text-[10px] text-slate-400">Grounded in Agent 1 Manifests</span>
+        </div>
+        <div id="chatMessagesFeed" class="flex-1 p-5 overflow-y-auto space-y-4 custom-scrollbar">
+          <div class="bg-dark-850 border border-slate-800 rounded-2xl p-4 text-xs text-slate-300 space-y-1.5 max-w-xl">
+            <p class="font-bold text-white">Multi-Agent Knowledge Assistant</p>
+            <p>I synthesize answers based on documents parsed by <strong>Agent 01 (Document Ingestion)</strong>. Use the Ingestion tab to upload documents first!</p>
+          </div>
+        </div>
+        <form onsubmit="handleChatSubmit(event)" class="p-3.5 border-t border-slate-800 bg-dark-850/50 flex space-x-2">
+          <input type="text" id="chatInput" placeholder="Ask a question about ingested documents..." class="flex-1 bg-dark-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500" />
+          <button type="submit" id="chatSendBtn" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 font-bold text-xs text-white transition flex items-center space-x-1.5">
+            <span>Send</span>
+            <i data-lucide="send" class="h-3.5 w-3.5"></i>
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- JAVASCRIPT CONTROLLER -->
+  <script>
+    let currentTenant = 'default_tenant';
+    let selectedFile = null;
+    let activeJobId = null;
+    let jobPollTimer = null;
+    let allDocuments = [];
+    let activeManifest = null;
+    let activeElements = [];
+    let pipelineStartTime = null;
+    let allExecutionLogs = [];
+    let currentLogFilter = 'ALL';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initAuth();
+      lucide.createIcons();
+      checkBackendHealth();
+      fetchDocumentsList();
+      fetchTopology();
+      loadLatestJobTelemetry();
+    });
+
+    // Automatically sync auth state when user logs in/out in another tab or window
+    window.addEventListener('storage', () => initAuth());
+    window.addEventListener('focus', () => initAuth());
+
+    // ---------------- Auth State ----------------
+    function getCookie(name) {
+      const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+      if (match) return decodeURIComponent(match[2]);
+      return null;
+    }
+
+    function initAuth() {
+      let token = localStorage.getItem('auth_token');
+      let userRaw = localStorage.getItem('auth_user');
+
+      // Check cookie fallback if localStorage is empty
+      if (!token) {
+        token = getCookie('auth_token');
+        if (token) localStorage.setItem('auth_token', token);
+      }
+      if (!userRaw) {
+        userRaw = getCookie('auth_user');
+        if (userRaw) localStorage.setItem('auth_user', userRaw);
+      }
+
+      if (token && userRaw) {
+        try {
+          const user = JSON.parse(userRaw);
+          renderAuthenticatedUI(user);
+          // Verify with database asynchronously
+          verifyDatabaseAuth(token);
+        } catch (e) {
+          renderUnauthenticatedUI();
+        }
+      } else {
+        renderUnauthenticatedUI();
+      }
+    }
+
+    function renderAuthenticatedUI(user) {
+      // 1. Navigation Header Pill
+      const loginBtn = document.getElementById('loginBtnLink');
+      const profilePill = document.getElementById('userProfilePill');
+
+      if (loginBtn) {
+        loginBtn.style.display = 'none';
+        loginBtn.classList.add('hidden');
+      }
+      if (profilePill) {
+        profilePill.style.display = 'flex';
+        profilePill.classList.remove('hidden');
+      }
+
+      const initial = (user.full_name || user.username || 'U')[0].toUpperCase();
+      const initialEl = document.getElementById('userInitial');
+      const nameEl = document.getElementById('userNameLabel');
+      const roleEl = document.getElementById('userRoleBadge');
+
+      if (initialEl) initialEl.innerText = initial;
+      if (nameEl) nameEl.innerText = user.username;
+      if (roleEl) roleEl.innerText = (user.role || 'editor').toUpperCase();
+
+      // 2. Main Dashboard Ingestion Session Banner
+      const dashAuth = document.getElementById('dashAuthCard');
+      const dashGuest = document.getElementById('dashGuestCard');
+      if (dashAuth) dashAuth.style.display = 'flex';
+      if (dashGuest) dashGuest.style.display = 'none';
+
+      const dAvatar = document.getElementById('dashUserAvatar');
+      const dName = document.getElementById('dashUserName');
+      const dRole = document.getElementById('dashUserRoleBadge');
+      const dEmail = document.getElementById('dashUserEmail');
+      const dTenant = document.getElementById('dashUserTenant');
+
+      if (dAvatar) dAvatar.innerText = initial;
+      if (dName) dName.innerText = user.username;
+      if (dRole) dRole.innerText = (user.role || 'editor').toUpperCase();
+      if (dEmail) dEmail.innerText = user.email || 'user@local';
+      if (dTenant) dTenant.innerText = user.tenant_id || currentTenant;
+
+      // 3. Workspace Tenant Selector
+      if (user.tenant_id) {
+        currentTenant = user.tenant_id;
+        const select = document.getElementById('tenantSelect');
+        if (select) {
+          for (let i = 0; i < select.options.length; i++) {
+            if (select.options[i].value === user.tenant_id) {
+              select.selectedIndex = i;
+              break;
+            }
+          }
+        }
+      }
+      lucide.createIcons();
+    }
+
+    function renderUnauthenticatedUI() {
+      // Header controls
+      const loginBtn = document.getElementById('loginBtnLink');
+      const profilePill = document.getElementById('userProfilePill');
+
+      if (loginBtn) {
+        loginBtn.style.display = 'flex';
+        loginBtn.classList.remove('hidden');
+      }
+      if (profilePill) {
+        profilePill.style.display = 'none';
+        profilePill.classList.add('hidden');
+      }
+
+      // Main Dashboard Ingestion Session Banner
+      const dashAuth = document.getElementById('dashAuthCard');
+      const dashGuest = document.getElementById('dashGuestCard');
+      if (dashAuth) dashAuth.style.display = 'none';
+      if (dashGuest) dashGuest.style.display = 'flex';
+
+      lucide.createIcons();
+    }
+
+    async function verifyDatabaseAuth(token) {
+      try {
+        const res = await fetch('/api/v1/auth/me', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (res.ok) {
+          const user = await res.json();
+          localStorage.setItem('auth_user', JSON.stringify(user));
+          renderAuthenticatedUI(user);
+        } else if (res.status === 401) {
+          console.warn('Session no longer valid in database. Clearing session.');
+          localStorage.removeItem('auth_token');
+          localStorage.removeItem('auth_user');
+          document.cookie = "auth_token=; path=/; max-age=0;";
+          document.cookie = "auth_user=; path=/; max-age=0;";
+          renderUnauthenticatedUI();
+        }
+      } catch (e) {
+        console.error('Error verifying database auth:', e);
+      }
+    }
+
+    function handleSignOut() {
+      localStorage.removeItem('auth_token');
+      localStorage.removeItem('auth_user');
+      localStorage.removeItem('auth_tenant');
+      document.cookie = "auth_token=; path=/; max-age=0;";
+      document.cookie = "auth_user=; path=/; max-age=0;";
+      window.location.href = '/login';
+    }
+
+    function getAuthHeaders(extra = {}) {
+      const headers = { 'X-Tenant-ID': currentTenant, ...extra };
+      const token = localStorage.getItem('auth_token');
+      if (token) {
+        headers['Authorization'] = 'Bearer ' + token;
+      }
+      return headers;
+    }
+
+    // ---------------- Tab Switching ----------------
+    function switchTab(tabId) {
+      const tabs = ['ingestion', 'documents', 'inspector', 'topology', 'chat'];
+      tabs.forEach(t => {
+        const el = document.getElementById(`tabContent-${t}`);
+        if (el) el.classList.add('hidden');
+        const btn = document.getElementById(`tabBtn-${t}`);
+        if (btn) {
+          btn.classList.remove('border-brand-500', 'text-brand-400', 'font-bold');
+          btn.classList.add('border-transparent', 'text-slate-400');
+        }
+      });
+
+      const activeEl = document.getElementById(`tabContent-${tabId}`);
+      if (activeEl) activeEl.classList.remove('hidden');
+      const activeBtn = document.getElementById(`tabBtn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('border-transparent', 'text-slate-400');
+        activeBtn.classList.add('border-brand-500', 'text-brand-400', 'font-bold');
+      }
+      lucide.createIcons();
+    }
+
+    function onTenantChange() {
+      currentTenant = document.getElementById('tenantSelect').value;
+      appendConsoleLog({
+        timestamp: new Date().toISOString().substring(11, 23),
+        level: 'INFO',
+        step_name: 'Tenant Context Switched',
+        message: `Switched active tenant to '${currentTenant}'`
+      });
+      fetchDocumentsList();
+      loadLatestJobTelemetry();
+    }
+
+    // ---------------- Health Check ----------------
+    async function checkBackendHealth() {
+      try {
+        const res = await fetch('/health');
+        if (res.ok) {
+          document.getElementById('serviceStatusText').innerText = 'Live';
+          document.getElementById('serviceStatusPill').className = 'flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium';
+        }
+      } catch (e) {
+        document.getElementById('serviceStatusText').innerText = 'Offline';
+        document.getElementById('serviceStatusPill').className = 'flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-medium';
+      }
+    }
+
+    // ---------------- Dropzone File Handling ----------------
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('dropZone').classList.add('border-brand-500', 'bg-dark-850');
+    }
+    function handleDragLeave(e) {
+      e.preventDefault();
+      document.getElementById('dropZone').classList.remove('border-brand-500', 'bg-dark-850');
+    }
+    function handleFileDrop(e) {
+      e.preventDefault();
+      handleDragLeave(e);
+      if (e.dataTransfer.files.length > 0) setFile(e.dataTransfer.files[0]);
+    }
+    function handleFileSelect(e) {
+      if (e.target.files.length > 0) setFile(e.target.files[0]);
+    }
+    document.getElementById('dropZone').addEventListener('click', () => {
+      document.getElementById('fileInput').click();
+    });
+
+    function setFile(file) {
+      selectedFile = file;
+      document.getElementById('selectedFileName').innerText = file.name;
+      document.getElementById('selectedFileSize').innerText = `${(file.size / (1024 * 1024)).toFixed(2)} MB • ${file.type || 'unknown MIME'}`;
+      document.getElementById('selectedFileCard').classList.remove('hidden');
+      document.getElementById('uploadBtn').disabled = false;
+
+      // Reset previous error/handoff/dossier cards
+      document.getElementById('errorDiagCard').classList.add('hidden');
+      document.getElementById('handoffBanner').classList.add('hidden');
+      document.getElementById('uploadedDocDossier').classList.add('hidden');
+      document.getElementById('stepAuditMatrixCard').classList.add('hidden');
+
+      appendConsoleLog({
+        timestamp: new Date().toISOString().substring(11, 23),
+        level: 'INFO',
+        step_name: 'File Selected',
+        message: `Staged file '${file.name}' (${file.size} bytes). Ready to trigger Agent 01 Ingestion.`
+      });
+    }
+
+    function clearSelectedFile() {
+      selectedFile = null;
+      document.getElementById('selectedFileCard').classList.add('hidden');
+      document.getElementById('uploadBtn').disabled = true;
+      document.getElementById('fileInput').value = '';
+    }
+
+    // ---------------- Quick Test Scenarios ----------------
+    function injectSampleFile(type) {
+      let content = '';
+      let filename = '';
+      let mime = '';
+
+      if (type === 'html') {
+        content = `<!DOCTYPE html><html><body><h1>Corporate Ingestion Report</h1><p>Net revenue increased by 28% year-over-year. Multi-agent architecture deployed across production nodes.</p><h2>Quarterly Highlights</h2><p>Agent 01 layout parsing handles tables, images, and reading order.</p></body></html>`;
+        filename = `annual_report_${Date.now()}.html`;
+        mime = 'text/html';
+      } else if (type === 'csv') {
+        content = `Quarter,Revenue_M,Operating_Income_M,Net_Growth_Pct\nQ1_2026,145.2,42.5,18.4\nQ2_2026,168.9,49.1,22.1\nQ3_2026,192.5,58.3,28.6\nQ4_2026,220.1,67.0,32.4`;
+        filename = `financials_${Date.now()}.csv`;
+        mime = 'text/csv';
+      }
+
+      const blob = new Blob([content], { type: mime });
+      const file = new File([blob], filename, { type: mime });
+      setFile(file);
+    }
+
+    function injectErrorFile(type) {
+      if (type === 'invalid_ext') {
+        // Disallowed extension (.exe)
+        const blob = new Blob(['MZ\x90\x00\x03\x00\x00\x00BinaryPayload'], { type: 'application/x-msdownload' });
+        const file = new File([blob], `malicious_binary_${Date.now()}.exe`, { type: 'application/x-msdownload' });
+        setFile(file);
+      } else if (type === 'corrupt_header') {
+        // Corrupted PDF with garbage data
+        const blob = new Blob(['%PDF-1.4\nCORRUPTED_STREAM_HEADER_INVALID_XREF_TABLE_TERMINATED_PREMATURELY'], { type: 'application/pdf' });
+        const file = new File([blob], `corrupted_stream_${Date.now()}.pdf`, { type: 'application/pdf' });
+        setFile(file);
+      }
+    }
+
+    // ---------------- Submit Upload & Polling ----------------
+    async function submitUpload() {
+      if (!selectedFile) return;
+
+      const formData = new FormData();
+      formData.append('file', selectedFile);
+
+      document.getElementById('uploadBtn').disabled = true;
+      document.getElementById('errorDiagCard').classList.add('hidden');
+      document.getElementById('handoffBanner').classList.add('hidden');
+      document.getElementById('uploadedDocDossier').classList.add('hidden');
+      document.getElementById('stepAuditMatrixCard').classList.add('hidden');
+      resetStepper();
+
+      pipelineStartTime = performance.now();
+      document.getElementById('liveTimerPill').classList.remove('hidden');
+
+      appendConsoleLog({
+        timestamp: new Date().toISOString().substring(11, 23),
+        level: 'INFO',
+        step_name: 'Dispatching to Agent 01',
+        message: `HTTP POST /api/v1/upload for '${selectedFile.name}' under tenant '${currentTenant}'.`
+      });
+
+      try {
+        const response = await fetch('/api/v1/upload', {
+          method: 'POST',
+          headers: getAuthHeaders(),
+          body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          // Validation error in Step 1
+          handleUploadError(data.detail || 'Upload rejected by security validation');
+          return;
+        }
+
+        appendConsoleLog({
+          timestamp: new Date().toISOString().substring(11, 23),
+          level: 'SUCCESS',
+          status: 'PASSED',
+          step_name: 'Document Registered',
+          message: `[PASSED ✓] Agent 01 registered document '${data.document_id}'. Celery Job: '${data.job_id}'. Ingestion started.`
+        });
+
+        pollJobProgress(data.job_id, data.document_id);
+
+      } catch (err) {
+        handleUploadError(err.message || 'Network error communicating with Agent 01');
+      }
+    }
+
+    function handleUploadError(detail) {
+      document.getElementById('uploadBtn').disabled = false;
+      markStepError(1);
+
+      let errClass = 'ValidationError';
+      let errMsg = typeof detail === 'string' ? detail : (detail.error_message || JSON.stringify(detail));
+      let remediation = typeof detail === 'object' && detail.remediation_advice ? detail.remediation_advice : 'Check file format and size limits.';
+      let stepName = typeof detail === 'object' && detail.failed_step ? detail.failed_step : 'Step 1: Security & File Integrity Check';
+
+      showErrorDiagnostic({
+        failed_step: stepName,
+        error_type: errClass,
+        error_message: errMsg,
+        remediation_advice: remediation
+      });
+
+      // Render step audit matrix with Step 1 FAILED
+      renderStepAuditMatrix({
+        status: 'failed',
+        stage: 'validation',
+        error_message: errMsg,
+        execution_logs: [{
+          timestamp: new Date().toISOString().substring(11, 23),
+          level: 'ERROR',
+          status: 'FAILED',
+          step_name: 'Step 1: Security & File Integrity Check',
+          message: `[FAILED ✕] Step 1: Security & File Integrity Check failed: ${errMsg}`,
+          duration_ms: 2.1
+        }]
+      });
+
+      appendConsoleLog({
+        timestamp: new Date().toISOString().substring(11, 23),
+        level: 'ERROR',
+        status: 'FAILED',
+        step_name: stepName,
+        message: `[FAILED ✕] ${stepName} failed: ${errMsg}`
+      });
+    }
+
+    async function loadLatestJobTelemetry() {
+      try {
+        const res = await fetch('/api/v1/processing/latest', {
+          headers: getAuthHeaders()
+        });
+        if (!res.ok) return;
+        const job = await res.json();
+        if (!job || !job.job_id) return;
+
+        // If no active file upload is currently running, populate the latest job's state
+        if (!activeJobId) {
+          if (job.execution_logs && job.execution_logs.length > 0) {
+            syncExecutionLogs(job.execution_logs);
+          }
+          if (job.status === 'completed') {
+            markAllStepsComplete();
+            renderUploadedDocDossier(job);
+            renderStepAuditMatrix(job);
+            if (job.downstream_event) {
+              showDownstreamHandoff(job.downstream_event);
+            }
+          } else {
+            updateProgressUI(job);
+            renderStepAuditMatrix(job);
+          }
+        }
+      } catch (e) {
+        console.error('Error loading latest job telemetry:', e);
+      }
+    }
+
+    function pollJobProgress(jobId, docId) {
+      if (jobPollTimer) clearInterval(jobPollTimer);
+      activeJobId = jobId;
+
+      jobPollTimer = setInterval(async () => {
+        try {
+          const res = await fetch(`/api/v1/processing/jobs/${jobId}`, {
+            headers: getAuthHeaders()
+          });
+
+          if (!res.ok) return;
+          const job = await res.json();
+
+          // 1. Sync Execution Logs immediately
+          if (job.execution_logs && job.execution_logs.length > 0) {
+            try {
+              syncExecutionLogs(job.execution_logs);
+            } catch (e) {
+              console.error('Error syncing logs:', e);
+            }
+          }
+
+          // 2. Update Stepper & Percentage
+          try {
+            updateProgressUI(job);
+          } catch (e) {
+            console.error('Error updating progress UI:', e);
+          }
+
+          // 3. Update Audit Matrix live
+          try {
+            renderStepAuditMatrix(job);
+          } catch (e) {
+            console.error('Error rendering audit matrix:', e);
+          }
+
+          // 4. Check Completion
+          if (job.status === 'completed') {
+            clearInterval(jobPollTimer);
+            activeJobId = null;
+            document.getElementById('uploadBtn').disabled = false;
+            try { markAllStepsComplete(); } catch (e) {}
+            try { renderUploadedDocDossier(job); } catch (e) {}
+            try { renderStepAuditMatrix(job); } catch (e) {}
+            if (job.downstream_event) {
+              try { showDownstreamHandoff(job.downstream_event); } catch (e) {}
+            }
+            fetchDocumentsList();
+          } else if (job.status === 'failed') {
+            clearInterval(jobPollTimer);
+            activeJobId = null;
+            document.getElementById('uploadBtn').disabled = false;
+
+            const errDiag = job.error_details || {
+              failed_step: job.current_step || 'Extraction Pipeline',
+              error_type: 'IngestionError',
+              error_message: job.error_message || 'Processing aborted unexpectedly',
+              remediation_advice: 'Review file structure and ensure non-corrupted document streams.'
+            };
+
+            showErrorDiagnostic(errDiag);
+            markStepError(getStepIndexFromStage(job.stage));
+            try { renderStepAuditMatrix(job); } catch (e) {}
+          }
+
+        } catch (e) {
+          console.error('Error polling job:', e);
+        }
+      }, 400);
+    }
+
+    function updateProgressUI(job) {
+      if (!job) return;
+      const pct = Math.round(job.progress_percentage || 0);
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('progressPercentageLabel').innerText = `${pct}%`;
+      document.getElementById('currentStageLabel').innerText = job.current_step || `Stage: ${job.stage}`;
+
+      if (pipelineStartTime) {
+        const elapsed = Math.round(performance.now() - pipelineStartTime);
+        document.getElementById('pipelineDuration').innerText = `${elapsed}ms`;
+      }
+
+      // Step nodes visual update
+      const stepIdx = getStepIndexFromStage(job.stage);
+      for (let i = 1; i <= 7; i++) {
+        const node = document.getElementById(`stepNode-${i}`);
+        if (!node) continue;
+        const icon = node.querySelector('.step-icon') || node.children[0];
+        if (!icon) continue;
+
+        if (i < stepIdx || (job.status === 'completed' && i <= 7)) {
+          node.className = 'p-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 space-y-1 transition';
+          icon.className = 'step-icon w-6 h-6 mx-auto rounded-full bg-emerald-500 text-white text-[11px] font-bold flex items-center justify-center';
+          icon.innerHTML = '✓';
+        } else if (i === stepIdx && job.status !== 'failed') {
+          node.className = 'p-2.5 rounded-xl border border-brand-500 bg-brand-500/20 space-y-1 transition ring-2 ring-brand-500/30';
+          icon.className = 'step-icon w-6 h-6 mx-auto rounded-full bg-brand-500 text-white text-[11px] font-bold animate-pulse flex items-center justify-center';
+          icon.innerText = i;
+        } else {
+          node.className = 'p-2.5 rounded-xl border border-slate-800 bg-dark-950 space-y-1 transition opacity-60';
+          icon.className = 'step-icon w-6 h-6 mx-auto rounded-full bg-dark-800 text-slate-500 text-[11px] font-bold flex items-center justify-center';
+          icon.innerText = i;
+        }
+      }
+    }
+
+    function getStepIndexFromStage(stage) {
+      switch(stage) {
+        case 'analysis': return 2;
+        case 'routing': return 3;
+        case 'extraction': return 4;
+        case 'transformation': return 5;
+        case 'manifest_generation': return 6;
+        case 'storage': return 7;
+        default: return 1;
+      }
+    }
+
+    function resetStepper() {
+      for (let i = 1; i <= 7; i++) {
+        const node = document.getElementById(`stepNode-${i}`);
+        if (node) {
+          node.className = 'p-2.5 rounded-xl border border-slate-800 bg-dark-950 space-y-1 transition';
+          const icon = node.querySelector('.step-icon') || node.children[0];
+          if (icon) {
+            icon.className = 'step-icon w-6 h-6 mx-auto rounded-full bg-dark-800 text-slate-400 text-[11px] font-bold flex items-center justify-center';
+            icon.innerText = i;
+          }
+        }
+      }
+      document.getElementById('progressBar').style.width = '0%';
+      document.getElementById('progressPercentageLabel').innerText = '0%';
+      document.getElementById('currentStageLabel').innerText = 'Ready for Document Ingestion';
+    }
+
+    function markAllStepsComplete() {
+      for (let i = 1; i <= 7; i++) {
+        const node = document.getElementById(`stepNode-${i}`);
+        if (node) {
+          node.className = 'p-2.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 space-y-1 transition';
+          const icon = node.querySelector('.step-icon') || node.children[0];
+          if (icon) {
+            icon.className = 'step-icon w-6 h-6 mx-auto rounded-full bg-emerald-500 text-white text-[11px] font-bold flex items-center justify-center';
+            icon.innerHTML = '✓';
+          }
+        }
+      }
+      document.getElementById('progressBar').style.width = '100%';
+      document.getElementById('progressPercentageLabel').innerText = '100%';
+      document.getElementById('currentStageLabel').innerText = 'Document ingestion completed successfully -> Handed off to Agent 02';
+    }
+
+    function markStepError(stepIdx) {
+      const node = document.getElementById(`stepNode-${stepIdx}`);
+      if (node) {
+        node.className = 'p-2.5 rounded-xl border border-rose-500 bg-rose-500/20 space-y-1 transition ring-2 ring-rose-500/40';
+        const icon = node.querySelector('.step-icon') || node.children[0];
+        if (icon) {
+          icon.className = 'step-icon w-6 h-6 mx-auto rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center';
+          icon.innerHTML = '✕';
+        }
+      }
+    }
+
+    function showErrorDiagnostic(diag) {
+      const card = document.getElementById('errorDiagCard');
+      document.getElementById('errorFailedStep').innerText = diag.failed_step || 'Ingestion Stage';
+      document.getElementById('errorClass').innerText = diag.error_type || 'IngestionError';
+      document.getElementById('errorMsgText').innerText = diag.error_message || 'Processing aborted';
+      document.getElementById('errorRemediation').innerText = diag.remediation_advice || 'Review document and retry.';
+      card.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function showDownstreamHandoff(eventData) {
+      const banner = document.getElementById('handoffBanner');
+      document.getElementById('handoffSummaryText').innerText = eventData.handoff_summary || 'Handoff event published to EventBus for Agent 02.';
+      banner.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    // ---------------- Uploaded Document Dossier Logic ----------------
+    let currentDossierDocId = null;
+    let currentDossierManifestUri = null;
+
+    function renderUploadedDocDossier(job) {
+      if (!job) return;
+      const dossier = document.getElementById('uploadedDocDossier');
+      if (!dossier) return;
+
+      const doc = job.document_info || {};
+      const telem = job.step_telemetry || {};
+      const evt = job.downstream_event || {};
+      const qm = (evt.payload && evt.payload.quality_metrics) || {};
+
+      currentDossierDocId = job.document_id || doc.id;
+      const fileName = doc.file_name || (selectedFile ? selectedFile.name : 'Ingested_Document');
+      const docId = currentDossierDocId || 'unknown_id';
+      const fileBytes = doc.file_size_bytes || (selectedFile ? selectedFile.size : 0);
+      const mime = doc.mime_type || (selectedFile ? selectedFile.type : 'application/octet-stream');
+      const hash = doc.file_hash || (telem.step_1_validation && telem.step_1_validation.hash) || 'sha256_verified';
+      const pipeline = doc.pipeline_type || (telem.step_3_routing && telem.step_3_routing.selected_pipeline) || 'standard_pipeline';
+      const engine = (telem.step_4_extraction && telem.step_4_extraction.engine) || (evt.payload && evt.payload.primary_engine) || 'docling_parser';
+      const pages = doc.total_pages || (telem.step_2_analysis && telem.step_2_analysis.total_pages) || 1;
+      const elemCount = (telem.step_5_transformation && telem.step_5_transformation.canonical_elements) || (evt.payload && evt.payload.total_elements) || (telem.step_4_extraction && telem.step_4_extraction.raw_elements) || 0;
+      const ocrScore = (qm.ocr_confidence !== undefined && qm.ocr_confidence !== null) ? `${(qm.ocr_confidence * 100).toFixed(1)}%` : '100.0%';
+      const tokensCount = qm.tokens ? `${qm.tokens.toLocaleString()} tokens` : (telem.step_5_transformation && telem.step_5_transformation.characters ? `~${Math.round(telem.step_5_transformation.characters / 4).toLocaleString()} tokens` : 'Calculated in A2');
+      const manifestPath = doc.manifest_storage_path || (telem.step_6_manifest && telem.step_6_manifest.manifest_uri) || (evt.payload && evt.payload.manifest_uri) || `storage_data/tenants/${currentTenant}/documents/${docId}/manifest.json`;
+      currentDossierManifestUri = manifestPath;
+
+      let totalDuration = 0;
+      if (job.execution_logs && job.execution_logs.length > 0) {
+        totalDuration = job.execution_logs.reduce((acc, l) => acc + (l.duration_ms || 0), 0);
+      } else if (pipelineStartTime) {
+        totalDuration = Math.round(performance.now() - pipelineStartTime);
+      }
+
+      document.getElementById('dossierFileName').innerText = fileName;
+      document.getElementById('dossierDocId').innerText = docId;
+      document.getElementById('dossierTenant').innerText = job.tenant_id || currentTenant;
+
+      const badge = document.getElementById('dossierStatusBadge');
+      if (job.status === 'completed') {
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+        badge.innerText = 'PASSED ✓ COMPLETED';
+      } else if (job.status === 'failed') {
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30';
+        badge.innerText = 'FAILED ✕ HALTED';
+      } else {
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-500/20 text-brand-400 border border-brand-500/30 animate-pulse';
+        badge.innerText = 'PROCESSING...';
+      }
+
+      document.getElementById('dossierFileSize').innerText = formatBytes(fileBytes);
+      document.getElementById('dossierMime').innerText = mime;
+      document.getElementById('dossierPipeline').innerText = pipeline;
+      document.getElementById('dossierEngine').innerText = `Engine: ${engine}`;
+      document.getElementById('dossierElementsCount').innerText = `${elemCount} Blocks`;
+      document.getElementById('dossierPagesCount').innerText = `${pages} Page${pages === 1 ? '' : 's'} Identified`;
+      document.getElementById('dossierTokensCount').innerText = tokensCount;
+      document.getElementById('dossierOcrScore').innerText = `OCR Conf: ${ocrScore}`;
+      document.getElementById('dossierHash').innerText = hash.length > 32 ? `${hash.substring(0, 16)}...${hash.substring(hash.length - 16)}` : hash;
+      document.getElementById('dossierDuration').innerText = `${totalDuration.toFixed(1)}ms`;
+      document.getElementById('dossierManifestPath').innerText = manifestPath;
+
+      dossier.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function copyDocId() {
+      if (!currentDossierDocId) return;
+      navigator.clipboard.writeText(currentDossierDocId);
+      alert(`Copied Document ID: ${currentDossierDocId}`);
+    }
+
+    function inspectDossierDoc() {
+      if (!currentDossierDocId) return;
+      inspectDocument(currentDossierDocId);
+    }
+
+    async function copyDossierManifest() {
+      if (!currentDossierDocId) return;
+      try {
+        const res = await fetch(`/api/v1/documents/${currentDossierDocId}/manifest`, { headers: getAuthHeaders() });
+        if (res.ok) {
+          const manifest = await res.json();
+          navigator.clipboard.writeText(JSON.stringify(manifest, null, 2));
+          alert('DocumentManifest JSON copied to clipboard!');
+        } else {
+          alert('Manifest not yet available or document failed.');
+        }
+      } catch (e) {
+        alert('Failed copying manifest: ' + e.message);
+      }
+    }
+
+    function chatWithDossierDoc() {
+      if (!currentDossierDocId) return;
+      switchTab('chat');
+      const chatSelect = document.getElementById('chatDocScope');
+      if (chatSelect) {
+        chatSelect.value = currentDossierDocId;
+      }
+      const chatInput = document.getElementById('chatInput');
+      if (chatInput) {
+        chatInput.focus();
+        chatInput.placeholder = `Ask anything about document ${currentDossierDocId.substring(0, 8)}...`;
+      }
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes === 0) return '0 Bytes';
+      const k = 1024;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    // ---------------- Step-by-Step Execution Audit Matrix Logic ----------------
+    const AGENT_01_STEPS = [
+      { step: 1, name: 'Security & File Integrity Check', subsystem: 'Validation & Storage Engine', stage: 'validation', key: 'step_1_validation' },
+      { step: 2, name: 'Document Layout & Page Analysis', subsystem: 'PyMuPDF Classification', stage: 'analysis', key: 'step_2_analysis' },
+      { step: 3, name: 'Pipeline Decision & Routing', subsystem: 'Processing Router Rulebook', stage: 'routing', key: 'step_3_routing' },
+      { step: 4, name: 'Multimodal Content Extraction', subsystem: 'Docling / Extraction Pipeline', stage: 'extraction', key: 'step_4_extraction' },
+      { step: 5, name: 'Normalization & Reading Order', subsystem: 'Layout Normalizer & Sorter', stage: 'transformation', key: 'step_5_transformation' },
+      { step: 6, name: 'Manifest Assembly & DB Storage', subsystem: 'Relational DB & Manifest Vault', stage: 'manifest_generation', key: 'step_6_manifest' },
+      { step: 7, name: 'Downstream Handoff (Agent 02)', subsystem: 'Async EventBus Publisher', stage: 'storage', key: 'step_7_handoff' }
+    ];
+
+    function renderStepAuditMatrix(job) {
+      if (!job) return;
+      const matrixCard = document.getElementById('stepAuditMatrixCard');
+      const tbody = document.getElementById('stepAuditTableBody');
+      if (!matrixCard || !tbody) return;
+
+      const logs = job.execution_logs || [];
+      const telem = job.step_telemetry || {};
+      const currentStepIdx = getStepIndexFromStage(job.stage);
+
+      let passedCount = 0;
+
+      const rowsHtml = AGENT_01_STEPS.map(item => {
+        const stepLog = logs.find(l => {
+          if (!l) return false;
+          if (l.step_name && l.step_name.includes(`Step ${item.step}`)) return true;
+          if (l.message && l.message.includes(`Step ${item.step}`)) return true;
+          if (l.stage === item.stage) return true;
+          return false;
+        });
+
+        const stepTelem = telem[item.key] || {};
+        let status = 'PENDING';
+        let statusBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-dark-800 text-slate-500 border border-slate-700">QUEUED</span>';
+        let latency = '--';
+        let evidence = 'Awaiting pipeline activation';
+
+        const isPassed = (job.status === 'completed' && item.step <= 7) ||
+                         (stepLog && (stepLog.status === 'PASSED' || (stepLog.message && stepLog.message.includes('[PASSED ✓]')))) ||
+                         (item.step < currentStepIdx && job.status !== 'failed');
+
+        const isFailed = (job.status === 'failed' && (
+          (stepLog && (stepLog.status === 'FAILED' || (stepLog.message && stepLog.message.includes('[FAILED ✕]')))) ||
+          item.step === currentStepIdx
+        ));
+
+        const isRunning = !isPassed && !isFailed && (item.step === currentStepIdx && job.status !== 'failed');
+
+        if (isPassed) {
+          status = 'PASSED';
+          passedCount++;
+          statusBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center space-x-1 w-max"><i data-lucide="check" class="h-3 w-3"></i><span>PASSED ✓</span></span>';
+          latency = `${stepLog && stepLog.duration_ms ? stepLog.duration_ms : (stepTelem.duration_ms || '~15')}ms`;
+          evidence = (stepLog && stepLog.message) ? stepLog.message.replace(/\[PASSED ✓\]\s*/, '') : 'Phase execution confirmed and verified';
+        } else if (isFailed) {
+          status = 'FAILED';
+          statusBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30 flex items-center space-x-1 w-max"><i data-lucide="x" class="h-3 w-3"></i><span>FAILED ✕</span></span>';
+          latency = `${stepLog && stepLog.duration_ms ? stepLog.duration_ms : (stepTelem.duration_ms || '~0')}ms`;
+          evidence = job.error_message || (stepLog && stepLog.message) || 'Halted due to exception';
+        } else if (isRunning) {
+          status = 'RUNNING';
+          statusBadge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-brand-500/20 text-brand-400 border border-brand-500/30 animate-pulse flex items-center space-x-1 w-max"><i data-lucide="loader" class="h-3 w-3 animate-spin"></i><span>RUNNING...</span></span>';
+          latency = 'Active';
+          evidence = job.current_step || 'Processing blocks in subsystem';
+        }
+
+        return `
+          <tr class="hover:bg-dark-850/50 transition">
+            <td class="py-2.5 px-3">
+              <span class="font-bold text-white">Step ${item.step}:</span> <span class="text-slate-300 font-sans">${item.name}</span>
+            </td>
+            <td class="py-2.5 px-3 text-slate-400 text-[11px] font-mono">
+              ${item.subsystem}
+            </td>
+            <td class="py-2.5 px-3">
+              ${statusBadge}
+            </td>
+            <td class="py-2.5 px-3 text-brand-400 font-mono text-[11px]">
+              ${latency}
+            </td>
+            <td class="py-2.5 px-3 text-slate-300 text-[11px] font-sans truncate max-w-xs" title="${escapeHtml(evidence)}">
+              ${escapeHtml(evidence)}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tbody.innerHTML = rowsHtml;
+      const countBadge = document.getElementById('auditPassedCountBadge');
+      if (job.status === 'completed') {
+        countBadge.innerText = '7 / 7 PASSED ✓';
+        countBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+      } else if (job.status === 'failed') {
+        countBadge.innerText = `${passedCount} / 7 Steps (FAILED ✕)`;
+        countBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30';
+      } else {
+        countBadge.innerText = `${passedCount} / 7 Steps Completed`;
+        countBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-500/20 text-brand-400 border border-brand-500/30';
+      }
+
+      matrixCard.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    // ---------------- Execution Console Logic ----------------
+    function appendConsoleLog(entry) {
+      allExecutionLogs.push(entry);
+      renderConsoleLogs();
+    }
+
+    function syncExecutionLogs(serverLogs) {
+      if (!Array.isArray(serverLogs)) return;
+      let added = false;
+      serverLogs.forEach(sLog => {
+        if (!sLog) return;
+        const exists = allExecutionLogs.some(l => 
+          (l.step_name && sLog.step_name && l.step_name === sLog.step_name && l.message === sLog.message) ||
+          (l.timestamp && sLog.timestamp && l.timestamp === sLog.timestamp && l.message === sLog.message) ||
+          (l.message && sLog.message && l.message === sLog.message)
+        );
+        if (!exists) {
+          allExecutionLogs.push(sLog);
+          added = true;
+        }
+      });
+      if (added) {
+        renderConsoleLogs();
+      }
+    }
+
+    function filterLogs(level) {
+      currentLogFilter = level;
+      ['ALL', 'PASSED', 'ERROR', 'INFO'].forEach(lvl => {
+        const btn = document.getElementById(`filterBtn-${lvl}`);
+        if (btn) {
+          if (lvl === level) {
+            btn.className = 'px-2.5 py-1 rounded-lg bg-brand-600 text-white font-bold transition text-[11px]';
+          } else {
+            btn.className = 'px-2.5 py-1 rounded-lg bg-dark-950 hover:bg-dark-800 text-slate-400 transition text-[11px]';
+          }
+        }
+      });
+      renderConsoleLogs();
+    }
+
+    function clearLogsConsole() {
+      allExecutionLogs = [];
+      renderConsoleLogs();
+    }
+
+    function renderConsoleLogs() {
+      const container = document.getElementById('executionLogConsole');
+      document.getElementById('logCountPill').innerText = `${allExecutionLogs.length} Events`;
+
+      if (allExecutionLogs.length === 0) {
+        container.innerHTML = '<div class="text-slate-500 italic p-3 text-center">No logs recorded yet.</div>';
+        return;
+      }
+
+      const filtered = allExecutionLogs.filter(log => {
+        if (currentLogFilter === 'ALL') return true;
+        if (currentLogFilter === 'PASSED') {
+          return log.status === 'PASSED' || (log.message && log.message.includes('[PASSED ✓]'));
+        }
+        if (currentLogFilter === 'ERROR') {
+          return log.status === 'FAILED' || log.level === 'ERROR' || (log.message && log.message.includes('[FAILED ✕]'));
+        }
+        if (currentLogFilter === 'INFO') {
+          return log.level === 'INFO';
+        }
+        return log.level === currentLogFilter;
+      });
+
+      container.innerHTML = filtered.map((log, idx) => {
+        const isPassed = log.status === 'PASSED' || (log.message && log.message.includes('[PASSED ✓]'));
+        const isFailed = log.status === 'FAILED' || log.level === 'ERROR' || (log.message && log.message.includes('[FAILED ✕]'));
+
+        let levelColor = 'text-slate-400 bg-slate-800/60 border-slate-700';
+        let badgeColor = 'text-slate-300';
+        let statusBadge = '';
+
+        if (isPassed) {
+          levelColor = 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30';
+          badgeColor = 'text-emerald-300 font-bold';
+          statusBadge = '<span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">PASSED ✓</span>';
+        } else if (isFailed) {
+          levelColor = 'text-rose-400 bg-rose-500/10 border-rose-500/30 font-bold';
+          badgeColor = 'text-rose-300 font-bold';
+          statusBadge = '<span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/40">FAILED ✕</span>';
+        } else if (log.level === 'INFO') {
+          levelColor = 'text-brand-400 bg-brand-500/10 border-brand-500/30';
+          badgeColor = 'text-brand-300';
+          statusBadge = '<span class="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-brand-500/10 text-brand-300 border border-brand-500/30">INFO</span>';
+        }
+
+        const detailsId = `log-details-${idx}`;
+        const hasDetails = log.details && Object.keys(log.details).length > 0;
+
+        return `
+          <div class="p-2.5 rounded-xl bg-dark-900 border border-slate-800/80 hover:border-slate-700 transition space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <div class="flex items-center space-x-2">
+                <span class="text-slate-500 font-mono">${log.timestamp || ''}</span>
+                ${statusBadge}
+                <span class="${badgeColor}">[${log.step_name || 'Agent 01'}]</span>
+              </div>
+              <div class="flex items-center space-x-2">
+                ${log.duration_ms ? `<span class="text-slate-500 text-[10px] font-mono">${log.duration_ms}ms</span>` : ''}
+                ${hasDetails ? `<button onclick="toggleLogDetails('${detailsId}')" class="text-[10px] text-brand-400 hover:underline">Payload ▾</button>` : ''}
+              </div>
+            </div>
+            <p class="text-slate-200 text-xs font-mono leading-relaxed pl-1">${escapeHtml(log.message)}</p>
+            ${hasDetails ? `
+              <div id="${detailsId}" class="hidden mt-2 p-2.5 rounded-lg bg-dark-950 border border-slate-800 text-[11px] font-mono text-slate-300 overflow-x-auto">
+                <pre class="whitespace-pre-wrap">${escapeHtml(JSON.stringify(log.details, null, 2))}</pre>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      container.scrollTop = container.scrollHeight;
+      lucide.createIcons();
+    }
+
+    function toggleLogDetails(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    // ---------------- Document Catalog ----------------
+    async function fetchDocumentsList() {
+      try {
+        const res = await fetch('/api/v1/documents?limit=100', {
+          headers: getAuthHeaders()
+        });
+        if (!res.ok) return;
+
+        allDocuments = await res.json();
+        document.getElementById('docCountBadge').innerText = allDocuments.length;
+
+        // Populate catalog table
+        const tbody = document.getElementById('documentsTableBody');
+        if (allDocuments.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-slate-500">No documents ingested in this tenant workspace yet.</td></tr>';
+        } else {
+          tbody.innerHTML = allDocuments.map(doc => `
+            <tr class="hover:bg-dark-850/50 transition">
+              <td class="py-3 px-4 font-medium text-white">
+                <div class="flex items-center space-x-2">
+                  <i data-lucide="file-text" class="h-4 w-4 text-brand-400"></i>
+                  <span class="truncate max-w-xs font-semibold">${escapeHtml(doc.file_name)}</span>
+                </div>
+                <span class="text-[10px] text-slate-500 font-mono">ID: ${doc.id} (v${doc.version})</span>
+              </td>
+              <td class="py-3 px-4 font-mono text-[11px] text-slate-400">
+                <span>${doc.mime_type}</span>
+                <span class="block text-brand-400 font-semibold text-[10px]">${doc.pipeline_type || 'standard'}</span>
+              </td>
+              <td class="py-3 px-4">${doc.total_pages || 1}</td>
+              <td class="py-3 px-4">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${doc.status === 'completed' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-rose-500/20 text-rose-400 border border-rose-500/30'}">
+                  ${doc.status.toUpperCase()}
+                </span>
+              </td>
+              <td class="py-3 px-4 text-right">
+                <button onclick="viewDocumentDossier('${doc.id}')" class="px-2.5 py-1 rounded-lg bg-dark-950 hover:bg-dark-800 text-slate-300 font-semibold text-xs border border-slate-700 transition mr-1">
+                  Dossier 📄
+                </button>
+                <button onclick="inspectDocument('${doc.id}')" class="px-2.5 py-1 rounded-lg bg-dark-800 hover:bg-dark-700 text-brand-400 font-semibold text-xs border border-slate-700 transition">
+                  Inspect Blocks ➔
+                </button>
+              </td>
+            </tr>
+          `).join('');
+        }
+
+        // Update Inspector Dropdown & Chat Scope
+        const inspSelect = document.getElementById('inspectorDocSelect');
+        const chatSelect = document.getElementById('chatDocScope');
+        
+        let inspOptions = '<option value="">Select Document to Inspect...</option>';
+        let chatOptions = '<option value="">All Ingested Documents</option>';
+
+        allDocuments.forEach(doc => {
+          inspOptions += `<option value="${doc.id}">${escapeHtml(doc.file_name)} (${doc.id.substring(0, 8)}...)</option>`;
+          chatOptions += `<option value="${doc.id}">${escapeHtml(doc.file_name)}</option>`;
+        });
+
+        if (inspSelect) inspSelect.innerHTML = inspOptions;
+        if (chatSelect) chatSelect.innerHTML = chatOptions;
+
+        lucide.createIcons();
+      } catch (e) {
+        console.error('Error fetching documents list:', e);
+      }
+    }
+
+    async function viewDocumentDossier(docId) {
+      try {
+        // 1. First attempt to load full telemetry and logs from the processing job
+        try {
+          const jRes = await fetch(`/api/v1/processing/document/${docId}`, { headers: getAuthHeaders() });
+          if (jRes.ok) {
+            const job = await jRes.json();
+            if (job && job.job_id) {
+              switchTab('ingestion');
+              if (job.execution_logs && job.execution_logs.length > 0) {
+                syncExecutionLogs(job.execution_logs);
+              }
+              if (job.status === 'completed') {
+                markAllStepsComplete();
+                renderUploadedDocDossier(job);
+                renderStepAuditMatrix(job);
+                if (job.downstream_event) {
+                  showDownstreamHandoff(job.downstream_event);
+                }
+              } else {
+                updateProgressUI(job);
+                renderStepAuditMatrix(job);
+              }
+              const dossierEl = document.getElementById('uploadedDocDossier');
+              if (dossierEl) dossierEl.scrollIntoView({ behavior: 'smooth' });
+              return;
+            }
+          }
+        } catch (je) {
+          console.warn('Could not load job directly, falling back to doc info:', je);
+        }
+
+        // 2. Fallback to basic document info
+        const res = await fetch(`/api/v1/documents/${docId}`, { headers: getAuthHeaders() });
+        if (!res.ok) return;
+        const doc = await res.json();
+        
+        switchTab('ingestion');
+        renderUploadedDocDossier({
+          document_id: doc.id,
+          tenant_id: doc.tenant_id || currentTenant,
+          status: doc.status,
+          document_info: doc,
+          execution_logs: []
+        });
+
+        // Also fetch manifest if available to populate detailed metrics
+        try {
+          const mRes = await fetch(`/api/v1/documents/${docId}/manifest`, { headers: getAuthHeaders() });
+          if (mRes.ok) {
+            const manifest = await mRes.json();
+            renderUploadedDocDossier({
+              document_id: doc.id,
+              tenant_id: doc.tenant_id || currentTenant,
+              status: doc.status,
+              document_info: doc,
+              step_telemetry: {
+                step_3_routing: { selected_pipeline: manifest.pipeline_type },
+                step_4_extraction: { engine: manifest.primary_engine },
+                step_5_transformation: { canonical_elements: manifest.elements ? manifest.elements.length : 0 },
+                step_6_manifest: { manifest_uri: manifest.manifest_storage_path || `storage_data/tenants/${currentTenant}/documents/${docId}/manifest.json` }
+              },
+              downstream_event: {
+                payload: {
+                  total_elements: manifest.elements ? manifest.elements.length : 0,
+                  quality_metrics: manifest.quality_metrics
+                }
+              }
+            });
+          }
+        } catch (e) {}
+
+        const dossierEl = document.getElementById('uploadedDocDossier');
+        if (dossierEl) dossierEl.scrollIntoView({ behavior: 'smooth' });
+      } catch (e) {
+        console.error('Error viewing document dossier:', e);
+      }
+    }
+
+    // ---------------- Inspector Logic ----------------
+    function inspectDocument(docId) {
+      switchTab('inspector');
+      document.getElementById('inspectorDocSelect').value = docId;
+      loadDocumentToInspect(docId);
+    }
+
+    async function loadDocumentToInspect(docId) {
+      if (!docId) return;
+
+      const elementsListEl = document.getElementById('inspectorElementsList');
+      elementsListEl.innerHTML = '<p class="text-slate-400 text-center py-8">Loading elements & manifest...</p>';
+
+      try {
+        const [manifestRes, elementsRes] = await Promise.all([
+          fetch(`/api/v1/documents/${docId}/manifest`, { headers: getAuthHeaders() }),
+          fetch(`/api/v1/documents/${docId}/elements`, { headers: getAuthHeaders() })
+        ]);
+
+        if (manifestRes.ok) {
+          activeManifest = await manifestRes.json();
+          const qm = activeManifest.quality_metrics || {};
+          document.getElementById('metricOcrConf').innerText = qm.ocr_confidence_score ? `${(qm.ocr_confidence_score * 100).toFixed(1)}%` : '100%';
+          document.getElementById('metricDuration').innerText = qm.extraction_duration_ms ? `${qm.extraction_duration_ms.toFixed(0)}ms` : '--';
+          document.getElementById('metricChars').innerText = qm.total_characters ? qm.total_characters.toLocaleString() : '0';
+          document.getElementById('metricTokens').innerText = qm.estimated_tokens ? qm.estimated_tokens.toLocaleString() : '0';
+        }
+
+        if (elementsRes.ok) {
+          activeElements = await elementsRes.json();
+          renderElements(activeElements);
+        }
+      } catch (e) {
+        console.error('Error inspecting doc:', e);
+      }
+    }
+
+    function renderElements(elements) {
+      const container = document.getElementById('inspectorElementsList');
+      if (!elements || elements.length === 0) {
+        container.innerHTML = '<p class="text-slate-500 text-center py-8">No canonical elements found in manifest.</p>';
+        return;
+      }
+
+      container.innerHTML = elements.map(e => `
+        <div class="p-3 rounded-xl bg-dark-950 border border-slate-800 space-y-1.5 font-sans">
+          <div class="flex items-center justify-between text-[10px]">
+            <span class="font-bold px-1.5 py-0.5 rounded bg-brand-500/20 text-brand-400 uppercase tracking-wider">${e.element_type}</span>
+            <span class="text-slate-500 font-mono">Page ${e.page_number} | Reading Index #${e.reading_order_index}</span>
+          </div>
+          <p class="text-slate-200 text-xs leading-relaxed">${escapeHtml(e.text)}</p>
+        </div>
+      `).join('');
+    }
+
+    function copyManifestJson() {
+      if (!activeManifest) return;
+      navigator.clipboard.writeText(JSON.stringify(activeManifest, null, 2));
+      alert('Canonical DocumentManifest copied to clipboard!');
+    }
+
+    // ---------------- Agent Ecosystem Topology ----------------
+    async function fetchTopology() {
+      try {
+        const res = await fetch('/api/v1/orchestration/topology');
+        if (!res.ok) return;
+        const data = await res.json();
+
+        const grid = document.getElementById('agentTopologyGrid');
+        if (!grid) return;
+
+        grid.innerHTML = data.agents.map((agent, i) => {
+          const isActive = agent.id === 'agent_01_document_ingestion';
+          const isNext = agent.id === 'agent_02_chunking_enrichment';
+
+          let statusBadge = 'bg-slate-800 text-slate-400 border-slate-700';
+          let borderStyle = 'border-slate-800 bg-dark-950/60';
+
+          if (isActive) {
+            statusBadge = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
+            borderStyle = 'border-emerald-500/40 bg-emerald-500/5 ring-1 ring-emerald-500/20';
+          } else if (isNext) {
+            statusBadge = 'bg-indigo-500/20 text-indigo-400 border-indigo-500/30';
+            borderStyle = 'border-indigo-500/40 bg-indigo-500/5 ring-1 ring-indigo-500/20';
+          }
+
+          return `
+            <div class="p-4 rounded-2xl border ${borderStyle} space-y-3 shadow-md">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${statusBadge} uppercase tracking-wider">
+                  ${isActive ? 'Active Pipeline' : (isNext ? 'Handoff Target' : 'Downstream')}
+                </span>
+                <span class="text-slate-500 text-xs font-mono">#0${i + 1}</span>
+              </div>
+              <div class="space-y-1">
+                <h4 class="text-xs font-bold text-white">${escapeHtml(agent.name)}</h4>
+                <p class="text-[11px] text-slate-400 leading-relaxed">${escapeHtml(agent.role)}</p>
+              </div>
+              ${agent.engines ? `<div class="text-[10px] text-brand-400 font-mono">Engines: ${agent.engines.join(', ')}</div>` : ''}
+              ${agent.event_trigger ? `<div class="text-[10px] text-indigo-300 font-mono">Listens to: ${agent.event_trigger}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        lucide.createIcons();
+      } catch (e) {}
+    }
+
+    // ---------------- Chat Logic ----------------
+    async function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const msg = input.value.trim();
+      if (!msg) return;
+
+      input.value = '';
+      const feed = document.getElementById('chatMessagesFeed');
+
+      // User Message
+      feed.innerHTML += `
+        <div class="flex justify-end">
+          <div class="bg-brand-600 text-white rounded-2xl p-3.5 text-xs max-w-lg leading-relaxed shadow-md">
+            ${escapeHtml(msg)}
+          </div>
+        </div>
+      `;
+
+      const docScope = document.getElementById('chatDocScope').value || null;
+
+      try {
+        const res = await fetch('/api/v1/chat', {
+          method: 'POST',
+          headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ message: msg, document_id: docScope, tenant_id: currentTenant })
+        });
+
+        if (!res.ok) throw new Error('Query failed');
+        const data = await res.json();
+
+        feed.innerHTML += `
+          <div class="flex space-x-3">
+            <div class="h-7 w-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
+              AI
+            </div>
+            <div class="space-y-2 max-w-xl">
+              <div class="bg-dark-850 border border-slate-800 rounded-2xl p-4 text-xs text-slate-200 leading-relaxed">
+                <pre class="font-sans whitespace-pre-wrap">${escapeHtml(data.response)}</pre>
+              </div>
+            </div>
+          </div>
+        `;
+
+        feed.scrollTop = feed.scrollHeight;
+      } catch (err) {
+        feed.innerHTML += `<div class="text-rose-400 text-xs p-2">Error: ${err.message}</div>`;
+      }
+    }
+
+    function sendSuggestedPrompt(text) {
+      document.getElementById('chatInput').value = text.replace(/"/g, '');
+      handleChatSubmit(new Event('submit'));
+    }
+
+    function clearChatThread() {
+      document.getElementById('chatMessagesFeed').innerHTML = '';
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+  </script>
+</body>
+</html>

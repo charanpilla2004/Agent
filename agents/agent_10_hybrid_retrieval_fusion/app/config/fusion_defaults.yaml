@@ -1,0 +1,43 @@
+fusion:
+  enabled: true
+  algorithm: weighted_rrf
+  configuration_version: v1.0.0
+
+  rrf:
+    k: 60
+
+  weights:
+    dense: 0.6
+    sparse: 0.4
+
+  limits:
+    max_dense_results: 100
+    max_sparse_results: 100
+    max_candidates: 200
+    top_n: 30
+
+  multi_query:
+    enabled: true
+    aggregation: weighted_sum
+    normalize_by_query_count: false
+    query_type_weights:
+      original: 1.25
+      followup_resolution: 1.15
+      rewritten: 1.0
+      decomposed: 1.0
+      subquestion: 1.0
+      expanded: 0.85
+      rag_fusion: 0.85
+      multi_query: 0.85
+      hyde: 0.75
+
+  subquestion_coverage:
+    enabled: true
+    min_candidates_per_subquestion: 2
+
+  failure_handling:
+    allow_partial_results: true
+    fail_if_both_retrievers_fail: true
+    reject_malformed_records: true
+    timeout_seconds: 5.0
+    max_stale_seconds: 300
