@@ -36,7 +36,7 @@
 
   <!-- TOP GLOBAL HEADER -->
   <header class="bg-dark-900 border-b border-slate-800 sticky top-0 z-50 backdrop-blur-md bg-opacity-95">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       
       <!-- Brand Title & Active Agent Pill -->
       <div class="flex items-center space-x-3 min-w-0">
@@ -191,7 +191,7 @@
 
   <!-- NAVIGATION TABS (Role-Scoped: User vs Company Admin vs Super Admin) -->
   <div id="mainNavTabsBar" class="border-b border-slate-800 bg-dark-900/60 sticky top-16 z-40 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center space-x-6 overflow-x-auto text-xs">
+    <div class="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center space-x-6 overflow-x-auto text-xs">
       <button onclick="window.switchTab('superadmin')" id="tabBtn-superadmin" class="tab-btn hidden flex items-center space-x-2 py-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition whitespace-nowrap">
         <i data-lucide="shield" class="h-4 w-4 text-indigo-400"></i>
         <span>Super Admin Console</span>
@@ -225,7 +225,7 @@
   </div>
 
   <!-- MAIN APPLICATION CONTENT -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+  <main class="flex-1 max-w-[1480px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
 
     <!-- Unauthenticated Gate Banner -->
     <div id="authRequiredPanel" class="hidden bg-dark-900 border border-slate-800 rounded-2xl p-10 text-center space-y-4 shadow-xl my-8">
@@ -428,10 +428,10 @@
 
     <!-- TAB 5: INTERACTIVE COMPANY CHATBOT & CONVERSATION HISTORY -->
     <div id="tabContent-chat" class="tab-content-pane hidden">
-      <div id="chatShellCard" class="bg-dark-900 border border-slate-800 rounded-2xl shadow-xl flex flex-col md:flex-row h-[calc(100vh-10.25rem)] min-h-[480px] max-h-[920px] resize-y overflow-hidden transition-all duration-200">
+      <div id="chatShellCard" class="bg-dark-900 border border-slate-800 rounded-2xl shadow-xl flex flex-col md:flex-row h-[calc(100vh-9.5rem)] min-h-[500px] overflow-hidden transition-all duration-200">
         
         <!-- Collapsible Left Sidebar: Conversation History -->
-        <aside id="chatHistorySidebar" class="w-full md:w-72 lg:w-80 shrink-0 border-b md:border-b-0 md:border-r border-slate-800 bg-dark-950/70 flex flex-col max-h-52 md:max-h-none overflow-hidden transition-all duration-200">
+        <aside id="chatHistorySidebar" class="w-full md:w-72 lg:w-80 shrink-0 border-b md:border-b-0 md:border-r border-slate-800 bg-dark-950/70 flex flex-col max-h-56 md:max-h-none overflow-hidden transition-all duration-200">
           <div class="p-3 border-b border-slate-800 flex items-center justify-between gap-2">
             <div class="flex items-center space-x-2">
               <i data-lucide="history" class="w-3.5 h-3.5 text-teal-400"></i>
@@ -506,6 +506,10 @@
                 onkeydown="window.handleChatInputKeydown(event)"
                 placeholder="Ask a question about your company's documents... (Enter to send, Shift+Enter for new line)"
                 class="flex-1 bg-dark-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-teal-500 transition font-sans resize-none max-h-36 overflow-y-auto custom-scrollbar leading-relaxed"></textarea>
+              <button id="chatStopBtn" type="button" onclick="window.stopChatGeneration()" class="hidden h-10 px-4 rounded-xl bg-rose-600/20 hover:bg-rose-600/35 border border-rose-500/40 text-rose-300 font-bold text-xs transition flex items-center space-x-1.5 shrink-0" title="Stop current query execution">
+                <i data-lucide="square" class="w-3.5 h-3.5 fill-current"></i>
+                <span>Stop</span>
+              </button>
               <button id="chatSendBtn" type="submit" class="h-10 px-4 rounded-xl bg-teal-600 hover:bg-teal-500 disabled:opacity-50 text-white font-bold text-xs transition flex items-center space-x-1.5 shadow-lg shadow-teal-500/20 shrink-0">
                 <span>Send</span>
                 <i data-lucide="send" class="w-3.5 h-3.5"></i>
@@ -607,6 +611,6 @@
   </div>
 
   <!-- Modular Application Script -->
-  <script type="module" src="/static/js/app.js?v=7.0.0"></script>
+  <script type="module" src="/static/js/app.js?v=8.0.0"></script>
 </body>
 </html>

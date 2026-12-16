@@ -118,6 +118,8 @@ window.refreshSuperAdminPanel = () => SuperAdminPanelComponent.render();
 window.refreshChatAssistant = () => ChatAssistantComponent.render();
 window.startNewChatConversation = () => ChatAssistantComponent.startNewConversation();
 window.openChatConversation = (conversationId) => ChatAssistantComponent.loadConversation(conversationId);
+window.deleteChatConversation = (conversationId) => ChatAssistantComponent.deleteConversation(conversationId);
+window.stopChatGeneration = () => ChatAssistantComponent.stopGeneration();
 window.filterChatHistory = () => ChatAssistantComponent.filterHistory();
 window.toggleChatHistorySidebar = () => ChatAssistantComponent.toggleHistorySidebar();
 window.toggleChatExpandMode = () => ChatAssistantComponent.toggleExpandMode();
@@ -138,13 +140,29 @@ window.copyChatMessageText = async (btn) => {
     // ignore clipboard errors
   }
 };
-window.copyCompanyInviteCode = async (code) => {
+window.copyCompanyInviteCode = async (code, btn = null) => {
   if (!code) return;
   try {
     await navigator.clipboard.writeText(code);
+    if (btn) {
+      const prev = btn.innerText;
+      btn.innerText = "Copied!";
+      setTimeout(() => {
+        btn.innerText = prev;
+      }, 1500);
+    }
   } catch (e) {
     // ignore clipboard failures in restricted contexts
   }
+};
+window.filterAdminTable = (inputEl, tbodyId) => {
+  const tbody = document.getElementById(tbodyId);
+  if (!tbody) return;
+  const term = (inputEl?.value || "").trim().toLowerCase();
+  tbody.querySelectorAll("tr").forEach(row => {
+    const text = (row.textContent || "").toLowerCase();
+    row.style.display = !term || text.includes(term) ? "" : "none";
+  });
 };
 window.rotateCompanyInviteCode = async () => {
   try {

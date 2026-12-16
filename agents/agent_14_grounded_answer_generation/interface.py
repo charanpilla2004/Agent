@@ -33,6 +33,9 @@ class Agent14Interface:
         db_session: Optional[Session] = None,
         allow_extractive_fallback: bool = False,
         service: Optional[GroundedGenerationService] = None,
+        conversation_id: Optional[str] = None,
+        conversation_history: Optional[List[dict]] = None,
+        conversation_memory_context: str = "",
     ) -> Agent14GenerateResponse:
         kb_ids: List[str] = []
         if routing_plan is not None and getattr(routing_plan, "execution_plan", None) is not None:
@@ -49,6 +52,9 @@ class Agent14Interface:
             verified_user_id=str(user_id) if user_id else None,
             authorized_kb_ids=kb_ids,
             generation_config=GenerationConfigInput(allow_extractive_fallback=allow_extractive_fallback),
+            conversation_id=conversation_id,
+            conversation_history=conversation_history,
+            conversation_memory_context=conversation_memory_context,
         )
         svc = service or cls.get_service()
         return await svc.generate(
@@ -67,6 +73,9 @@ class Agent14Interface:
         db_session: Optional[Session] = None,
         allow_extractive_fallback: bool = True,
         service: Optional[GroundedGenerationService] = None,
+        conversation_id: Optional[str] = None,
+        conversation_history: Optional[List[dict]] = None,
+        conversation_memory_context: str = "",
     ) -> Agent14GenerateResponse:
         """Safe synchronous bridge supporting invocation from inside or outside an active asyncio loop."""
         coro = cls.generate_from_context_async(
@@ -76,10 +85,18 @@ class Agent14Interface:
             db_session=db_session,
             allow_extractive_fallback=allow_extractive_fallback,
             service=service,
+            conversation_id=conversation_id,
+            conversation_history=conversation_history,
+            conversation_memory_context=conversation_memory_context,
         )
         try:
             asyncio.get_running_loop()
+            from agents.agent_14_grounded_answer_generation.app.config import settings as a14_settings
+            sync_timeout = max(
+                90.0,
+                float(a14_settings.GENERATION_TIMEOUT_SECONDS) * (int(a14_settings.MAX_REGENERATION_ATTEMPTS) + 2) + 15.0,
+            )
             with ThreadPoolExecutor(max_workers=1) as pool:
-                return pool.submit(asyncio.run, coro).result(timeout=30.0)
+                return pool.submit(asyncio.run, coro).result(timeout=sync_timeout)
         except RuntimeError:
             return asyncio.run(coro)

@@ -1,4 +1,5 @@
 """Configuration settings for Agent 06: Query Intent Classification, Routing, Decomposition & RAG-Fusion Planning."""
+import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 from pydantic import Field
@@ -165,9 +166,9 @@ class Agent06Settings(BaseSettings):
     USE_LLM_DECOMPOSITION: bool = True
     USE_LLM_RAG_FUSION: bool = True
     USE_EMBEDDING_DOMAIN_MATCHING: bool = True
-    LLM_TIMEOUT_SECONDS: float = Field(default=8.0, ge=0.5, le=60.0)
+    LLM_TIMEOUT_SECONDS: float = Field(default=25.0, ge=0.5, le=60.0)
     LLM_PROVIDER: str = "gemini"
-    LLM_MODEL: str = "gemini-1.5-flash"
+    LLM_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite-preview")
 
     # External / Registry / Broker Integrations
     METADATA_REGISTRY_URL: Optional[str] = None

@@ -47,14 +47,17 @@ class ClaimExtractor:
             return []
         nlp = _get_spacy_nlp()
         raw_sents: List[str] = []
+        # Split on line breaks first so headings and bullet lists never collapse into a single spaCy sentence
+        lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
         if nlp is not None:
             try:
-                doc = nlp(raw)
-                raw_sents = [s.text.strip() for s in doc.sents if s.text.strip()]
+                for ln in lines:
+                    doc = nlp(ln)
+                    raw_sents.extend(s.text.strip() for s in doc.sents if s.text.strip())
             except Exception:
                 raw_sents = []
         if not raw_sents:
-            raw_sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", raw) if s.strip()]
+            raw_sents = [s.strip() for ln in lines for s in re.split(r"(?<=[.!?])\s+", ln) if s.strip()]
 
         # Re-attach trailing standalone citation-tag fragments ("[CIT-1]", "[CIT-1] [CIT-2]") to the preceding sentence
         merged: List[str] = []
@@ -123,15 +126,26 @@ class ClaimExtractor:
 
         sentences = ClaimExtractor._segment_sentences(generated_answer)
         for sent in sentences:
-            # Skip non-factual abstention / limitation headers
-            if re.match(r"^(?:note:|limitations?:|insufficient\b|no verified\b)", sent.strip(), re.IGNORECASE):
+            # Skip non-factual abstention, limitation headers, missing-scope disclosures & standalone Markdown headings
+            stripped_sent = sent.strip()
+            if re.match(
+                r"^(?:note:|limitations?:|insufficient\b|no verified\b|"
+                r"the uploaded documents do not contain\b|could not be found in the uploaded documents\b|"
+                r"your question could refer to multiple\b|could you clarify which\b|which one would you like\b|"
+                r"#{1,4}\s+[A-Za-z0-9 &/-]{2,55}$|\*\*[A-Za-z0-9 &/-]{2,55}\*\*$)",
+                stripped_sent,
+                re.IGNORECASE,
+            ):
                 continue
             sent_cits = list(dict.fromkeys(_CIT_INLINE_RE.findall(sent)))
             sent_clean = _CIT_INLINE_RE.sub("", sent).strip()
+            sent_clean = re.sub(r"^(?:[-•*]|\d+[.)])\s+", "", sent_clean).strip().strip("*").strip()
+            if len(sent_clean) < 10 or sent_clean.endswith(":"):
+                continue
             sent_key = re.sub(r"\s+", " ", sent_clean.lower())
             if sent_key in seen_norms:
                 continue
-            if any(sent_key in sk or sk in sent_key for sk in seen_norms if len(sk) >= 12):
+            if any(sent_key in sk or sk in sent_key for sk in seen_norms if len(sk) >= 8):
                 continue
 
             sub_parts = ClaimExtractor._split_compound(sent_clean)

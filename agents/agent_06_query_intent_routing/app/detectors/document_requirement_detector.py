@@ -20,6 +20,10 @@ _GENERAL_KNOWLEDGE_RE = re.compile(
     r"^\s*(?:what\s+(?:is|are)|explain\s+(?:what\s+)?|define\s+)\s*(?:artificial\s+intelligence|machine\s+learning|python|rag|kubernetes|http|json|a\s+neural\s+network)(?:\s+is)?[.?\s]*$",
     re.IGNORECASE,
 )
+_FACTUAL_ENTITY_QUERY_RE = re.compile(
+    r"\b(?:where|who|when|which|located|location|address|headquarter(?:s|ed)?|situated|founded|studied|graduated|work(?:s|ed)?|employ(?:er|ed)|education|degree|university|college|school|company)\b",
+    re.IGNORECASE,
+)
 
 
 class DocumentRequirementDetector:
@@ -123,17 +127,29 @@ class DocumentRequirementDetector:
         if self.llm.is_available and intent_res.intent != IntentType.UNKNOWN:
             out = self.llm.generate_json(
                 system_instruction=(
-                    "Determine if the query requires searching internal tenant documents. "
-                    "Return JSON: {\"requires_document_retrieval\": bool, \"reason\": str, \"confidence\": 0.0-1.0}."
+                    "You route queries in an enterprise multi-tenant RAG assistant where users ask about entities, "
+                    "people, organizations, universities, companies, locations, policies, projects, and facts stored in "
+                    "their uploaded tenant documents. Return requires_document_retrieval=true for ANY factual, named-entity, "
+                    "location, date, education, employment, or document query; return false ONLY for pure chitchat or "
+                    "textbook-style abstract definitions. Return JSON: {\"requires_document_retrieval\": bool, \"reason\": str, \"confidence\": 0.0-1.0}."
                 ),
                 prompt=f"Query: {query}",
                 max_output_tokens=140,
             )
             if out and isinstance(out.get("requires_document_retrieval"), bool):
+                req_doc = bool(out["requires_document_retrieval"])
+                conf = min(1.0, max(0.0, float(out.get("confidence", 0.80))))
+                # Guard: never allow LLM veto on substantive factual/entity queries (e.g. "Where is X located?")
+                if not req_doc and (
+                    _FACTUAL_ENTITY_QUERY_RE.search(query)
+                    or intent_res.intent in {IntentType.INFORMATION_RETRIEVAL, IntentType.SUMMARIZATION, IntentType.COMPARISON, IntentType.REPORT_GENERATION}
+                    and conf < 0.92
+                ):
+                    req_doc = True
                 return RetrievalRequirement(
-                    requires_document_retrieval=out["requires_document_retrieval"],
+                    requires_document_retrieval=req_doc,
                     reason=str(out.get("reason") or "LLM semantic retrieval check."),
-                    confidence=min(1.0, max(0.0, float(out.get("confidence", 0.80)))),
+                    confidence=conf if req_doc == out["requires_document_retrieval"] else 0.82,
                     tenant_specific_entities=tenant_entities,
                     method=ClassificationMethod.LLM_SEMANTIC,
                 )

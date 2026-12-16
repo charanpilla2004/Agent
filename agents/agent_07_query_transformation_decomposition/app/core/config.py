@@ -1,4 +1,5 @@
 """Environment-driven settings for Agent 7: Query Transformation and Decomposition Agent."""
+import os
 from typing import Dict, List
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -47,8 +48,8 @@ class Agent7Settings(BaseSettings):
 
     # Reused LLM & Embedding settings
     LLM_PROVIDER: str = "gemini"
-    LLM_MODEL: str = "gemini-1.5-flash"
-    LLM_TIMEOUT_SECONDS: float = Field(default=8.0, ge=0.5, le=60.0)
+    LLM_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite-preview")
+    LLM_TIMEOUT_SECONDS: float = Field(default=25.0, ge=0.5, le=60.0)
     USE_LLM: bool = True
     EMBEDDING_MODEL: str = "BAAI/bge-small-en-v1.5"
     EMBEDDING_DIMENSION: int = 384

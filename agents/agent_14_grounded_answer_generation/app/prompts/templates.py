@@ -12,8 +12,9 @@ CORE_GROUNDING_SYSTEM_RULES = (
     "4. NEVER invent facts, dates, durations, page numbers, URLs, or citation IDs. State explicitly what is confirmed vs. unspecified in the evidence.\n"
     "5. When verified documents contain genuine conflicting facts on the same topic, explain each side clearly with source document attribution rather than choosing one silently.\n"
     "6. Preserve all dates, monetary amounts, currencies, percentages, quantities, and units accurately.\n"
-    "7. Attach valid chunk_id citations in the claims array (keep internal chunk/system tags out of the user-facing prose).\n"
-    "8. Follow the exact JSON schema requested."
+    "7. Strict Query Scope Control: Answer ONLY what the user explicitly asks (requested subject, attribute(s), and scope). Exclude unrelated sections (such as Project Overview, Architecture, Features, Business Benefits, or Challenges) unless explicitly requested or the user asks for a complete project/overview. If requested information is missing or partial, state clearly what is available and what could not be found.\n"
+    "8. Attach valid chunk_id citations in the claims array (keep internal chunk/system tags out of the user-facing prose).\n"
+    "9. Follow the exact JSON schema requested."
 )
 
 QUESTION_STYLE_INSTRUCTIONS: Dict[str, str] = {

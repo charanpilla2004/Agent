@@ -177,7 +177,7 @@ export const ApiClient = {
     return await resp.json();
   },
 
-  async createConversation(title = "Company Knowledge Chat") {
+  async createConversation(title = "Company Knowledge Chat", signal = null) {
     const resp = await fetch(`/api/v1/chat/conversations`, {
       method: "POST",
       headers: {
@@ -185,6 +185,7 @@ export const ApiClient = {
         ...this.getAuthHeaders(),
       },
       body: JSON.stringify({ title }),
+      ...(signal ? { signal } : {}),
     });
     if (!resp.ok) {
       const err = await resp.json().catch(() => ({}));
@@ -193,7 +194,7 @@ export const ApiClient = {
     return await resp.json();
   },
 
-  async validateChatMessage(conversationId, sessionId, message) {
+  async validateChatMessage(conversationId, sessionId, message, signal = null) {
     const resp = await fetch(`/api/v1/chat/messages`, {
       method: "POST",
       headers: {
@@ -205,6 +206,7 @@ export const ApiClient = {
         session_id: sessionId,
         message,
       }),
+      ...(signal ? { signal } : {}),
     });
     const data = await resp.json().catch(() => ({}));
     if (!resp.ok) {
@@ -213,7 +215,7 @@ export const ApiClient = {
     return data;
   },
 
-  async sendChatMessage(message, conversationId = null, sessionId = null) {
+  async sendChatMessage(message, conversationId = null, sessionId = null, signal = null) {
     const resp = await fetch(`/api/v1/chat`, {
       method: "POST",
       headers: {
@@ -225,6 +227,7 @@ export const ApiClient = {
         conversation_id: conversationId,
         session_id: sessionId,
       }),
+      ...(signal ? { signal } : {}),
     });
     const data = await resp.json().catch(() => ({}));
     if (!resp.ok) {
@@ -248,6 +251,18 @@ export const ApiClient = {
     });
     if (!resp.ok) return null;
     return await resp.json();
+  },
+
+  async deleteConversation(conversationId) {
+    const resp = await fetch(`/api/v1/chat/conversations/${encodeURIComponent(conversationId)}`, {
+      method: "DELETE",
+      headers: this.getAuthHeaders(),
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok) {
+      throw new Error(data.error?.message || data.detail || `Delete conversation failed (${resp.status})`);
+    }
+    return data;
   },
 
   async getAdminWorkspace(tenantId = null) {

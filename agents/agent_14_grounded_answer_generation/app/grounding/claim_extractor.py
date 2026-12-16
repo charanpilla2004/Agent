@@ -9,7 +9,10 @@ from agents.agent_14_grounded_answer_generation.app.models.claim_models import (
 
 _INLINE_CIT_RE = re.compile(r"\[([A-Za-z0-9_.:-]+)\]")
 _NON_FACTUAL_BOILERPLATE_RE = re.compile(
-    r"^(?:insufficient|no verified|based on the provided|limitations?:|note:|however, the provided)",
+    r"^(?:insufficient|no verified|based on the provided|limitations?:|note:|however, the provided|"
+    r"the uploaded documents do not contain|could not be found in the uploaded documents|"
+    r"your question could refer to multiple|could you clarify which|which one would you like|"
+    r"#{1,4}\s+[A-Za-z0-9 &/-]{2,55}$|\*\*[A-Za-z0-9 &/-]{2,55}\*\*$)",
     re.IGNORECASE,
 )
 
@@ -50,17 +53,21 @@ class ClaimExtractor:
             )
 
         # Independently extract factual sentences from answer prose so hidden uncited claims can't slip past
-        sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", answer_text or "") if len(s.strip()) >= 12]
+        sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", answer_text or "") if s.strip()]
         seq = len(claims)
         for sent in sents:
             if _NON_FACTUAL_BOILERPLATE_RE.search(sent):
                 continue
             clean_sent = _INLINE_CIT_RE.sub("", sent).strip()
+            clean_sent = re.sub(r"^(?:[-•*]|\d+[.)])\s+", "", clean_sent).strip()
+            clean_sent = clean_sent.strip("*").strip()
+            if len(clean_sent) < 12 or clean_sent.endswith(":"):
+                continue
             norm_k = re.sub(r"\s+", " ", clean_sent.lower())
             if not norm_k or norm_k in seen_texts:
                 continue
-            # Avoid duplicate sentence if already covered by structured claim substring
-            if any(norm_k in st or st in norm_k for st in seen_texts if len(st) > 15):
+            # Avoid duplicate sentence or bullet item already covered by structured claim substring
+            if any(norm_k in st or st in norm_k for st in seen_texts if len(st) >= 8):
                 continue
             seq += 1
             seen_texts.add(norm_k)

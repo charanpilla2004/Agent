@@ -4,7 +4,11 @@ import re
 from typing import List
 
 from agents.agent_15_claim_verification.app.api.schemas.claim import NumericalVerificationDetail
-from agents.agent_15_claim_verification.app.utils.number_utils import ParsedQuantity, extract_quantities
+from agents.agent_15_claim_verification.app.utils.number_utils import (
+    ParsedQuantity,
+    extract_quantities,
+    is_verified_enumeration_count,
+)
 
 _PCT_POINT_RE = re.compile(r"\bpercentage\s+points?\b", re.IGNORECASE)
 _DIR_INC_RE = re.compile(r"\b(?:increas|ris|grow|up\s+by|higher|gained?)\w*\b", re.IGNORECASE)
@@ -98,6 +102,19 @@ class NumericalVerifier:
                                 derived_inputs=[float(a), float(b)],
                                 derived_result=float(target.value),
                             )
+
+        # Check derived enumeration count (e.g. "5 technologies: React.js, Node.js, Express.js, MySQL, and LLM APIs")
+        if len(unmatched) == 1:
+            cnt_val = is_verified_enumeration_count(claim_text, joined_ev, unmatched[0])
+            if cnt_val is not None:
+                return NumericalVerificationDetail(
+                    claim_id=claim_id,
+                    passed=True,
+                    reason=f"Derived item count verified ({cnt_val} grounded items found in evidence).",
+                    extracted_values=[q.raw for q in claim_quants],
+                    derived_operation="count_items",
+                    derived_result=float(cnt_val),
+                )
 
         return NumericalVerificationDetail(
             claim_id=claim_id,

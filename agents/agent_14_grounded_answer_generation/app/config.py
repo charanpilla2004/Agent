@@ -70,7 +70,7 @@ class Agent14Settings:
     DEFAULT_MODEL: str = field(
         default_factory=lambda: os.getenv(
             "AGENT_14_DEFAULT_MODEL",
-            os.getenv("GEMINI_MODEL", os.getenv("DEFAULT_LLM_MODEL", "gemini-1.5-flash")),
+            os.getenv("GEMINI_MODEL", os.getenv("DEFAULT_LLM_MODEL", "gemini-3.1-flash-lite-preview")),
         )
     )
     FALLBACK_PROVIDERS: List[str] = field(
@@ -90,7 +90,7 @@ class Agent14Settings:
         default_factory=lambda: os.getenv("GROQ_API_KEY") or os.getenv("GROK_API_KEY") or os.getenv("XAI_API_KEY") or ""
     )
     GROK_BASE_URL: str = field(default_factory=lambda: os.getenv("GROK_API_BASE_URL", "https://api.groq.com/openai/v1"))
-    GROK_MODEL: str = field(default_factory=lambda: os.getenv("GROK_MODEL", os.getenv("FALLBACK_LLM_MODEL", "qwen/qwen3.8-27b")))
+    GROK_MODEL: str = field(default_factory=lambda: os.getenv("GROK_MODEL", os.getenv("FALLBACK_LLM_MODEL", "openai/gpt-oss-120b")))
     OLLAMA_BASE_URL: str = field(default_factory=lambda: os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"))
 
     # Data Residency & Privacy Governance

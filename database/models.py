@@ -11,6 +11,7 @@ from sqlalchemy import (
     Integer,
     String,
     Text,
+    UniqueConstraint,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, relationship
@@ -315,14 +316,67 @@ class ChatMessageModel(Base):
     conversation_id = Column(String(64), ForeignKey("conversations.id", ondelete="CASCADE"), nullable=False, index=True)
     session_id = Column(String(64), nullable=False, index=True)
     request_id = Column(String(64), nullable=True, index=True)
-    role = Column(String(16), nullable=False)  # 'user' | 'assistant'
+    role = Column(String(16), nullable=False)  # 'user' | 'assistant' | 'system'
     content = Column(Text, nullable=False)
     citations = Column(JSON_TYPE, default=list)
     trace = Column(JSON_TYPE, default=list)
+    message_metadata = Column("metadata", JSON_TYPE, default=dict)
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
 
     __table_args__ = (
         Index("idx_chat_msg_conv", "tenant_id", "user_id", "conversation_id"),
+        Index("idx_chat_msg_conv_created", "tenant_id", "user_id", "conversation_id", "created_at"),
+    )
+
+
+class ConversationSummaryModel(Base):
+    """Rolling factual summaries of older message ranges scoped strictly to (tenant_id, user_id, conversation_id)."""
+    __tablename__ = "conversation_summaries"
+
+    summary_id = Column(String(64), primary_key=True, index=True)
+    conversation_id = Column(String(64), ForeignKey("conversations.id", ondelete="CASCADE"), nullable=False, index=True)
+    tenant_id = Column(String(64), nullable=False, index=True)
+    user_id = Column(String(64), nullable=False, index=True)
+    summary = Column(Text, nullable=False)
+    message_start_id = Column(String(64), nullable=False)
+    message_end_id = Column(String(64), nullable=False)
+    updated_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc),
+        nullable=False,
+    )
+
+    __table_args__ = (
+        Index("idx_conv_sum_scope", "tenant_id", "user_id", "conversation_id"),
+        UniqueConstraint("conversation_id", "message_start_id", "message_end_id", name="uq_conv_sum_range"),
+    )
+
+
+class LangGraphCheckpointModel(Base):
+    """Durable workflow checkpoints keyed by thread_id=conversation_id and scoped to (tenant_id, user_id)."""
+    __tablename__ = "langgraph_checkpoints"
+
+    checkpoint_id = Column(String(64), primary_key=True, index=True)
+    thread_id = Column(String(64), nullable=False, index=True)
+    parent_checkpoint_id = Column(String(64), nullable=True, index=True)
+    tenant_id = Column(String(64), nullable=False, index=True)
+    user_id = Column(String(64), nullable=False, index=True)
+    request_id = Column(String(64), nullable=True, index=True)
+    stage = Column(String(64), nullable=False, default="initialized")
+    status = Column(String(32), nullable=False, default="active", index=True)
+    next_nodes = Column(JSON_TYPE, default=list)
+    state_snapshot = Column(JSON_TYPE, default=dict)
+    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+    updated_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc),
+        onupdate=lambda: datetime.now(timezone.utc),
+        nullable=False,
+    )
+
+    __table_args__ = (
+        Index("idx_lg_ckpt_thread_scope", "tenant_id", "user_id", "thread_id", "created_at"),
     )
 
 

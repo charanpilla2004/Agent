@@ -74,7 +74,7 @@ class Agent07Interface:
                 trace_id=getattr(validated_query, "trace_id", None),
                 user_roles=[getattr(validated_query, "user_role", "user")],
                 conversation_context=ConversationContextInput(
-                    active_topic=domain_str if domain_str != "GENERAL" else None,
+                    active_topic=None,
                     relevant_messages=msgs,
                 ),
                 classification_metadata=ClassificationMetadataInput(

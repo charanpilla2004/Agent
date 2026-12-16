@@ -34,3 +34,31 @@ venv/
 !.env.example
 node_modules/
 .DS_Store
+# Environment variables
+.env
+.env.*
+
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+
+# ChromaDB and generated storage
+storage_data/chroma/
+storage_data/chromadb/
+storage_data/chunks/
+storage_data/enriched/
+storage_data/indexes/
+storage_data/tenants/
+
+# Temporary files
+.DS_Store
+*.log

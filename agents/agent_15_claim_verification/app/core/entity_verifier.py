@@ -15,6 +15,10 @@ _NON_ENTITY_TITLE_WORDS = {
     "His", "Her", "Their", "Its", "There", "Here", "When", "Where", "While",
     "Summary", "Overview", "Details", "Available", "Information", "Completion",
     "Certificate", "Internship", "Project", "Projects", "Built", "Designed", "Implemented",
+    "January", "February", "March", "April", "May", "June", "July", "August", "September",
+    "October", "November", "December", "Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug",
+    "Sep", "Sept", "Oct", "Nov", "Dec", "Monday", "Tuesday", "Wednesday", "Thursday",
+    "Friday", "Saturday", "Sunday",
 }
 _REL_PATTERNS: List[Tuple[str, re.Pattern[str]]] = [
     ("reports_to", re.compile(r"\b([A-Z][A-Za-z0-9_-]+(?:\s+[A-Z][A-Za-z0-9_-]+)?)\s+(?i:reports\s+to)\s+([A-Z][A-Za-z0-9_-]+(?:\s+[A-Z][A-Za-z0-9_-]+)?)")),

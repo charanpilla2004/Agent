@@ -410,6 +410,47 @@ def test_role_panels_no_static_users_and_conversation_history(tmp_path, monkeypa
             )
             assert sa_docs.status_code == 200
             assert any(d["document_id"] == "DOC-ACME-POLICY" for d in sa_docs.json())
+
+            # 8. Conversation deletion & tenant/owner isolation
+            # Cross-tenant user and another user in the same tenant cannot delete Alice's conversation
+            assert (
+                client.delete(
+                    f"/api/v1/chat/conversations/{conv_id}",
+                    headers={"Authorization": f"Bearer {beta_admin_token}"},
+                ).status_code
+                == 403
+            )
+            assert (
+                client.delete(
+                    f"/api/v1/chat/conversations/{conv_id}",
+                    headers={"Authorization": f"Bearer {acme_admin_token}"},
+                ).status_code
+                == 403
+            )
+
+            # Owner Alice can delete her own conversation cleanly
+            del_conv_resp = client.delete(
+                f"/api/v1/chat/conversations/{conv_id}",
+                headers={"Authorization": f"Bearer {alice_token}"},
+            )
+            assert del_conv_resp.status_code == 200
+            assert del_conv_resp.json()["status"] == "deleted"
+            assert del_conv_resp.json()["conversation_id"] == conv_id
+
+            # Deleted conversation no longer appears in Alice's history or message retrieval
+            after_list = client.get(
+                "/api/v1/chat/conversations",
+                headers={"Authorization": f"Bearer {alice_token}"},
+            )
+            assert after_list.status_code == 200
+            assert all(c["conversation_id"] != conv_id for c in after_list.json()["conversations"])
+            assert (
+                client.get(
+                    f"/api/v1/chat/conversations/{conv_id}/messages",
+                    headers={"Authorization": f"Bearer {alice_token}"},
+                ).status_code
+                == 403
+            )
     finally:
         gateway_app.dependency_overrides.clear()
 

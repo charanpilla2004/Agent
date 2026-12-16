@@ -43,7 +43,7 @@ class Agent12Settings:
     # LLM & Cross-Encoder Integration
     USE_LLM_JUDGE: bool = field(default_factory=lambda: _env_bool("AGENT_12_USE_LLM_JUDGE", False))
     USE_LLM_CONTRADICTION: bool = field(default_factory=lambda: _env_bool("AGENT_12_USE_LLM_CONTRADICTION", False))
-    LLM_TIMEOUT_SECONDS: float = field(default_factory=lambda: _env_float("AGENT_12_LLM_TIMEOUT_SECONDS", 6.0))
+    LLM_TIMEOUT_SECONDS: float = field(default_factory=lambda: _env_float("AGENT_12_LLM_TIMEOUT_SECONDS", 25.0))
     REUSE_AGENT_11_SCORES: bool = field(default_factory=lambda: _env_bool("AGENT_12_REUSE_AGENT_11_SCORES", True))
     ENABLE_EMBEDDING_REDUNDANCY: bool = field(default_factory=lambda: _env_bool("AGENT_12_ENABLE_EMBEDDING_REDUNDANCY", True))
 

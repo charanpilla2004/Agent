@@ -49,7 +49,11 @@ class EntailmentChecker:
             return False, 0.0, False, "No supporting evidence found."
 
         c_terms = _content_terms(claim_text)
-        joined = " ".join(e.text for e in evidence_items)
+        ev_body = " ".join(e.text for e in evidence_items)
+        joined = " ".join(
+            f"{e.document_name or ''} {e.section or ''} {e.text}".strip()
+            for e in evidence_items
+        )
         e_terms = _content_terms(joined)
 
         if not c_terms:
@@ -59,7 +63,7 @@ class EntailmentChecker:
 
         # Polarity consistency: claim negation polarity must agree with matched evidence
         c_neg = bool(_NEG_RE.search(_CIT_RE.sub("", claim_text or "")))
-        e_neg = bool(_NEG_RE.search(joined))
+        e_neg = bool(_NEG_RE.search(ev_body))
         if c_neg != e_neg:
             # Exception check: if neither side mentions conditional exception while polarity flipped -> contradiction!
             return False, round(overlap, 4), True, "Negation/polarity mismatch between claim and evidence."

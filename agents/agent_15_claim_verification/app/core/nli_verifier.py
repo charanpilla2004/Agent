@@ -6,7 +6,10 @@ from agents.agent_15_claim_verification.app.api.schemas.request import EvidenceC
 from agents.agent_15_claim_verification.app.config import settings
 from agents.agent_15_claim_verification.app.models.enums import NliLabel
 from agents.agent_15_claim_verification.app.models.verification import EvidenceSpan, NliResult
-from agents.agent_15_claim_verification.app.utils.number_utils import extract_quantities
+from agents.agent_15_claim_verification.app.utils.number_utils import (
+    extract_quantities,
+    is_verified_enumeration_count,
+)
 from agents.agent_15_claim_verification.app.utils.text_utils import tokenize_content
 
 _NEG_RE = re.compile(
@@ -87,6 +90,8 @@ class NliVerifier:
                     for pq in p_quants
                 )
                 if not matched_exact and same_dim_diff_val:
+                    if is_verified_enumeration_count(claim_text, premise, cq) is not None:
+                        continue
                     return NliResult(
                         label=NliLabel.CONTRADICTION,
                         entailment_prob=0.04,

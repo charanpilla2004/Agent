@@ -20,6 +20,11 @@ _COMPARE_PAIR_ASPECTS_RE = re.compile(
     r"^\s*compare\s+(?P<e1>.+?)\s+and\s+(?P<e2>.+?)\s+(?:employee\s+|employees?\s+)?(?P<aspects>.+?)[.?!]*$",
     re.IGNORECASE,
 )
+_PLACEHOLDER_ENTITY_RE = re.compile(
+    r"\b(?:project|entity|system|document|product|company|service|platform)\s+[ABXY12]\b"
+    r"|\b(?:first|second|third|1st|2nd|3rd|other)\s+(?:[a-z]+\s+){0,2}(?:project|entity|system|document|product|company|service|platform)s?\b",
+    re.IGNORECASE,
+)
 
 
 class QuestionDecomposer:
@@ -52,9 +57,13 @@ class QuestionDecomposer:
                 model_ver = self.llm.model_name
                 for sq in out["subquestions"][:cap]:
                     if isinstance(sq, dict) and str(sq.get("query_text") or "").strip():
+                        q_candidate = str(sq["query_text"]).strip()
+                        ph_matches = _PLACEHOLDER_ENTITY_RE.findall(q_candidate)
+                        if any(ph.lower() not in query_text.lower() for ph in ph_matches):
+                            continue
                         items.append(
                             (
-                                str(sq["query_text"]).strip(),
+                                q_candidate,
                                 str(sq.get("expected_answer") or "").strip(),
                             )
                         )
@@ -147,5 +156,17 @@ class QuestionDecomposer:
         qs = [p.strip() for p in re.split(r"[?;]+", query) if len(p.strip()) >= 5]
         if len(qs) >= 2:
             return [(q if q.endswith("?") else f"{q}?", f"Sub-question {i}") for i, q in enumerate(qs[:cap], 1)]
+
+        # Case E: Unnamed comparative retrieval ("Compare the technologies used in two connected projects")
+        if re.search(r"\b(?:compare|comparison|contrast|differences?\s+between)\b", query, re.IGNORECASE):
+            if re.search(r"\b(?:technolog(?:y|ies)|tech(?:nical)?\s*stack|skills?|frameworks?|tools?|languages?)\b", query, re.IGNORECASE):
+                return [
+                    ("What projects, applications, or systems are documented?", "Documented projects or applications"),
+                    ("What technologies, frameworks, databases, APIs, and skills are documented for each project?", "Technologies per project"),
+                ][:cap]
+            return [
+                ("What items, projects, or policies are documented?", "Candidate items or entities"),
+                ("What key attributes, rules, and details apply to each?", "Attributes per item"),
+            ][:cap]
 
         return []

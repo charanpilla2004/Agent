@@ -98,6 +98,8 @@ class Agent14GenerateRequest(BaseModel):
     evidence: List[ContextEvidenceItemInput] = Field(default_factory=list)
     conflicts: List[ContextConflictInput] = Field(default_factory=list)
     sub_questions: List[DecomposedSubQuestionInput] = Field(default_factory=list)
+    conversation_history: List[Dict[str, str]] = Field(default_factory=list)
+    conversation_memory_context: str = ""
     generation_config: GenerationConfigInput = Field(default_factory=GenerationConfigInput)
     context_window_limit: Optional[int] = Field(default=None, ge=256)
     trace_id: Optional[str] = None

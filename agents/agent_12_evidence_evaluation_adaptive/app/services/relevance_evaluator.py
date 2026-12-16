@@ -19,12 +19,13 @@ from agents.agent_12_evidence_evaluation_adaptive.app.services.llm_judge_client 
 )
 
 _STOPWORDS: Set[str] = {
-    "a", "about", "all", "an", "and", "are", "as", "at", "available", "be", "build", "built", "by", "can",
-    "describe", "detail", "details", "did", "do", "does", "document", "documents",
-    "explain", "find", "for", "from", "give", "had", "has", "have", "how", "i", "if", "in", "information", "is", "it", "its",
-    "list", "may", "many", "me", "more", "most", "much", "my", "of", "on", "or", "our", "should", "show", "stand",
-    "summarize", "summary", "tell", "that", "the", "their", "them", "there", "these", "this", "to", "uploaded", "us",
-    "used", "was", "we", "were", "what", "when", "where", "which", "who", "will", "with", "would", "you", "your",
+    "a", "about", "all", "an", "and", "appli", "apply", "are", "as", "associat", "associated", "at", "available", "be", "between", "build", "built", "by", "can",
+    "compare", "comparison", "contrast", "describ", "describe", "described", "detail", "details", "did", "different", "distinct", "do", "does", "document", "documented", "documents", "done",
+    "each", "entiti", "entities", "entity", "explain", "find", "first", "for", "from", "give", "had", "has", "have", "how", "i", "identifi", "identified", "identify", "if", "in", "includ", "include", "included", "including", "information", "is", "it", "item", "items", "its",
+    "list", "listed", "made", "may", "many", "me", "mention", "mentioned", "more", "most", "much", "multipl", "multiple", "my", "named", "number", "of", "on", "or", "other", "our", "particular", "performed",
+    "relat", "related", "relevant", "same", "second", "several", "should", "show", "specif", "specific", "stand",
+    "summarize", "summary", "tell", "that", "the", "their", "them", "there", "these", "third", "this", "those", "to", "total", "two", "uploaded", "us",
+    "used", "variou", "various", "versus", "was", "we", "were", "what", "when", "where", "which", "who", "will", "with", "would", "you", "your",
 }
 
 _SYNONYM_GROUPS: List[Set[str]] = [
@@ -36,7 +37,22 @@ _SYNONYM_GROUPS: List[Set[str]] = [
     {"policy", "guideline", "rule", "regulation", "handbook", "procedure"},
     {"active", "eligible", "entitled", "qualifies", "permitted", "allowed", "allowance", "provided"},
     {"prohibited", "forbidden", "banned", "restricted", "ineligible", "excluded"},
+    {"application", "app", "software", "platform", "project", "projects", "system", "product", "solution"},
+    {"technical", "tech", "techinal", "tecnical", "technology", "technologies", "stack", "tools", "frameworks", "libraries", "skills", "skill"},
+    {"connected", "integrated", "related", "linked", "interconnected", "shared"},
+    {"achievement", "achievements", "achivement", "achivements", "achieved", "achieve", "accomplishment", "accomplishments", "award", "awards", "recognition", "honor", "honors"},
+    {"degree", "bachelor", "bachelors", "master", "masters", "m.s", "b.s", "b.tech", "m.tech", "phd", "ph.d", "diploma", "cgpa", "gpa"},
+    {"college", "collage", "school", "university", "institute", "institution", "academy"},
+    {"cgpa", "gpa", "grade", "grades", "score", "marks", "percentage"},
+    {"complete", "completed", "finish", "finished", "earned", "obtained", "graduated", "graduation"},
+    {"located", "location", "headquartered", "headquarters", "situated", "based", "address", "campus"},
 ]
+
+_TECH_EVIDENCE_TOKENS: Set[str] = {
+    "react", "reactjs", "node", "nodejs", "express", "expressjs", "mysql", "postgres", "postgresql",
+    "mongodb", "python", "fastapi", "django", "flask", "llm", "api", "apis", "docker", "kubernetes",
+    "redis", "chromadb", "qdrant", "typescript", "javascript", "sql", "tailwind", "bootstrap", "git",
+}
 
 _WORD_RE = re.compile(r"[a-z0-9]+(?:[._-][a-z0-9]+)*", re.IGNORECASE)
 _CODE_TOKEN_RE = re.compile(r"\b(?:[A-Z]{2,}-\d+|\d+(?:\.\d+)+)\b")
@@ -118,6 +134,19 @@ def _expand_synonyms(terms: Set[str]) -> Set[str]:
         stemmed_grp = {_stem_token(w) for w in grp} | grp
         if terms & stemmed_grp:
             expanded |= stemmed_grp
+    # Chunk containing concrete tech stack items semantically supports technical/stack/skills/backend queries
+    if len(terms & _TECH_EVIDENCE_TOKENS) >= 2:
+        expanded |= {
+            "tech", "technical", "techinal", "tecnical", "techin",
+            "technology", "technologies", "technolog", "technologie",
+            "stack", "tool", "tools", "framework", "frameworks",
+            "librari", "libraries", "librarie", "skill", "skills",
+            "databas", "database", "databases", "api", "apis",
+        }
+        if terms & {"node", "nodejs", "express", "expressjs", "mysql", "postgres", "postgresql", "mongodb", "python", "fastapi", "django", "flask", "llm", "api", "apis", "redis"}:
+            expanded.add("backend")
+        if terms & {"react", "reactjs", "tailwind", "bootstrap", "javascript", "typescript"}:
+            expanded.add("frontend")
     return expanded
 
 
@@ -265,8 +294,22 @@ class RelevanceEvaluator:
             c_lower = chunk.normalized_text.lower()
 
             # Lexical + exact code overlap (matched per query term with safe stem & typo support)
+            # Only enrich with document_name/section_title when body text already matches >= 1 query term
             if q_terms:
                 direct_cov, syn_cov = _lexical_match_scores(q_terms, c_terms, c_expanded)
+                if direct_cov > 0 or syn_cov > 0:
+                    meta_blob = " ".join(
+                        str(chunk.section_metadata.get(k) or "")
+                        for k in ("document_name", "section_title", "section_path")
+                    )
+                    if meta_blob.strip():
+                        # Split filenames/paths on separators (_, ., -, /) so 'Charan_Pilla.pdf' exposes 'charan'
+                        meta_norm = re.sub(r"[._/\\-]+", " ", meta_blob)
+                        m_terms = _tokenize_terms(meta_norm)
+                        if m_terms:
+                            c_terms_with_meta = c_terms | m_terms
+                            c_exp_with_meta = _expand_synonyms(c_terms_with_meta)
+                            direct_cov, syn_cov = _lexical_match_scores(q_terms, c_terms_with_meta, c_exp_with_meta)
                 lex_score = min(1.0, 0.55 * direct_cov + 0.45 * syn_cov)
             else:
                 lex_score = 0.0
@@ -305,9 +348,19 @@ class RelevanceEvaluator:
             method_parts: List[str] = ["lexical"]
 
             if ce_cal is not None and not is_rrf_fallback:
-                score_accum += 0.65 * ce_cal
-                weights_sum += 0.65
-                method_parts.append("agent11_cross_encoder_reuse")
+                # Avoid uncalibrated negative cross-encoder logits (e.g. MS-MARCO on terse resume bullets/pipes)
+                # acting as a 65% veto when strong lexical/entity overlap OR dense+lexical signals independently agree.
+                if ce_cal < 0.15 and (
+                    lex_score >= 0.70
+                    or (sem_score is not None and sem_score >= 0.55 and lex_score >= 0.45)
+                ):
+                    score_accum += 0.12 * ce_cal
+                    weights_sum += 0.12
+                    method_parts.append("agent11_cross_encoder_low_cal")
+                else:
+                    score_accum += 0.65 * ce_cal
+                    weights_sum += 0.65
+                    method_parts.append("agent11_cross_encoder_reuse")
             if sem_score is not None:
                 sem_pos = max(0.0, min(1.0, (sem_score + 1.0) / 2.0 if sem_score < 0 else sem_score))
                 score_accum += 0.30 * sem_pos
@@ -370,7 +423,17 @@ class RelevanceEvaluator:
                 band = RelevanceBand.UNCERTAIN
 
             sup_comps, unsup_comps = self._component_support(
-                chunk_text=chunk.normalized_text,
+                chunk_text=(
+                    chunk.normalized_text
+                    + " "
+                    + re.sub(
+                        r"[._/\\-]+",
+                        " ",
+                        " ".join(str(chunk.section_metadata.get(k) or "") for k in ("document_name", "section_title")),
+                    )
+                )
+                if lex_score > 0
+                else chunk.normalized_text,
                 components=comps,
             )
 
@@ -408,8 +471,15 @@ class RelevanceEvaluator:
             )
 
         top_scores = sorted((r.calibrated_score for r in results), reverse=True)[:5]
-        agg_score = round(sum(top_scores) / len(top_scores), 4) if top_scores else 0.0
         max_score = round(top_scores[0], 4) if top_scores else 0.0
+        usable_scores = sorted(
+            (r.calibrated_score for r in results if r.relevance_band in (RelevanceBand.HIGH, RelevanceBand.MEDIUM)),
+            reverse=True,
+        )[:5]
+        if usable_scores:
+            agg_score = round(0.45 * max_score + 0.55 * (sum(usable_scores) / len(usable_scores)), 4)
+        else:
+            agg_score = round(sum(top_scores) / len(top_scores), 4) if top_scores else 0.0
 
         return RelevanceEvaluationSummary(
             aggregate_relevance_score=agg_score,

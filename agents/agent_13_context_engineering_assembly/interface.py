@@ -42,8 +42,14 @@ class Agent13Interface:
             req_id = str(getattr(validated_query, "request_id"))
             user_id = getattr(validated_query, "user_id", None)
             trace_id = getattr(validated_query, "trace_id", None)
+            resolved_tp_q = (
+                getattr(transformation_plan, "resolved_query", None)
+                if transformation_plan is not None
+                else None
+            )
             orig_query = str(
-                getattr(validated_query, "normalized_query", None)
+                resolved_tp_q
+                or getattr(validated_query, "normalized_query", None)
                 or getattr(validated_query, "original_query", "")
             )
 

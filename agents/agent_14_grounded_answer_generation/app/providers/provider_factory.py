@@ -11,10 +11,10 @@ from agents.agent_14_grounded_answer_generation.app.providers.ollama_provider im
 from agents.agent_14_grounded_answer_generation.app.providers.openai_provider import OpenAIProvider
 
 DEFAULT_MODELS_BY_PROVIDER: Dict[str, str] = {
-    "gemini": settings.DEFAULT_MODEL or "gemini-1.5-flash",
+    "gemini": settings.DEFAULT_MODEL or "gemini-3.1-flash-lite-preview",
     "openai": "gpt-4o-mini",
     "anthropic": "claude-3-5-sonnet-latest",
-    "groq": settings.GROK_MODEL or "qwen/qwen3.8-27b",
+    "groq": settings.GROK_MODEL or "openai/gpt-oss-120b",
     "grok": settings.GROK_MODEL or "grok-2-latest",
     "ollama": "llama3.1:8b",
 }

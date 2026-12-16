@@ -43,11 +43,16 @@ class FollowUpResolver:
                 active_topic=active_topic,
             )
 
-        # Collect only recent user turns (never treat assistant outputs as verified facts)
+        # Collect recent user AND assistant turns for accurate coreference resolution
         recent_user_turns = [
             m.content.strip()
             for m in context.relevant_messages
             if m.role.lower() == "user" and m.content.strip()
+        ]
+        recent_turns_dicts = [
+            {"role": m.role.lower(), "content": m.content.strip()}
+            for m in context.relevant_messages
+            if m.content.strip()
         ]
         last_user_q = recent_user_turns[-1] if recent_user_turns else None
 
@@ -95,14 +100,16 @@ class FollowUpResolver:
                     clarification_question=llm_out.get("clarification_question"),
                 )
 
-        # Deterministic coreference substitution
+        # Deterministic coreference substitution (reusing user + assistant subject phrases)
+        from backend.memory.query_rewriter import _extract_subject_phrases
+
+        _, singular_topic, plural_subject = _extract_subject_phrases(recent_turns_dicts, [], active_topic)
         anchor = last_user_q or f"the company's {active_topic}"
         refs: Dict[str, str] = {}
         what_about_m = _WHAT_ABOUT_SUBJ_RE.match(original_query)
         if what_about_m and last_user_q:
             new_subj = what_about_m.group(1).strip()
             refs["target_subject"] = new_subj
-            resolved = f"Regarding {new_subj}, in context of '{last_user_q}'"
             if active_topic and active_topic.lower() not in last_user_q.lower():
                 resolved = f"Regarding {new_subj} under {active_topic}: {last_user_q}"
             else:
@@ -114,9 +121,16 @@ class FollowUpResolver:
                 active_topic=active_topic,
             )
 
-        subject_phrase = active_topic or re.sub(r"^\s*(?:what|how)\s+(?:is|are|about)\s+", "", anchor, flags=re.IGNORECASE).strip(" ?.")
+        subject_phrase = singular_topic or active_topic or re.sub(r"^\s*(?:what|how)\s+(?:is|are|about)\s+", "", anchor, flags=re.IGNORECASE).strip(" ?.")
+        plural_phrase = plural_subject or subject_phrase
         resolved_q = original_query
-        for pron in ("its", "it", "they", "them", "their", "same policy", "previous one", "that", "this"):
+        for pron in ("they", "them", "their"):
+            pat = re.compile(rf"\b{re.escape(pron)}\b", re.IGNORECASE)
+            if pat.search(resolved_q):
+                replacement = f"{plural_phrase}'s" if pron == "their" else plural_phrase
+                refs[pron] = replacement
+                resolved_q = pat.sub(replacement, resolved_q, count=1)
+        for pron in ("its", "it", "same policy", "previous one", "that", "this"):
             pat = re.compile(rf"\b{re.escape(pron)}\b", re.IGNORECASE)
             if pat.search(resolved_q):
                 replacement = f"{subject_phrase}'s" if pron == "its" else subject_phrase

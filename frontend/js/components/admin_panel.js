@@ -50,7 +50,7 @@ export const AdminPanelComponent = {
                   <span class="text-[9px] uppercase font-mono text-slate-500 block">Company Invite Code</span>
                   <span id="adminInviteCodeText" class="text-xs font-mono font-bold text-teal-300">${escapeHtml(ws.invite_code || "N/A")}</span>
                 </div>
-                <button onclick="window.copyCompanyInviteCode('${escapeHtml(ws.invite_code || "")}')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-200 transition">Copy</button>
+                <button type="button" onclick="window.copyCompanyInviteCode('${escapeHtml(ws.invite_code || "")}', this)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-200 transition">Copy</button>
                 <button onclick="window.rotateCompanyInviteCode()" class="px-2 py-1 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/30 text-[10px] font-bold text-indigo-300 transition">Rotate</button>
               </div>
 
@@ -103,9 +103,13 @@ export const AdminPanelComponent = {
             </div>
 
             <div class="lg:col-span-8 bg-dark-900 border border-slate-800 rounded-2xl p-5">
-              <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800 mb-3">
                 <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">Connected Company Users (${ws.users.length})</h4>
-                <button onclick="window.refreshAdminPanel()" class="text-xs text-teal-400 hover:text-teal-300 font-semibold">Refresh</button>
+                <div class="flex items-center space-x-2">
+                  <input type="text" oninput="window.filterAdminTable(this, 'adminUsersTbody')" placeholder="Filter users..."
+                    class="bg-dark-950 border border-slate-800 rounded-lg px-2.5 py-1 text-[11px] text-slate-200 placeholder-slate-500 focus:outline-none focus:border-teal-500 transition w-40" />
+                  <button onclick="window.refreshAdminPanel()" class="text-xs text-teal-400 hover:text-teal-300 font-semibold px-2 py-1 rounded-lg hover:bg-teal-500/10 transition">Refresh</button>
+                </div>
               </div>
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs text-slate-300">
@@ -118,16 +122,16 @@ export const AdminPanelComponent = {
                       <th class="py-2 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody class="divide-y divide-slate-800/60">
+                  <tbody id="adminUsersTbody" class="divide-y divide-slate-800/60">
                     ${ws.users.map(u => `
-                      <tr>
+                      <tr class="hover:bg-dark-850/60 transition">
                         <td class="py-2.5 pr-3 font-semibold text-white">${escapeHtml(u.full_name || u.username)} <span class="text-[10px] text-slate-500 font-mono">(@${escapeHtml(u.username)})</span></td>
                         <td class="py-2.5 pr-3 text-slate-400">${escapeHtml(u.email)}</td>
                         <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold ${u.role === 'admin' ? 'bg-indigo-500/20 text-indigo-300' : 'bg-emerald-500/15 text-emerald-300'}">${escapeHtml(u.role.toUpperCase())}</span></td>
                         <td class="py-2.5 pr-3">${u.is_active ? '<span class="text-emerald-400 font-bold">Active</span>' : '<span class="text-rose-400 font-bold">Disabled</span>'}</td>
                         <td class="py-2.5 text-right">
                           ${u.id !== user.id ? `
-                            <button onclick="window.toggleCompanyUser('${u.id}', ${!u.is_active})" class="px-2.5 py-1 rounded-lg bg-dark-950 border border-slate-700 hover:border-teal-500 text-[10px] font-bold text-slate-300">
+                            <button onclick="window.toggleCompanyUser('${u.id}', ${!u.is_active})" class="px-2.5 py-1 rounded-lg bg-dark-950 border border-slate-700 hover:border-teal-500 hover:bg-slate-800 text-[10px] font-bold text-slate-300 transition">
                               ${u.is_active ? 'Disable' : 'Enable'}
                             </button>
                           ` : '<span class="text-[10px] text-slate-500 font-mono">You</span>'}
@@ -142,12 +146,16 @@ export const AdminPanelComponent = {
 
           <!-- Uploaded Company Documents (View & Open directly from Admin Panel) -->
           <div class="bg-dark-900 border border-slate-800 rounded-2xl p-5 space-y-3">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
               <div>
                 <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">Uploaded Company Documents (${(companyDocs || []).length})</h4>
                 <p class="text-[11px] text-slate-400 mt-0.5">Open original files, read extracted content, or inspect manifests for <code>${escapeHtml(ws.tenant_id)}</code>.</p>
               </div>
-              <button onclick="window.switchTab('documents')" class="text-xs text-teal-400 hover:text-teal-300 font-semibold">Full Catalog →</button>
+              <div class="flex items-center space-x-2">
+                <input type="text" oninput="window.filterAdminTable(this, 'adminDocsTbody')" placeholder="Filter documents..."
+                  class="bg-dark-950 border border-slate-800 rounded-lg px-2.5 py-1 text-[11px] text-slate-200 placeholder-slate-500 focus:outline-none focus:border-teal-500 transition w-44" />
+                <button onclick="window.switchTab('documents')" class="text-xs text-teal-400 hover:text-teal-300 font-semibold whitespace-nowrap">Full Catalog →</button>
+              </div>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs text-slate-300">
@@ -160,13 +168,13 @@ export const AdminPanelComponent = {
                     <th class="py-2 text-right">View / Open</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-800/60">
+                <tbody id="adminDocsTbody" class="divide-y divide-slate-800/60">
                   ${(companyDocs && companyDocs.length) ? companyDocs.map(doc => {
                     const docId = doc.document_id || doc.id || "";
                     const safeName = escapeHtml(doc.file_name || "document");
                     const isDone = (doc.status || "").toLowerCase() === "completed";
                     return `
-                      <tr>
+                      <tr class="hover:bg-dark-850/60 transition">
                         <td class="py-2.5 pr-3 font-semibold text-white truncate max-w-[260px]" title="${safeName}">${safeName}</td>
                         <td class="py-2.5 pr-3 font-mono text-[11px] text-slate-400">${escapeHtml(doc.mime_type || "-")}</td>
                         <td class="py-2.5 pr-3 font-mono text-[11px] text-slate-400">${doc.file_size_bytes != null ? (doc.file_size_bytes / 1024).toFixed(1) + ' KB' : '-'}</td>

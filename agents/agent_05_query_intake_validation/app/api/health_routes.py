@@ -39,15 +39,18 @@ async def readiness():
         checks["database"] = f"error: {type(exc).__name__}"
 
     if settings.REDIS_URL:
+        backend = RedisSlidingWindowBackend(
+            redis_url=settings.REDIS_URL,
+            timeout_seconds=settings.REDIS_SOCKET_TIMEOUT_SECONDS,
+            ssl_ca_certs=settings.REDIS_SSL_CA_CERTS,
+        )
         try:
-            backend = RedisSlidingWindowBackend(
-                redis_url=settings.REDIS_URL,
-                timeout_seconds=settings.REDIS_SOCKET_TIMEOUT_SECONDS,
-            )
             ok = await backend.ping()
             checks["redis"] = "ok" if ok else "unreachable"
         except Exception as exc:
             checks["redis"] = f"error: {type(exc).__name__}"
+        finally:
+            await backend.close()
     else:
         checks["redis"] = "not_configured_local_fallback"
 

@@ -27,6 +27,7 @@ from agents.agent_04_indexing_embedding.app.api.routes.indexing_routes import (
     router as indexing_router,
 )
 from agents.agent_05_query_intake_validation.app.api.chat_routes import (
+    conversations_router as agent05_conversations_router,
     router as agent05_chat_router,
 )
 from agents.agent_05_query_intake_validation.app.api.health_routes import (
@@ -93,6 +94,7 @@ from backend.config import settings
 from backend.monitoring.logger import logger
 from backend.monitoring.tracing import set_correlation_id
 from database.connection import async_engine, sync_engine
+from database.migrations import ensure_memory_schema
 from database.models import Base
 from database.repositories.user_repository import UserRepository
 from shared.common.errors import RAGException
@@ -117,7 +119,7 @@ async def lifespan(app: FastAPI):
 
     # Initialize relational database schemas and default tenant accounts
     try:
-        Base.metadata.create_all(bind=sync_engine)
+        ensure_memory_schema(sync_engine)
         logger.info("Relational database schemas initialized successfully.")
         from sqlalchemy.orm import Session
         with Session(sync_engine) as session:
@@ -202,6 +204,7 @@ app.include_router(enrichment_router, prefix="/api/v1")
 app.include_router(chunking_router, prefix="/api/v1")
 app.include_router(indexing_router, prefix="/api/v1")
 app.include_router(agent05_chat_router, prefix="/api/v1")
+app.include_router(agent05_conversations_router, prefix="/api/v1")
 app.include_router(agent05_health_router, prefix="/api/v1")
 app.include_router(agent06_router, prefix="/api/v1")
 app.include_router(agent07_router, prefix="/api/v1")

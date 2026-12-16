@@ -8,6 +8,7 @@ whenever Gemini fails, exceeds quota, or is unavailable.
 import os
 import json
 import logging
+import time
 from pathlib import Path
 from typing import Any, Optional
 from backend.monitoring.tracing import trace_agent
@@ -27,6 +28,24 @@ GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
 XAI_API_URL = "https://api.x.ai/v1/chat/completions"
 
+# Process-wide cooldown map so quota-exhausted / 429 models are skipped immediately across agents
+_MODEL_COOLDOWN_UNTIL: dict[str, float] = {}
+
+
+def _is_model_cooled_down(key: str) -> bool:
+    return time.monotonic() < _MODEL_COOLDOWN_UNTIL.get(key, 0.0)
+
+
+def _mark_model_cooldown(key: str, status_code: int, body: str) -> None:
+    low = (body or "").lower()
+    if status_code == 404 or "per day" in low or "rpd" in low or "exceeded your current quota" in low:
+        ttl = 900.0  # 15 minutes for daily quota exhaustion or missing model
+    elif status_code in (429, 503):
+        ttl = 60.0   # 60s for per-minute burst or temporary demand spike
+    else:
+        return
+    _MODEL_COOLDOWN_UNTIL[key] = time.monotonic() + ttl
+
 
 class GeminiClient:
     """Production client with Google Gemini as primary and Grok/Groq as automatic fallback."""
@@ -34,7 +53,7 @@ class GeminiClient:
     def __init__(
         self,
         api_key: Optional[str] = None,
-        default_model: str = "gemini-1.5-flash",
+        default_model: str = "gemini-3.1-flash-lite-preview",
         timeout_seconds: float = 30.0,
     ):
         # Primary: Google Gemini
@@ -52,9 +71,9 @@ class GeminiClient:
             os.getenv("GROK_API_KEY")
             or os.getenv("GROQ_API_KEY")
             or os.getenv("XAI_API_KEY")
-            or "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"
+            or ""
         )
-        self.fallback_model = os.getenv("FALLBACK_LLM_MODEL") or "qwen/qwen3.8-27b"
+        self.fallback_model = os.getenv("FALLBACK_LLM_MODEL") or os.getenv("GROK_MODEL") or "openai/gpt-oss-120b"
         self.last_provider_used: Optional[str] = None
 
     @property
@@ -80,12 +99,19 @@ class GeminiClient:
         temperature: float = 0.2,
         max_output_tokens: int = 2048,
     ) -> Optional[str]:
-        """Direct call to Google Gemini REST endpoint."""
+        """Direct call to Google Gemini REST endpoint with model fallback and cooldowns."""
         import requests
 
-        target_model = model or self.default_model
-        url = f"{GEMINI_API_URL.format(model=target_model)}?key={self.api_key}"
-
+        candidates = list(
+            dict.fromkeys(
+                [
+                    model or self.default_model,
+                    "gemini-3.1-flash-lite-preview",
+                    "gemini-3-flash-preview",
+                    "gemma-4-26b-a4b-it",
+                ]
+            )
+        )
         payload: dict[str, Any] = {
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {
@@ -93,24 +119,32 @@ class GeminiClient:
                 "maxOutputTokens": max_output_tokens,
             },
         }
-
         if system_instruction:
             payload["systemInstruction"] = {"parts": [{"text": system_instruction}]}
 
-        response = requests.post(url, json=payload, timeout=self.timeout)
-        if response.status_code != 200:
-            raise RuntimeError(f"Gemini HTTP {response.status_code}: {response.text[:250]}")
+        last_err: Optional[str] = None
+        for target_model in candidates:
+            cd_key = f"gemini:{target_model}"
+            if _is_model_cooled_down(cd_key):
+                continue
+            url = f"{GEMINI_API_URL.format(model=target_model)}?key={self.api_key}"
+            response = requests.post(url, json=payload, timeout=self.timeout)
+            if response.status_code != 200:
+                _mark_model_cooldown(cd_key, response.status_code, response.text)
+                last_err = f"Gemini HTTP {response.status_code} ({target_model}): {response.text[:200]}"
+                continue
 
-        data = response.json()
-        candidates = data.get("candidates", [])
-        if candidates:
-            parts = candidates[0].get("content", {}).get("parts", [])
-            if parts:
-                text = parts[0].get("text", "").strip()
-                if text:
-                    return text
+            data = response.json()
+            cands = data.get("candidates", [])
+            if cands:
+                parts = cands[0].get("content", {}).get("parts", [])
+                if parts:
+                    text = parts[0].get("text", "").strip()
+                    if text:
+                        return text
+            last_err = f"Gemini returned empty candidate content ({target_model})"
 
-        raise RuntimeError("Gemini returned empty candidate content")
+        raise RuntimeError(last_err or "All Gemini models currently in rate-limit cooldown")
 
     def _call_fallback(
         self,
@@ -133,17 +167,27 @@ class GeminiClient:
             messages.append({"role": "system", "content": system_instruction})
         messages.append({"role": "user", "content": prompt})
 
-        # Automatic endpoint & model selection based on key shape
+        # Deduplicated fallback chain avoiding repeated calls to exhausted models
         if key.startswith("gsk_"):
-            # GroqCloud fast inference
             endpoint = GROQ_API_URL
-            candidate_models = [self.fallback_model, "qwen/qwen3.8-27b", "openai/gpt-oss-120b", "openai/gpt-oss-20b"]
+            candidate_models = list(
+                dict.fromkeys(
+                    [
+                        self.fallback_model,
+                        "openai/gpt-oss-120b",
+                        "openai/gpt-oss-20b",
+                        "qwen/qwen3.8-27b",
+                    ]
+                )
+            )
         else:
-            # xAI Grok endpoint
             endpoint = XAI_API_URL
             candidate_models = ["grok-2-latest", "grok-beta", "grok-2"]
 
         for model in candidate_models:
+            cd_key = f"groq:{model}"
+            if _is_model_cooled_down(cd_key):
+                continue
             payload = {
                 "model": model,
                 "messages": messages,
@@ -161,6 +205,7 @@ class GeminiClient:
                             logger.info("Successfully generated response using fallback provider (model: %s)", model)
                             return content
                 else:
+                    _mark_model_cooldown(cd_key, response.status_code, response.text)
                     logger.warning("Fallback model %s returned status %s: %s", model, response.status_code, response.text[:200])
             except Exception as e:
                 logger.warning("Fallback model %s failed: %s", model, e)

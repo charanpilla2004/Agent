@@ -3,6 +3,9 @@ import json
 import re
 from typing import Any, Dict, List, Optional
 
+from agents.agent_14_grounded_answer_generation.app.generation.query_scope_controller import (
+    QueryScopeController,
+)
 from agents.agent_14_grounded_answer_generation.app.models.request_models import (
     Agent14GenerateRequest,
     ContextEvidenceItemInput,
@@ -249,6 +252,13 @@ class StructuredOutputParser:
         evidence: List[ContextEvidenceItemInput],
     ) -> Dict[str, Any]:
         """Deterministic question-aware grounded synthesizer used ONLY when remote LLM providers are unavailable."""
+        scoped_result = QueryScopeController.build_scoped_fallback(
+            request=request,
+            evidence=evidence,
+        )
+        if scoped_result and isinstance(scoped_result.get("answer"), str):
+            return scoped_result
+
         q_raw = (request.original_query or "").strip()
         q_low = q_raw.lower()
         q_style = classify_question_style(q_raw)

@@ -16,7 +16,11 @@ class RequestContextMiddleware(BaseHTTPMiddleware):
     """Assigns request_id/trace_id early and enforces HTTP request payload byte caps."""
 
     async def dispatch(self, request: Request, call_next):
-        is_agent5_chat = request.url.path.startswith("/api/v1/chat/messages") or request.url.path.startswith("/api/v1/chat/conversations")
+        is_agent5_chat = (
+            request.url.path.startswith("/api/v1/chat/messages")
+            or request.url.path.startswith("/api/v1/chat/conversations")
+            or request.url.path.startswith("/api/v1/conversations")
+        )
         req_id = request.headers.get("X-Request-ID") or RequestIdService.generate_request_id()
         trace_id, _, traceparent = build_trace_context(request.headers.get("traceparent"))
         corr_id = request.headers.get("X-Correlation-ID") or req_id

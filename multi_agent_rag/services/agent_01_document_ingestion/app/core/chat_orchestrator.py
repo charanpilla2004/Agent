@@ -40,10 +40,27 @@ class ChatOrchestrator:
         rerank_plan: Any | None = None,
         evaluation_plan: Any | None = None,
         context_plan: Any | None = None,
+        conversation_id: str | None = None,
+        conversation_history: list[dict[str, str]] | None = None,
+        conversation_memory_context: str = "",
+        memory_metrics: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Runs multi-agent orchestration driven by Agent 06 ExecutionPlan when provided."""
         start_time = time.perf_counter()
         orchestration_trace: list[dict[str, Any]] = []
+        if memory_metrics:
+            orchestration_trace.append({
+                "step": 0,
+                "agent_id": "conversation_memory_manager",
+                "agent_name": "Persistent Conversation Memory (PostgreSQL + ChromaDB + LangGraph)",
+                "action": (
+                    f"Loaded {memory_metrics.get('recent_messages_retrieved', 0)} recent turn(s), "
+                    f"{memory_metrics.get('semantic_memories_retrieved', 0)} semantic memory hit(s)"
+                    + (" and rewrote follow-up query" if memory_metrics.get("was_rewritten") else "")
+                ),
+                "duration_ms": float(memory_metrics.get("prepare_total_latency_ms", 0.0)),
+                "details": dict(memory_metrics),
+            })
 
         # -------------------------------------------------------------
         # STEP 1: Agent 06 - Intent Classification, Routing & Planning
@@ -167,6 +184,20 @@ class ChatOrchestrator:
                     "status": getattr(transformation_plan, "status", "COMPLETED"),
                 },
             })
+            if getattr(transformation_plan, "status", None) == "NEEDS_CLARIFICATION":
+                fu = getattr(transformation_plan, "followup_resolution", None)
+                clar_msg = (
+                    getattr(fu, "clarification_question", None)
+                    or "Could you clarify which project, policy, or subject your question refers to?"
+                )
+                return {
+                    "query": message,
+                    "response": clar_msg,
+                    "sources": [],
+                    "orchestration_trace": orchestration_trace,
+                    "latency_ms": round((time.perf_counter() - start_time) * 1000, 2),
+                    "suggested_followups": [],
+                }
 
         # -------------------------------------------------------------
         # STEP 2: Agent 08 Dense Retrieval + RRF Fusion (Agents 09-10)
@@ -585,6 +616,27 @@ class ChatOrchestrator:
             })
 
             if e_decision in {"ABSTAIN", "ESCALATE", "REJECT_UNAUTHORIZED"} and not locals().get("legacy_elements_used", False):
+                # Allow answering explicit conversational-recall queries strictly from authorized prior turns
+                if (conversation_history or conversation_memory_context) and re.search(
+                    r"\b(?:what\s+did\s+(?:i|we)\s+(?:ask|discuss|talk\s+about)|previous\s+(?:question|answer|topic)|earlier\s+(?:question|turn|message)|summarize\s+(?:our|this)\s+conversation)\b",
+                    message or "",
+                    re.IGNORECASE,
+                ):
+                    user_qs = [m.get("content", "") for m in (conversation_history or []) if (m.get("role") or "").lower() == "user" and m.get("content")]
+                    hist_summary = (
+                        f"From your prior conversation history (not a company policy document), you previously asked: "
+                        + "; ".join(f'"{q[:140]}"' for q in user_qs[-4:])
+                        if user_qs
+                        else f"From your prior conversation memory:\n{conversation_memory_context[:600]}"
+                    )
+                    return {
+                        "query": message,
+                        "response": hist_summary,
+                        "sources": [],
+                        "orchestration_trace": orchestration_trace,
+                        "latency_ms": round((time.perf_counter() - start_time) * 1000, 2),
+                        "suggested_followups": [],
+                    }
                 safe_msg = (
                     getattr(e_abst, "user_safe_message", None)
                     or "Insufficient verified company evidence was found to answer reliably."
@@ -721,6 +773,9 @@ class ChatOrchestrator:
                     context_package=context_plan,
                     routing_plan=execution_plan,
                     allow_extractive_fallback=True,
+                    conversation_id=conversation_id,
+                    conversation_history=conversation_history,
+                    conversation_memory_context=conversation_memory_context,
                 )
                 doc_lookup = {d["document_id"]: d for d in source_docs}
                 elem_lookup = {str(e.get("chunk_id") or e.get("element_id")): e for e in retrieved_elements}
@@ -806,7 +861,11 @@ class ChatOrchestrator:
                     } and a15_report.verified_answer:
                         final_answer = a15_report.verified_answer
                     elif a15_report.overall_status == OverallVerificationStatus.INSUFFICIENT_EVIDENCE:
-                        final_answer = "Insufficient verified company evidence was found to answer this question reliably."
+                        gen_stat_str = str(getattr(getattr(gen_resp, "status", None), "value", getattr(gen_resp, "status", "")))
+                        if gen_stat_str == "INSUFFICIENT_EVIDENCE" and (gen_resp.answer or "").strip():
+                            final_answer = gen_resp.answer
+                        else:
+                            final_answer = "Insufficient verified company evidence was found to answer this question reliably."
                     elif a15_report.verified_answer:
                         final_answer = a15_report.verified_answer
 
@@ -846,8 +905,8 @@ class ChatOrchestrator:
                     "latency_ms": round((time.perf_counter() - start_time) * 1000, 2),
                     "suggested_followups": [],
                 }
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("Agent 14/15 grounded path failed, falling back to response_synthesis: %s", exc, exc_info=True)
 
         synthesis_result = self._synthesize_response(
             query=message,
@@ -973,8 +1032,8 @@ class ChatOrchestrator:
                                 "relevance_score": round(combined_score, 2),
                             },
                         ))
-            except Exception:
-                pass
+            except Exception as exc:
+                logger.warning("Legacy ChromaDB scan failed in _retrieve_relevant_elements: %s", exc)
 
             # 2. Search parsed Document Elements for keyword relevance (type boost ONLY when keywords match)
             elem_stmt = select(ElementModel).where(ElementModel.document_id.in_(doc_ids))

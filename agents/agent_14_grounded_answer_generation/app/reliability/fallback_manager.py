@@ -34,6 +34,11 @@ class FallbackManager:
         candidates = [primary] + [
             p for p in settings.FALLBACK_PROVIDERS if p != primary
         ]
+        if cfg.allowed_providers:
+            for ap in cfg.allowed_providers:
+                ap_norm = ap.strip().lower()
+                if ap_norm and ap_norm not in candidates:
+                    candidates.append(ap_norm)
 
         chain: List[tuple[str, str]] = []
         for pname in candidates:

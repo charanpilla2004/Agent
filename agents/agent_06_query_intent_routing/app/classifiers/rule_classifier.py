@@ -58,7 +58,15 @@ ACTION_API_RE = re.compile(
     re.IGNORECASE,
 )
 DOC_KEYWORDS_RE = re.compile(
-    r"\b(policy|policies|handbook|guideline|guidelines|sop|contract|agreement|document|documents|pdf|report|clause|leave|pto|vacation|sick|holidays?|entitlement|maternity|paternity|bereavement|probation|notice\s+period|overtime|reimbursement|allowance|weeks?|days\s+per\s+year|security\s+policy|compliance|onboarding|retention|recruitment|benefits|nda|manual)\b",
+    r"\b(policy|policies|handbook|guideline|guidelines|sop|contract|agreement|document|documents|pdf|report|clause|"
+    r"leave|pto|vacation|sick|holidays?|entitlement|maternity|paternity|bereavement|probation|notice\s+period|"
+    r"overtime|reimbursement|allowance|weeks?|days\s+per\s+year|security\s+policy|compliance|onboarding|"
+    r"retention|recruitment|benefits|nda|manual|"
+    r"skills?|technolog(?:y|ies)|tech(?:nical|inal)?\s*stack|projects?|features?|architecture|applications?|"
+    r"platforms?|achievements?|certifications?|internships?|backend|frontend|frameworks?|libraries|tools?|modules?|components?|systems?|"
+    r"located|location|address|headquarter(?:s|ed)?|hq|campus|branch|office|city|state|country|"
+    r"university|college|school|institute|institution|academy|education|bachelors?|masters?|degree|cgpa|gpa|percentage|"
+    r"matriculation|intermediate|studied|graduated|graduation|company|organization|employer|role|designation|experience|resume|cv|profile)\b",
     re.IGNORECASE,
 )
 TENANT_POSSESSIVE_RE = re.compile(

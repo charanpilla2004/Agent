@@ -1,4 +1,5 @@
 """Section 10: Metadata-Driven Transformation Strategy Router."""
+import re
 from typing import List
 
 from agents.agent_07_query_transformation_decomposition.app.core.constants import (
@@ -60,16 +61,23 @@ class TransformationStrategyRouter:
             reason="Normalizes phrasing while preserving entities and constraints." if need_rewrite else "Disabled or unnecessary.",
         )
 
-        # Query expansion (useful when lexical/hybrid mode is active or domain terminology exists)
+        # Query expansion (useful when lexical/hybrid mode is active, domain terminology exists, or counting/listing/comparison)
+        is_agg_or_list = bool(
+            re.search(
+                r"\b(?:how\s+many|count(?:\s+of)?|list\s+all|all\s+(?:the\s+)?(?:technologies|skills|features|projects|tools)|compare|comparison)\b",
+                request.original_query,
+                re.IGNORECASE,
+            )
+        )
         need_expand = bool(
             cfg.enable_expansion
             and prefs.mode in {"Hybrid", "Sparse", "Lexical"}
-            and bool(analysis.keywords.domain_terms or analysis.keywords.acronyms)
+            and (bool(analysis.keywords.domain_terms or analysis.keywords.acronyms) or is_agg_or_list)
         )
         ex_dec = TechniqueRoutingDecision(
             technique="expansion",
             state=TechniqueState.ENABLED if need_expand else TechniqueState.SKIPPED,
-            reason="Domain/acronym terminology present for lexical recall." if need_expand else "No domain synonyms needed.",
+            reason="Domain terminology or aggregation/comparison recall required." if need_expand else "No domain synonyms needed.",
         )
 
         # Question decomposition: strictly respect metadata flag UNLESS runtime detected unflagged complex comparison

@@ -51,6 +51,33 @@ MODEL_SPECS: Dict[str, ModelContextSpec] = {
         preferred_ordering="relevance_desc",
         tokenizer_family="bpe_approx",
     ),
+    "openai/gpt-oss-120b": ModelContextSpec(
+        model_name="openai/gpt-oss-120b",
+        provider="groq",
+        context_window=32768,
+        default_output_reserve=2048,
+        safety_margin=512,
+        preferred_ordering="relevance_desc",
+        tokenizer_family="bpe_approx",
+    ),
+    "openai/gpt-oss-20b": ModelContextSpec(
+        model_name="openai/gpt-oss-20b",
+        provider="groq",
+        context_window=32768,
+        default_output_reserve=2048,
+        safety_margin=512,
+        preferred_ordering="relevance_desc",
+        tokenizer_family="bpe_approx",
+    ),
+    "gemini-3.1-flash-lite-preview": ModelContextSpec(
+        model_name="gemini-3.1-flash-lite-preview",
+        provider="google_gemini",
+        context_window=32768,
+        default_output_reserve=2048,
+        safety_margin=512,
+        preferred_ordering="lost_in_the_middle",
+        tokenizer_family="sentencepiece_approx",
+    ),
 }
 
 

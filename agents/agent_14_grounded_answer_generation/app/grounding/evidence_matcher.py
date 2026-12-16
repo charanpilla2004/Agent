@@ -42,7 +42,7 @@ class EvidenceMatcher:
             return []
         scored: List[tuple[float, ContextEvidenceItemInput]] = []
         for ev in evidence_by_id.values():
-            e_terms = _terms(ev.text)
+            e_terms = _terms(f"{ev.document_name or ''} {ev.section or ''} {ev.text}")
             ov = len(c_terms & e_terms) / max(1, len(c_terms))
             if ov >= 0.35:
                 scored.append((ov, ev))

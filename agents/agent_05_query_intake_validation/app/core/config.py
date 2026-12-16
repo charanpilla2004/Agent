@@ -32,6 +32,7 @@ class Agent05Settings(BaseSettings):
     DATABASE_URL: str = "sqlite:///./storage_data/ingestion.db"
     REDIS_URL: Optional[str] = None
     REDIS_SOCKET_TIMEOUT_SECONDS: float = 1.5
+    REDIS_SSL_CA_CERTS: Optional[str] = None
 
     # Payload & Query Length Validation
     MAX_PAYLOAD_BYTES: int = Field(default=65536, ge=256)

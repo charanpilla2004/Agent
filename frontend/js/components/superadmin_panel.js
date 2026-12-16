@@ -72,7 +72,11 @@ export const SuperAdminPanelComponent = {
 
           <!-- All Business Tenants Table -->
           <div class="bg-dark-900 border border-slate-800 rounded-2xl p-5 space-y-3">
-            <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">All Business Tenants (${overview.tenants.length})</h4>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-800">
+              <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">All Business Tenants (${overview.tenants.length})</h4>
+              <input type="text" oninput="window.filterAdminTable(this, 'superAdminTenantsTbody')" placeholder="Search tenants..."
+                class="bg-dark-950 border border-slate-800 rounded-lg px-2.5 py-1 text-[11px] text-slate-200 placeholder-slate-500 focus:outline-none focus:border-teal-500 transition w-48" />
+            </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs text-slate-300">
                 <thead class="text-[10px] font-mono uppercase text-slate-500 border-b border-slate-800">
@@ -87,9 +91,9 @@ export const SuperAdminPanelComponent = {
                     <th class="py-2 text-right">Inspect</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-800/60">
+                <tbody id="superAdminTenantsTbody" class="divide-y divide-slate-800/60">
                   ${overview.tenants.length ? overview.tenants.map(t => `
-                    <tr>
+                    <tr class="hover:bg-dark-850/60 transition">
                       <td class="py-2.5 pr-3 font-bold text-white">${escapeHtml(t.company_name)}</td>
                       <td class="py-2.5 pr-3 font-mono text-teal-400">${escapeHtml(t.tenant_id)}</td>
                       <td class="py-2.5 pr-3 font-mono text-slate-400">${escapeHtml(t.invite_code || "-")}</td>
@@ -97,11 +101,14 @@ export const SuperAdminPanelComponent = {
                       <td class="py-2.5 pr-3">${t.documents_count}</td>
                       <td class="py-2.5 pr-3">${t.active_vectors}</td>
                       <td class="py-2.5 pr-3">${t.conversations_count}</td>
-                      <td class="py-2.5 text-right space-x-1.5">
-                        <button onclick="window.superAdminInspectTenant('${escapeHtml(t.tenant_id)}', 'documents')" class="px-2.5 py-1 rounded-lg bg-teal-600/20 hover:bg-teal-600/30 border border-teal-500/30 text-teal-300 text-[10px] font-bold">
+                      <td class="py-2.5 text-right whitespace-nowrap space-x-1.5">
+                        <button onclick="window.superAdminInspectTenant('${escapeHtml(t.tenant_id)}', 'admin')" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold transition">
+                          Admin →
+                        </button>
+                        <button onclick="window.superAdminInspectTenant('${escapeHtml(t.tenant_id)}', 'documents')" class="px-2.5 py-1 rounded-lg bg-teal-600/20 hover:bg-teal-600/30 border border-teal-500/30 text-teal-300 text-[10px] font-bold transition">
                           Docs →
                         </button>
-                        <button onclick="window.superAdminInspectTenant('${escapeHtml(t.tenant_id)}', 'ingestion')" class="px-2.5 py-1 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/30 text-indigo-300 text-[10px] font-bold">
+                        <button onclick="window.superAdminInspectTenant('${escapeHtml(t.tenant_id)}', 'ingestion')" class="px-2.5 py-1 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/30 text-indigo-300 text-[10px] font-bold transition">
                           Pipeline →
                         </button>
                       </td>
@@ -114,7 +121,11 @@ export const SuperAdminPanelComponent = {
 
           <!-- All Platform Users -->
           <div class="bg-dark-900 border border-slate-800 rounded-2xl p-5 space-y-3">
-            <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">All Platform Users (${overview.users.length})</h4>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-800">
+              <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">All Platform Users (${overview.users.length})</h4>
+              <input type="text" oninput="window.filterAdminTable(this, 'superAdminUsersTbody')" placeholder="Search users or tenants..."
+                class="bg-dark-950 border border-slate-800 rounded-lg px-2.5 py-1 text-[11px] text-slate-200 placeholder-slate-500 focus:outline-none focus:border-teal-500 transition w-48" />
+            </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left text-xs text-slate-300">
                 <thead class="text-[10px] font-mono uppercase text-slate-500 border-b border-slate-800">
@@ -126,9 +137,9 @@ export const SuperAdminPanelComponent = {
                     <th class="py-2">Status</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-800/60">
+                <tbody id="superAdminUsersTbody" class="divide-y divide-slate-800/60">
                   ${overview.users.map(u => `
-                    <tr>
+                    <tr class="hover:bg-dark-850/60 transition">
                       <td class="py-2 pr-3 font-semibold text-white">${escapeHtml(u.username)}</td>
                       <td class="py-2 pr-3 text-slate-400">${escapeHtml(u.email)}</td>
                       <td class="py-2 pr-3 font-mono text-teal-400">${escapeHtml(u.tenant_id)}</td>

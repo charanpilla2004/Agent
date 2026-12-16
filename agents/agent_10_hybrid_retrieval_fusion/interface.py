@@ -43,7 +43,12 @@ class Agent10Interface:
         trace_id = getattr(validated_query, "trace_id", None)
         user_id = str(getattr(validated_query, "user_id", "") or "")
         conv_id = str(getattr(validated_query, "conversation_id", "") or "")
-        orig_q = str(getattr(validated_query, "normalized_query", None) or getattr(validated_query, "original_query", ""))
+        resolved_q = (
+            getattr(transformation_plan, "resolved_query", None)
+            if transformation_plan is not None
+            else None
+        )
+        orig_q = str(resolved_q or getattr(validated_query, "normalized_query", None) or getattr(validated_query, "original_query", ""))
 
         raw_roles = getattr(validated_query, "user_roles", None)
         if not raw_roles:
@@ -65,6 +70,9 @@ class Agent10Interface:
             if rfp is not None:
                 rrf_k = int(getattr(rfp, "rrf_k", rrf_k) or rrf_k)
                 top_n = int(getattr(rfp, "final_top_k", top_n) or top_n)
+
+        # Keep a generous fusion candidate pool (>= 25) so Agent 11 Cross-Encoder reranks both dense & exact BM25 hits
+        top_n = max(int(top_n or 10), 25)
 
         # Build query variant provenance map from Agent 07 transformation_plan
         variants: List[QueryVariantInfo] = []

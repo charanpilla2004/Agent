@@ -14,6 +14,10 @@ from agents.agent_14_grounded_answer_generation.app.exceptions import Agent14Aut
 from agents.agent_14_grounded_answer_generation.app.generation.decomposed_query_generator import (
     DecomposedQueryGenerator,
 )
+from agents.agent_14_grounded_answer_generation.app.generation.query_scope_controller import (
+    QueryScopeAnalyzer,
+    QueryScopeController,
+)
 from agents.agent_14_grounded_answer_generation.app.generation.structured_output_generator import (
     StructuredOutputParser,
 )
@@ -196,6 +200,27 @@ class Agent14WorkflowOrchestrator:
         elif req.generation_config.allow_extractive_fallback and clean_ev:
             parsed = StructuredOutputParser.build_extractive_fallback(request=req, evidence=clean_ev)
 
+        if parsed is not None:
+            scope_spec = QueryScopeAnalyzer.analyze(
+                req.original_query,
+                sub_questions=[sq.question_text for sq in (req.sub_questions or []) if sq.question_text],
+            )
+            ambig_q = QueryScopeController.detect_unresolved_ambiguity(scope_spec, clean_ev)
+            if ambig_q:
+                parsed = {
+                    "answer": ambig_q,
+                    "status": "INSUFFICIENT_EVIDENCE",
+                    "claims": [],
+                    "sub_question_answers": [],
+                    "limitations": ["Query subject is ambiguous across multiple candidates or missing prior context."],
+                }
+            elif prov_resp is not None:
+                parsed = QueryScopeController.enforce_llm_scope(
+                    parsed_obj=parsed,
+                    spec=scope_spec,
+                    evidence=clean_ev,
+                )
+
         if parsed is None:
             return {
                 "parsed_payload": None,
@@ -321,8 +346,15 @@ class Agent14WorkflowOrchestrator:
             limitations.extend(val_sum.safety_violations)
         elif not supported_claims:
             final_status = GenerationStatus.INSUFFICIENT_EVIDENCE
-            final_answer = "Insufficient verified supporting evidence for the generated claims; abstaining to avoid ungrounded statements."
-            limitations.extend(val_sum.unsupported_claims + val_sum.numerical_mismatches)
+            if (
+                str(parsed.get("status") or "").upper() == "INSUFFICIENT_EVIDENCE"
+                and not val_sum.numerical_mismatches
+                and (state.get("answer_text") or "").strip()
+            ):
+                final_answer = state["answer_text"]
+            else:
+                final_answer = "Insufficient verified supporting evidence for the generated claims; abstaining to avoid ungrounded statements."
+                limitations.extend(val_sum.unsupported_claims + val_sum.numerical_mismatches)
         elif any(c.resolution_status == "UNRESOLVED" for c in req.conflicts):
             final_status = GenerationStatus.CONFLICTED
             final_answer = state["answer_text"]
@@ -330,6 +362,7 @@ class Agent14WorkflowOrchestrator:
             len(supported_claims) < len(claims)
             or bool(state.get("missing_subquestions"))
             or req.evidence_status.upper() == "PARTIAL_GENERATION"
+            or str(parsed.get("status") or "").upper() == "PARTIALLY_ANSWERED"
             or not val_sum.consistency_passed
         ):
             final_status = GenerationStatus.PARTIALLY_ANSWERED
@@ -431,7 +464,15 @@ class Agent14WorkflowOrchestrator:
             prov_resp = state.get("provider_response")
 
             # Only attempt repair when a live provider returned bad JSON or grounding issues
-            needs_repair = prov_resp is not None and (
+            honest_insufficient = (
+                isinstance(parsed, dict)
+                and str(parsed.get("status") or "").upper() == "INSUFFICIENT_EVIDENCE"
+                and not state.get("verified_claims")
+                and v_sum is not None
+                and not v_sum.unsupported_claims
+                and not v_sum.numerical_mismatches
+            )
+            needs_repair = prov_resp is not None and not honest_insufficient and (
                 parsed is None
                 or (v_sum is not None and (not v_sum.grounding_passed or not v_sum.citations_passed))
             )

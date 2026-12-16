@@ -87,8 +87,14 @@ class Agent12Interface:
         user_id = getattr(validated_query, "user_id", None)
         conv_id = getattr(validated_query, "conversation_id", None)
         trace_id = getattr(validated_query, "trace_id", None)
+        resolved_tp_q = (
+            getattr(transformation_plan, "resolved_query", None)
+            if transformation_plan is not None
+            else None
+        )
         orig_query = str(
-            getattr(validated_query, "normalized_query", None)
+            resolved_tp_q
+            or getattr(validated_query, "normalized_query", None)
             or getattr(validated_query, "original_query", "")
         )
 
@@ -176,7 +182,7 @@ class Agent12Interface:
                         page_number=smeta.get("page_number"),
                         section_metadata={
                             "section_title": smeta.get("section_title"),
-                            "section_path": smeta.get("section_path"),
+                            "section_path": smeta.get("section_path") or smeta.get("section_title"),
                             "document_name": smeta.get("document_name"),
                         },
                         source_metadata=smeta,
@@ -417,7 +423,7 @@ class Agent12Interface:
                 transformation_plan=curr_t,
             )
             curr_12 = cls.evaluate_from_upstream(
-                validated_query=validated_query,
+                validated_query=retry_vq,
                 routing_plan=routing_plan,
                 transformation_plan=curr_t,
                 fusion_response=curr_10,

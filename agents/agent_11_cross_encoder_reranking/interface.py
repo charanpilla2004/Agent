@@ -38,8 +38,14 @@ class Agent11Interface:
         tenant_id = str(getattr(validated_query, "tenant_id"))
         req_id = str(getattr(validated_query, "request_id"))
         trace_id = getattr(validated_query, "trace_id", None)
+        resolved_q = (
+            getattr(transformation_plan, "resolved_query", None)
+            if transformation_plan is not None
+            else None
+        )
         orig_query = str(
-            getattr(validated_query, "original_query", None)
+            resolved_q
+            or getattr(validated_query, "original_query", None)
             or getattr(validated_query, "normalized_query", "")
         )
 
@@ -95,6 +101,13 @@ class Agent11Interface:
                 )
             )
 
+        eff_top_n = top_n
+        if eff_top_n is None:
+            is_agg_q = any(
+                kw in orig_query.lower()
+                for kw in ("how many", "count ", "list all", "all technologies", "all skills", "compare", "comparison")
+            )
+            eff_top_n = max(settings.DEFAULT_TOP_N, 12 if is_agg_q else 10)
         req = RerankRequest(
             request_id=req_id,
             tenant_id=tenant_id,
@@ -108,7 +121,7 @@ class Agent11Interface:
             config=RerankConfigInput(
                 enabled=enabled,
                 model_id=model_id or settings.DEFAULT_MODEL_ID,
-                top_n=top_n or max(settings.DEFAULT_TOP_N, 10),
+                top_n=eff_top_n,
             ),
         )
         svc = service or cls.get_service()

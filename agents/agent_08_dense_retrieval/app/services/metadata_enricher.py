@@ -1,4 +1,5 @@
 """Source & Provenance Metadata Enricher for Retrieved Dense Candidates."""
+import json
 from typing import Any, Dict, List
 from sqlalchemy.orm import Session
 
@@ -69,6 +70,14 @@ class MetadataEnricher:
             if chunk_type in {"table", "code", "section", "summary"}:
                 rep_value = chunk_type
 
+            custom_sec = None
+            raw_custom = meta.get("__json_custom_metadata")
+            if isinstance(raw_custom, str) and raw_custom.strip():
+                try:
+                    custom_sec = (json.loads(raw_custom) or {}).get("section_path")
+                except Exception:
+                    custom_sec = None
+
             source = SourceMetadataSchema(
                 document_id=doc_id,
                 document_name=doc_name,
@@ -76,7 +85,7 @@ class MetadataEnricher:
                 version_status="active",
                 knowledge_base_id=kb_id,
                 page_number=int(meta.get("page_number") or 1),
-                section_title=meta.get("section") or meta.get("section_path"),
+                section_title=meta.get("section") or meta.get("section_path") or custom_sec,
                 domain=domain,
                 subdomain=subdomain,
                 classification=classification,

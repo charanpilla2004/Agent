@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
@@ -61,7 +62,7 @@ class ClaimVerificationService:
     def __init__(self, nli_verifier: Optional[NliVerifier] = None) -> None:
         self.nli_verifier = nli_verifier or NliVerifier(
             model_name=settings.NLI_MODEL_NAME,
-            enable_hf_model=settings.AUTO_DOWNLOAD_MODELS,
+            enable_hf_model=settings.ENABLE_NLI_VERIFICATION,
         )
         self.cache = TenantScopedCache(max_items=512)
         self._idempotency_store: Dict[str, Tuple[str, Agent15VerificationReport]] = {}
@@ -486,10 +487,19 @@ class ClaimVerificationService:
                 claim_text=claim.claim_text,
                 evidence_texts=evidence_texts,
             )
+            entity_evidence_texts = list(evidence_texts) + [
+                re.sub(
+                    r"[._/\\-]+",
+                    " ",
+                    f"{(ch.metadata or {}).get('document_name', '')} {getattr(ch, 'section_path', '') or ''}",
+                ).strip()
+                for ch in aligned_chunks
+                if (ch.metadata or {}).get("document_name") or getattr(ch, "section_path", None)
+            ]
             entity_check = EntityVerifier.verify(
                 claim_id=claim.claim_id,
                 claim_text=claim.claim_text,
-                evidence_texts=evidence_texts,
+                evidence_texts=entity_evidence_texts,
             )
             omitted_exceptions = (
                 ExceptionOmissionDetector.detect(

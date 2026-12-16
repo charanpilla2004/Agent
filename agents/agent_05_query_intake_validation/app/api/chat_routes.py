@@ -1,7 +1,7 @@
 """Agent 05 Chat Intake and Conversation API routes (thin transport layer)."""
 from datetime import datetime, timezone
 from typing import Optional
-from fastapi import APIRouter, Depends, Header, Request, Response, status
+from fastapi import APIRouter, Body, Depends, Header, Request, Response, status
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
@@ -43,8 +43,10 @@ from agents.agent_05_query_intake_validation.app.services.rate_limit_service imp
 from agents.agent_05_query_intake_validation.app.services.request_id_service import (
     RequestIdService,
 )
+from backend.memory.memory_service import ConversationMemoryManager, get_memory_manager
 
 router = APIRouter(prefix="/chat", tags=["Agent 05: Query Intake & Validation"])
+conversations_router = APIRouter(prefix="/conversations", tags=["Conversations & Memory"])
 
 # Shared stateless/configured singletons replaceable via FastAPI dependency overrides in tests
 _default_rate_limiter = RateLimitService()
@@ -133,9 +135,14 @@ async def submit_chat_message(
     status_code=status.HTTP_201_CREATED,
     summary="Create Owned Conversation & Session",
 )
+@conversations_router.post(
+    "",
+    status_code=status.HTTP_201_CREATED,
+    summary="Create Owned Conversation & Session",
+)
 async def create_conversation_and_session(
-    payload: CreateConversationRequest,
     request: Request,
+    payload: CreateConversationRequest = Body(default_factory=CreateConversationRequest),
     identity: AuthenticatedIdentity = Depends(require_authenticated_identity),
     db: Session = Depends(get_sync_db),
 ):
@@ -177,6 +184,10 @@ async def create_conversation_and_session(
     "/conversations",
     summary="List Caller's Active Conversations",
 )
+@conversations_router.get(
+    "",
+    summary="List Caller's Active Conversations",
+)
 async def list_conversations(
     identity: AuthenticatedIdentity = Depends(require_authenticated_identity),
     db: Session = Depends(get_sync_db),
@@ -193,14 +204,57 @@ async def list_conversations(
                 "title": c.title,
                 "status": c.status,
                 "created_at": c.created_at.isoformat() if c.created_at else None,
+                "updated_at": c.updated_at.isoformat() if c.updated_at else None,
             }
             for c in convs
         ],
     }
 
 
+@router.delete(
+    "/conversations/{conversation_id}",
+    summary="Delete Caller's Conversation",
+)
+@conversations_router.delete(
+    "/{conversation_id}",
+    summary="Delete Caller's Conversation",
+)
+async def delete_conversation(
+    conversation_id: str,
+    identity: AuthenticatedIdentity = Depends(require_authenticated_identity),
+    db: Session = Depends(get_sync_db),
+    memory_manager: ConversationMemoryManager = Depends(get_memory_manager),
+):
+    """Deletes an owned conversation, DB messages/checkpoints, and ChromaDB semantic memories."""
+    repo = ConversationRepository(db)
+    conv = repo.get_conversation_for_tenant(
+        conversation_id=conversation_id, tenant_id=identity.tenant_id
+    )
+    if not conv or str(conv.user_id) != identity.user_id:
+        raise Agent05Error(
+            code="CONVERSATION_ACCESS_DENIED",
+            message="Conversation not found or access denied.",
+            http_status=status.HTTP_403_FORBIDDEN,
+        )
+    memory_manager.delete_conversation(
+        db=db,
+        tenant_id=identity.tenant_id,
+        user_id=identity.user_id,
+        conversation_id=conversation_id,
+    )
+    return {
+        "status": "deleted",
+        "conversation_id": conversation_id,
+        "tenant_id": identity.tenant_id,
+    }
+
+
 @router.get(
     "/conversations/{conversation_id}/messages",
+    summary="Get Conversation Turn History",
+)
+@conversations_router.get(
+    "/{conversation_id}/messages",
     summary="Get Conversation Turn History",
 )
 async def get_conversation_history(

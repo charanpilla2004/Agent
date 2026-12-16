@@ -2,10 +2,16 @@
 from datetime import datetime, timedelta, timezone
 from typing import Any, Optional
 import uuid
-from sqlalchemy import and_, select
+from sqlalchemy import and_, delete, select
 from sqlalchemy.orm import Session
 
-from database.models import ChatMessageModel, ConversationModel, UserSessionModel
+from database.models import (
+    ChatMessageModel,
+    ConversationModel,
+    ConversationSummaryModel,
+    LangGraphCheckpointModel,
+    UserSessionModel,
+)
 
 
 class ConversationRepository:
@@ -66,6 +72,168 @@ class ConversationRepository:
         )
         return list(self.session.scalars(stmt).all())
 
+    def get_recent_messages(
+        self,
+        tenant_id: str,
+        user_id: str,
+        conversation_id: str,
+        limit: int = 10,
+    ) -> list[ChatMessageModel]:
+        """Returns up to `limit` most recent messages in chronological order without scanning entire history."""
+        if limit <= 0:
+            return []
+        stmt = (
+            select(ChatMessageModel)
+            .where(
+                and_(
+                    ChatMessageModel.tenant_id == tenant_id,
+                    ChatMessageModel.user_id == user_id,
+                    ChatMessageModel.conversation_id == conversation_id,
+                )
+            )
+            .order_by(ChatMessageModel.id.desc())
+            .limit(int(limit))
+        )
+        rows = list(self.session.scalars(stmt).all())
+        rows.reverse()
+        return rows
+
+    def get_message_count(
+        self, tenant_id: str, user_id: str, conversation_id: str
+    ) -> int:
+        from sqlalchemy import func
+
+        stmt = select(func.count()).select_from(ChatMessageModel).where(
+            and_(
+                ChatMessageModel.tenant_id == tenant_id,
+                ChatMessageModel.user_id == user_id,
+                ChatMessageModel.conversation_id == conversation_id,
+            )
+        )
+        return int(self.session.scalar(stmt) or 0)
+
+    def get_messages_by_ids(
+        self,
+        *,
+        tenant_id: str,
+        user_id: str,
+        message_ids: list[str],
+        conversation_id: Optional[str] = None,
+    ) -> list[ChatMessageModel]:
+        """Fetches original messages from PostgreSQL strictly scoped to tenant_id and user_id."""
+        clean_ids = [mid for mid in message_ids if mid]
+        if not clean_ids:
+            return []
+        conditions = [
+            ChatMessageModel.tenant_id == tenant_id,
+            ChatMessageModel.user_id == user_id,
+            ChatMessageModel.message_id.in_(clean_ids),
+        ]
+        if conversation_id:
+            conditions.append(ChatMessageModel.conversation_id == conversation_id)
+        stmt = select(ChatMessageModel).where(and_(*conditions)).order_by(ChatMessageModel.id.asc())
+        return list(self.session.scalars(stmt).all())
+
+    def get_turn_pairs_for_messages(
+        self,
+        *,
+        tenant_id: str,
+        user_id: str,
+        seed_messages: list[ChatMessageModel],
+    ) -> list[tuple[ChatMessageModel, Optional[ChatMessageModel]]]:
+        """Pairs retrieved user messages with their matching assistant responses from PostgreSQL."""
+        pairs: list[tuple[ChatMessageModel, Optional[ChatMessageModel]]] = []
+        for msg in seed_messages:
+            reply: Optional[ChatMessageModel] = None
+            if msg.role == "user":
+                if msg.request_id:
+                    reply = self.session.scalars(
+                        select(ChatMessageModel).where(
+                            and_(
+                                ChatMessageModel.tenant_id == tenant_id,
+                                ChatMessageModel.user_id == user_id,
+                                ChatMessageModel.conversation_id == msg.conversation_id,
+                                ChatMessageModel.request_id == msg.request_id,
+                                ChatMessageModel.role == "assistant",
+                            )
+                        )
+                    ).first()
+                if reply is None:
+                    reply = self.session.scalars(
+                        select(ChatMessageModel)
+                        .where(
+                            and_(
+                                ChatMessageModel.tenant_id == tenant_id,
+                                ChatMessageModel.user_id == user_id,
+                                ChatMessageModel.conversation_id == msg.conversation_id,
+                                ChatMessageModel.id > msg.id,
+                                ChatMessageModel.role == "assistant",
+                            )
+                        )
+                        .order_by(ChatMessageModel.id.asc())
+                        .limit(1)
+                    ).first()
+            pairs.append((msg, reply))
+        return pairs
+
+    def get_latest_summary(
+        self, tenant_id: str, user_id: str, conversation_id: str
+    ) -> Optional[ConversationSummaryModel]:
+        stmt = (
+            select(ConversationSummaryModel)
+            .where(
+                and_(
+                    ConversationSummaryModel.tenant_id == tenant_id,
+                    ConversationSummaryModel.user_id == user_id,
+                    ConversationSummaryModel.conversation_id == conversation_id,
+                )
+            )
+            .order_by(ConversationSummaryModel.updated_at.desc())
+            .limit(1)
+        )
+        return self.session.scalars(stmt).first()
+
+    def save_summary(
+        self,
+        *,
+        tenant_id: str,
+        user_id: str,
+        conversation_id: str,
+        summary_text: str,
+        message_start_id: str,
+        message_end_id: str,
+        summary_id: Optional[str] = None,
+    ) -> ConversationSummaryModel:
+        existing = self.session.scalars(
+            select(ConversationSummaryModel).where(
+                and_(
+                    ConversationSummaryModel.tenant_id == tenant_id,
+                    ConversationSummaryModel.user_id == user_id,
+                    ConversationSummaryModel.conversation_id == conversation_id,
+                    ConversationSummaryModel.message_start_id == message_start_id,
+                    ConversationSummaryModel.message_end_id == message_end_id,
+                )
+            )
+        ).first()
+        if existing:
+            return existing
+
+        now = datetime.now(timezone.utc)
+        rec = ConversationSummaryModel(
+            summary_id=summary_id or f"SUM-{uuid.uuid4().hex[:16].upper()}",
+            conversation_id=conversation_id,
+            tenant_id=tenant_id,
+            user_id=user_id,
+            summary=summary_text,
+            message_start_id=message_start_id,
+            message_end_id=message_end_id,
+            updated_at=now,
+        )
+        self.session.add(rec)
+        self.session.commit()
+        self.session.refresh(rec)
+        return rec
+
     def add_chat_message(
         self,
         *,
@@ -78,8 +246,25 @@ class ConversationRepository:
         request_id: Optional[str] = None,
         citations: Optional[list[dict[str, Any]]] = None,
         trace: Optional[list[dict[str, Any]]] = None,
+        message_metadata: Optional[dict[str, Any]] = None,
     ) -> ChatMessageModel:
-        """Appends a user or assistant turn to persisted conversation history."""
+        """Idempotently appends a user/assistant/system turn and updates conversation timestamp."""
+        if request_id:
+            existing = self.session.scalars(
+                select(ChatMessageModel).where(
+                    and_(
+                        ChatMessageModel.tenant_id == tenant_id,
+                        ChatMessageModel.user_id == user_id,
+                        ChatMessageModel.conversation_id == conversation_id,
+                        ChatMessageModel.request_id == request_id,
+                        ChatMessageModel.role == role,
+                    )
+                )
+            ).first()
+            if existing:
+                return existing
+
+        now = datetime.now(timezone.utc)
         msg = ChatMessageModel(
             message_id=f"msg_{uuid.uuid4().hex[:16]}",
             tenant_id=tenant_id,
@@ -91,9 +276,13 @@ class ConversationRepository:
             content=content,
             citations=citations or [],
             trace=trace or [],
-            created_at=datetime.now(timezone.utc),
+            message_metadata=message_metadata or {},
+            created_at=now,
         )
         self.session.add(msg)
+        conv = self.get_conversation_for_tenant(conversation_id=conversation_id, tenant_id=tenant_id)
+        if conv and str(conv.user_id) == str(user_id):
+            conv.updated_at = now
         self.session.commit()
         self.session.refresh(msg)
         return msg
@@ -165,3 +354,53 @@ class ConversationRepository:
         self.session.refresh(conv)
         self.session.refresh(sess)
         return conv, sess
+
+    def delete_conversation(
+        self, tenant_id: str, user_id: str, conversation_id: str
+    ) -> bool:
+        """Deletes a conversation, its messages, and its sessions strictly for owner in tenant."""
+        conv = self.get_conversation_for_tenant(
+            conversation_id=conversation_id, tenant_id=tenant_id
+        )
+        if not conv or str(conv.user_id) != user_id:
+            return False
+
+        self.session.execute(
+            delete(ConversationSummaryModel).where(
+                and_(
+                    ConversationSummaryModel.conversation_id == conversation_id,
+                    ConversationSummaryModel.tenant_id == tenant_id,
+                    ConversationSummaryModel.user_id == user_id,
+                )
+            )
+        )
+        self.session.execute(
+            delete(LangGraphCheckpointModel).where(
+                and_(
+                    LangGraphCheckpointModel.thread_id == conversation_id,
+                    LangGraphCheckpointModel.tenant_id == tenant_id,
+                    LangGraphCheckpointModel.user_id == user_id,
+                )
+            )
+        )
+        self.session.execute(
+            delete(ChatMessageModel).where(
+                and_(
+                    ChatMessageModel.conversation_id == conversation_id,
+                    ChatMessageModel.tenant_id == tenant_id,
+                    ChatMessageModel.user_id == user_id,
+                )
+            )
+        )
+        self.session.execute(
+            delete(UserSessionModel).where(
+                and_(
+                    UserSessionModel.conversation_id == conversation_id,
+                    UserSessionModel.tenant_id == tenant_id,
+                    UserSessionModel.user_id == user_id,
+                )
+            )
+        )
+        self.session.delete(conv)
+        self.session.commit()
+        return True

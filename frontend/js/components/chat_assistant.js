@@ -14,6 +14,10 @@ export const ChatAssistantComponent = {
   _isSending: false,
   _isExpanded: false,
   _sidebarHidden: false,
+  _abortController: null,
+  _userAborted: false,
+  _activeLoadingId: null,
+  _deletingId: null,
 
   async render() {
     const area = document.getElementById(this.containerId);
@@ -92,7 +96,14 @@ export const ChatAssistantComponent = {
     if (!convs.length) {
       listEl.innerHTML = searchTerm
         ? `<p class="text-[11px] text-slate-500 p-2">No conversations matching "${escapeHtml(searchTerm)}".</p>`
-        : `<p class="text-[11px] text-slate-500 p-2">No conversations yet. Click <strong>New Chat</strong> to start.</p>`;
+        : `
+          <div class="p-3 text-center space-y-2">
+            <p class="text-[11px] text-slate-500">No conversations yet. Click <strong>New Chat</strong> to start.</p>
+            <button type="button" onclick="window.startNewChatConversation()" class="px-2.5 py-1 rounded-lg bg-teal-600/20 hover:bg-teal-600/30 border border-teal-500/30 text-[11px] text-teal-300 font-semibold transition">
+              + Start a Chat
+            </button>
+          </div>
+        `;
       return;
     }
 
@@ -101,22 +112,70 @@ export const ChatAssistantComponent = {
         const active = c.conversation_id === State.activeConversationId;
         const when = c.updated_at || c.created_at;
         const timeLabel = when ? new Date(when).toLocaleDateString() : "";
+        const safeId = escapeHtml(c.conversation_id);
+        const safeTitle = escapeHtml(c.title || "Conversation");
+        const isDeleting = this._deletingId === c.conversation_id;
         return `
-          <button onclick="window.openChatConversation('${escapeHtml(c.conversation_id)}')"
-            class="w-full text-left px-3 py-2 rounded-xl border text-xs transition group ${
-              active
-                ? "bg-teal-500/15 border-teal-500/40 text-teal-300 font-bold shadow-sm"
-                : "bg-dark-950/60 border-slate-800/80 text-slate-300 hover:border-slate-700 hover:bg-dark-900/80"
-            }">
-            <div class="truncate">${escapeHtml(c.title || "Conversation")}</div>
-            <div class="flex items-center justify-between text-[9px] font-mono text-slate-500 mt-0.5">
-              <span class="truncate">${escapeHtml(c.conversation_id)}</span>
-              ${timeLabel ? `<span class="shrink-0 ml-1">${escapeHtml(timeLabel)}</span>` : ""}
-            </div>
-          </button>
+          <div class="group w-full flex items-center gap-1.5 px-2.5 py-2 rounded-xl border text-xs transition ${
+            active
+              ? "bg-teal-500/15 border-teal-500/40 text-teal-300 shadow-sm"
+              : "bg-dark-950/60 border-slate-800/80 text-slate-300 hover:border-slate-700 hover:bg-dark-900/80"
+          }">
+            <button type="button" onclick="window.openChatConversation('${safeId}')" class="flex-1 min-w-0 text-left">
+              <div class="truncate ${active ? "font-bold text-teal-200" : "font-medium text-slate-200"}">${safeTitle}</div>
+              <div class="flex items-center justify-between text-[9px] font-mono text-slate-500 mt-0.5">
+                <span class="truncate">${safeId}</span>
+                ${timeLabel ? `<span class="shrink-0 ml-1">${escapeHtml(timeLabel)}</span>` : ""}
+              </div>
+            </button>
+            <button type="button"
+              onclick="event.stopPropagation(); window.deleteChatConversation('${safeId}')"
+              ${isDeleting ? "disabled" : ""}
+              title="Delete conversation"
+              aria-label="Delete conversation ${safeTitle}"
+              class="p-1.5 rounded-lg text-slate-500 hover:text-rose-300 hover:bg-rose-500/15 focus:outline-none focus:ring-1 focus:ring-rose-500/40 transition shrink-0 opacity-75 group-hover:opacity-100 disabled:opacity-40">
+              <i data-lucide="${isDeleting ? "loader-2" : "trash-2"}" class="w-3.5 h-3.5 ${isDeleting ? "animate-spin" : ""}"></i>
+            </button>
+          </div>
         `;
       })
       .join("");
+    if (window.lucide) window.lucide.createIcons();
+  },
+
+  async deleteConversation(conversationId) {
+    if (!conversationId || this._deletingId) return;
+    this._deletingId = conversationId;
+    this.filterHistory();
+
+    try {
+      if (this._isSending && State.activeConversationId === conversationId) {
+        this.stopGeneration(true);
+      }
+
+      await ApiClient.deleteConversation(conversationId);
+      this._conversations = this._conversations.filter(c => c.conversation_id !== conversationId);
+
+      if (State.activeConversationId === conversationId) {
+        State.activeConversationId = null;
+        State.activeSessionId = null;
+        localStorage.removeItem("active_conversation_id");
+        localStorage.removeItem("active_session_id");
+
+        const area = document.getElementById(this.containerId);
+        if (area) {
+          area.innerHTML = "";
+          this.appendWelcomeBanner(State.currentUser);
+          this.appendStatusNotice("Conversation deleted.");
+        }
+      }
+      this.filterHistory();
+    } catch (err) {
+      this.appendStatusNotice(`Could not delete conversation: ${err.message || "Unknown error"}`, true);
+    } finally {
+      this._deletingId = null;
+      this.filterHistory();
+    }
   },
 
   async startNewConversation() {
@@ -147,7 +206,9 @@ export const ChatAssistantComponent = {
     if (!history) return;
 
     State.activeConversationId = conversationId;
+    State.activeSessionId = null;
     localStorage.setItem("active_conversation_id", conversationId);
+    localStorage.removeItem("active_session_id");
 
     area.innerHTML = "";
     if (!history.messages.length) {
@@ -155,13 +216,16 @@ export const ChatAssistantComponent = {
     } else {
       history.messages.forEach(m => {
         const meta = m.metadata || {};
+        const sources = Array.isArray(m.citations) && m.citations.length
+          ? m.citations
+          : Array.isArray(meta.sources) ? meta.sources : [];
         this.appendMessage(
           m.role,
           escapeHtml(m.content),
           m.role === "assistant"
             ? {
                 rawText: m.content,
-                sources: Array.isArray(meta.sources) ? meta.sources : [],
+                sources,
                 timestamp: m.created_at,
               }
             : { timestamp: m.created_at }
@@ -186,13 +250,13 @@ export const ChatAssistantComponent = {
     this._isExpanded = !this._isExpanded;
     if (this._isExpanded) {
       card.classList.add("fixed", "inset-3", "sm:inset-5", "z-50", "!h-auto", "!max-h-none");
-      card.classList.remove("h-[calc(100vh-10.25rem)]", "min-h-[480px]", "max-h-[920px]");
+      card.classList.remove("h-[calc(100vh-9.5rem)]", "min-h-[500px]");
       if (btn) {
         btn.innerHTML = `<i data-lucide="minimize-2" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Compact</span>`;
       }
     } else {
       card.classList.remove("fixed", "inset-3", "sm:inset-5", "z-50", "!h-auto", "!max-h-none");
-      card.classList.add("h-[calc(100vh-10.25rem)]", "min-h-[480px]", "max-h-[920px]");
+      card.classList.add("h-[calc(100vh-9.5rem)]", "min-h-[500px]");
       if (btn) {
         btn.innerHTML = `<i data-lucide="maximize-2" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Expand</span>`;
       }
@@ -221,10 +285,64 @@ export const ChatAssistantComponent = {
     this.sendMessage();
   },
 
+  setSendingState(isSending) {
+    this._isSending = isSending;
+    const sendBtn = document.getElementById("chatSendBtn");
+    const stopBtn = document.getElementById("chatStopBtn");
+    const quickBar = document.getElementById("chatQuickPromptsBar");
+    if (sendBtn) {
+      sendBtn.disabled = isSending;
+      sendBtn.classList.toggle("hidden", isSending);
+    }
+    if (stopBtn) {
+      stopBtn.classList.toggle("hidden", !isSending);
+    }
+    if (quickBar) {
+      quickBar.querySelectorAll("button").forEach(b => {
+        b.disabled = isSending;
+        b.classList.toggle("opacity-50", isSending);
+        b.classList.toggle("pointer-events-none", isSending);
+      });
+    }
+    if (window.lucide) window.lucide.createIcons();
+  },
+
+  stopGeneration(silent = false) {
+    if (!this._isSending && !this._abortController) return;
+    this._userAborted = true;
+    try {
+      this._abortController?.abort();
+    } catch (_) {
+      // ignore abort errors
+    }
+    this._abortController = null;
+    this.removeLoadingIndicator(this._activeLoadingId);
+    this._activeLoadingId = null;
+    this.setSendingState(false);
+    if (!silent) {
+      this.appendStatusNotice("Query execution stopped.");
+    }
+    document.getElementById("chatInputBox")?.focus();
+  },
+
+  appendStatusNotice(text, isError = false) {
+    const area = document.getElementById(this.containerId);
+    if (!area) return;
+    const notice = document.createElement("div");
+    notice.className = `flex items-center space-x-2 text-[11px] py-1.5 px-3 rounded-xl border w-fit ${
+      isError
+        ? "bg-rose-500/10 border-rose-500/30 text-rose-300"
+        : "bg-slate-800/60 border-slate-700/70 text-slate-300"
+    }`;
+    notice.innerHTML = `<i data-lucide="${isError ? "alert-circle" : "square"}" class="w-3 h-3 shrink-0"></i><span>${escapeHtml(text)}</span>`;
+    area.appendChild(notice);
+    area.scrollTop = area.scrollHeight;
+    if (window.lucide) window.lucide.createIcons();
+  },
+
   async sendMessage() {
     if (this._isSending) return;
     const input = document.getElementById("chatInputBox");
-    const sendBtn = document.getElementById("chatSendBtn");
     if (!input) return;
 
     const query = input.value.trim();
@@ -236,22 +354,29 @@ export const ChatAssistantComponent = {
       return;
     }
 
-    this._isSending = true;
-    if (sendBtn) sendBtn.disabled = true;
+    const controller = new AbortController();
+    this._abortController = controller;
+    this._userAborted = false;
+    this.setSendingState(true);
 
     input.value = "";
     this.autoResizeInput(input);
     this.appendMessage("user", escapeHtml(query), { timestamp: new Date().toISOString() });
 
     const loadingId = this.appendLoadingIndicator();
+    this._activeLoadingId = loadingId;
 
     try {
       if (!State.activeConversationId || !State.activeSessionId) {
-        const conv = await ApiClient.createConversation(query.slice(0, 48));
+        const conv = await ApiClient.createConversation(query.slice(0, 48), controller.signal);
         State.activeConversationId = conv.conversation_id;
         State.activeSessionId = conv.session_id;
         localStorage.setItem("active_conversation_id", conv.conversation_id);
         localStorage.setItem("active_session_id", conv.session_id);
+      }
+
+      if (controller.signal.aborted) {
+        throw new DOMException("Aborted", "AbortError");
       }
 
       // Route query directly through Agent 05 -> Tenant Retrieval & Execution
@@ -260,11 +385,15 @@ export const ChatAssistantComponent = {
         resp = await ApiClient.sendChatMessage(
           query,
           State.activeConversationId,
-          State.activeSessionId
+          State.activeSessionId,
+          controller.signal
         );
       } catch (valErr) {
+        if (valErr.name === "AbortError" || this._userAborted || controller.signal.aborted) {
+          throw valErr;
+        }
         if (/session|conversation|denied|expired|revoked|not_found/i.test(valErr.message)) {
-          const conv = await ApiClient.createConversation(query.slice(0, 48));
+          const conv = await ApiClient.createConversation(query.slice(0, 48), controller.signal);
           State.activeConversationId = conv.conversation_id;
           State.activeSessionId = conv.session_id;
           localStorage.setItem("active_conversation_id", conv.conversation_id);
@@ -272,13 +401,20 @@ export const ChatAssistantComponent = {
           resp = await ApiClient.sendChatMessage(
             query,
             State.activeConversationId,
-            State.activeSessionId
+            State.activeSessionId,
+            controller.signal
           );
         } else {
           throw valErr;
         }
       }
+
+      if (controller.signal.aborted || this._userAborted) {
+        return;
+      }
+
       this.removeLoadingIndicator(loadingId);
+      this._activeLoadingId = null;
 
       const answerText = resp.reply || resp.response || "No answer generated.";
       this.appendMessage("assistant", escapeHtml(answerText), {
@@ -291,10 +427,18 @@ export const ChatAssistantComponent = {
       await this.loadConversationHistoryList();
     } catch (err) {
       this.removeLoadingIndicator(loadingId);
+      this._activeLoadingId = null;
+      if (err?.name === "AbortError" || this._userAborted || controller.signal.aborted) {
+        await this.loadConversationHistoryList().catch(() => {});
+        return;
+      }
       this.appendMessage("assistant", `Unable to process question: ${escapeHtml(err.message)}`);
     } finally {
-      this._isSending = false;
-      if (sendBtn) sendBtn.disabled = false;
+      if (this._abortController === controller) {
+        this._abortController = null;
+      }
+      this._activeLoadingId = null;
+      this.setSendingState(false);
       input.focus();
     }
   },
@@ -385,28 +529,11 @@ export const ChatAssistantComponent = {
         ? `<div class="mt-1 text-[10px] text-teal-100/75 text-right">${escapeHtml(timeStr)}</div>`
         : "";
 
-    msgDiv.innerHTML = `
-      ${!isUser ? `
-        <div class="h-8 w-8 rounded-xl bg-teal-600 flex items-center justify-center text-white flex-shrink-0 shadow-sm shadow-teal-500/20">
-          <i data-lucide="bot" class="w-4 h-4"></i>
-        </div>
-      ` : ""}
-      <div class="max-w-[90%] sm:max-w-[82%] rounded-2xl px-3.5 py-3 text-xs sm:text-[13px] leading-relaxed break-words ${
-        isUser
-          ? "bg-teal-600 text-white rounded-tr-none whitespace-pre-wrap shadow-md shadow-teal-500/10"
-          : "bg-dark-900 border border-slate-800 text-slate-200 rounded-tl-none shadow-md"
-      }">
-        <div class="whitespace-pre-wrap">${htmlOrText}</div>
-        ${sourcesHtml}
-        ${followupsHtml}
-        ${footerActionsHtml}
-      </div>
-      ${isUser ? `
-        <div class="h-8 w-8 rounded-xl bg-indigo-600 flex items-center justify-center text-white flex-shrink-0 shadow-sm shadow-indigo-500/20">
-          <i data-lucide="user" class="w-4 h-4"></i>
-        </div>
-      ` : ""}
-    `;
+    const bubbleClasses = isUser
+      ? "max-w-[85%] sm:max-w-[72%] bg-gradient-to-br from-teal-600 to-emerald-600 text-white rounded-2xl rounded-tr-sm px-4 py-2.5 text-xs sm:text-[13px] leading-relaxed break-words shadow-md shadow-teal-500/15"
+      : "max-w-[92%] sm:max-w-[84%] bg-dark-900 border border-slate-800 text-slate-200 rounded-2xl rounded-tl-sm px-4 py-3 text-xs sm:text-[13px] leading-relaxed break-words shadow-md";
+
+    msgDiv.innerHTML = `${!isUser ? `<div class="h-8 w-8 rounded-xl bg-teal-600 flex items-center justify-center text-white flex-shrink-0 shadow-sm shadow-teal-500/20"><i data-lucide="bot" class="w-4 h-4"></i></div>` : ""}<div class="${bubbleClasses}"><div class="whitespace-pre-wrap">${htmlOrText}</div>${sourcesHtml}${followupsHtml}${footerActionsHtml}</div>${isUser ? `<div class="h-8 w-8 rounded-xl bg-indigo-600 flex items-center justify-center text-white flex-shrink-0 shadow-sm shadow-indigo-500/20"><i data-lucide="user" class="w-4 h-4"></i></div>` : ""}`;
 
     area.appendChild(msgDiv);
     area.scrollTop = area.scrollHeight;
@@ -420,12 +547,18 @@ export const ChatAssistantComponent = {
     const id = `loading-${Date.now()}`;
     const loader = document.createElement("div");
     loader.id = id;
-    loader.className = "flex items-center space-x-2.5 text-slate-400 text-xs py-2";
+    loader.className = "flex items-center justify-between gap-3 bg-dark-900/70 border border-slate-800 rounded-2xl px-3.5 py-2.5 text-slate-300 text-xs w-fit max-w-full";
     loader.innerHTML = `
-      <div class="h-7 w-7 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center">
-        <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i>
+      <div class="flex items-center space-x-2.5">
+        <div class="h-7 w-7 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center shrink-0">
+          <i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i>
+        </div>
+        <span>Searching your company's documents...</span>
       </div>
-      <span>Searching your company's documents...</span>
+      <button type="button" onclick="window.stopChatGeneration()" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-[11px] font-bold flex items-center space-x-1 transition shrink-0">
+        <i data-lucide="square" class="w-2.5 h-2.5 fill-current"></i>
+        <span>Stop</span>
+      </button>
     `;
     area.appendChild(loader);
     area.scrollTop = area.scrollHeight;

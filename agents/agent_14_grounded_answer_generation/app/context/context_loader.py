@@ -22,6 +22,9 @@ class ContextLoader:
         verified_user_id: Optional[str] = None,
         authorized_kb_ids: Optional[List[str]] = None,
         generation_config: Optional[GenerationConfigInput] = None,
+        conversation_id: Optional[str] = None,
+        conversation_history: Optional[List[dict]] = None,
+        conversation_memory_context: str = "",
     ) -> Agent14GenerateRequest:
         tenant_id = str(verified_tenant_id or getattr(package, "tenant_id"))
         req_id = str(request_id or getattr(package, "request_id"))
@@ -84,6 +87,7 @@ class ContextLoader:
             request_id=req_id,
             tenant_id=tenant_id,
             user_id=str(verified_user_id or getattr(package, "user_id", "") or "") or None,
+            conversation_id=conversation_id,
             authorized_kb_ids=list(authorized_kb_ids or []),
             original_query=orig_q,
             evidence_status=pkg_status,
@@ -91,6 +95,8 @@ class ContextLoader:
             evidence=ev_list,
             conflicts=confs,
             sub_questions=sub_qs,
+            conversation_history=list(conversation_history or []),
+            conversation_memory_context=str(conversation_memory_context or ""),
             generation_config=generation_config or GenerationConfigInput(),
             trace_id=getattr(package, "trace_id", None),
         )

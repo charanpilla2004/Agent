@@ -130,6 +130,11 @@ class Agent15Interface:
                         (getattr(item, "page_number", None) if not isinstance(item, dict) else item.get("page_number"))
                         or (getattr(first_cit, "page_start", None) if first_cit else None)
                     )
+                    src_fname = (
+                        (getattr(item, "source_filename", None) if not isinstance(item, dict) else item.get("source_filename") or item.get("document_name"))
+                        or (getattr(first_cit, "source_filename", None) if first_cit else None)
+                    )
+                    item_meta = {"document_name": str(src_fname)} if src_fname else {}
                     evidence.append(
                         EvidenceChunkInput(
                             chunk_id=cid,
@@ -140,6 +145,7 @@ class Agent15Interface:
                             document_version=doc_ver,
                             page_number=pg_no,
                             section_path=str(sec_path) if sec_path else None,
+                            metadata=item_meta,
                         )
                     )
 
@@ -150,6 +156,7 @@ class Agent15Interface:
             tid = str(raw.get("tenant_id") or tenant_id)
             if cid and did and txt and cid not in seen_chunk_ids:
                 seen_chunk_ids.add(cid)
+                fb_fname = raw.get("file_name") or raw.get("document_name")
                 evidence.append(
                     EvidenceChunkInput(
                         chunk_id=cid,
@@ -160,6 +167,7 @@ class Agent15Interface:
                         document_version=raw.get("document_version"),
                         page_number=raw.get("page_number"),
                         section_path=raw.get("section_path") if isinstance(raw.get("section_path"), str) else None,
+                        metadata={"document_name": str(fb_fname)} if fb_fname else {},
                     )
                 )
 

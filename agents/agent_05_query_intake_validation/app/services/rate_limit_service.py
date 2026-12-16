@@ -4,7 +4,11 @@ configurable fail-open local sliding-window fallback or fail-closed strictness.
 """
 from collections import deque
 from dataclasses import dataclass
+import asyncio
 import math
+import os
+from pathlib import Path
+import ssl
 import threading
 import time
 from typing import Optional, Protocol
@@ -86,25 +90,128 @@ class InMemorySlidingWindowBackend:
             return True, remaining, window_seconds
 
 
+def resolve_redis_ca_bundle(explicit_ca_path: Optional[str] = None) -> Optional[str]:
+    """Resolves a valid CA bundle path for verified TLS across macOS and Linux/Render."""
+    explicit_candidates: list[Optional[str]] = [
+        explicit_ca_path,
+        getattr(settings, "REDIS_SSL_CA_CERTS", None),
+    ]
+    for path_str in explicit_candidates:
+        if path_str and Path(path_str).is_file():
+            return str(Path(path_str))
+
+    try:
+        import certifi
+
+        ca_path = certifi.where()
+        if ca_path and Path(ca_path).is_file():
+            return ca_path
+    except Exception:
+        pass
+
+    for path_str in (
+        os.getenv("SSL_CERT_FILE"),
+        os.getenv("REQUESTS_CA_BUNDLE"),
+        "/etc/ssl/cert.pem",
+        "/etc/ssl/certs/ca-certificates.crt",
+    ):
+        if path_str and Path(path_str).is_file():
+            return str(Path(path_str))
+    return None
+
+
+def _is_ssl_cert_error(exc: BaseException) -> bool:
+    cur: Optional[BaseException] = exc
+    seen: set[int] = set()
+    while cur is not None and id(cur) not in seen:
+        seen.add(id(cur))
+        if isinstance(cur, ssl.SSLError) or "CERTIFICATE_VERIFY_FAILED" in str(cur):
+            return True
+        cur = cur.__cause__ or cur.__context__
+    return False
+
+
+def _sanitize_error_message(exc: BaseException) -> str:
+    msg = str(exc or "").strip()
+    # Mask any embedded credentials if an underlying client echoed a URL
+    if "://" in msg and "@" in msg:
+        prefix, rest = msg.split("://", 1)
+        if "@" in rest:
+            msg = f"{prefix}://***@{rest.split('@', 1)[1]}"
+    return msg[:240]
+
+
 class RedisSlidingWindowBackend:
     """Redis-backed distributed sliding-window rate limiter using atomic Lua execution."""
 
-    def __init__(self, redis_url: str, timeout_seconds: float = 1.5, redis_client: Optional[object] = None):
-        self.redis_url = redis_url
+    def __init__(
+        self,
+        redis_url: str,
+        timeout_seconds: float = 1.5,
+        redis_client: Optional[object] = None,
+        ssl_ca_certs: Optional[str] = None,
+    ):
+        self.redis_url = redis_url.strip()
         self.timeout_seconds = timeout_seconds
-        self._client = redis_client
+        self._explicit_client = redis_client
+        self._ssl_ca_certs = ssl_ca_certs
+        self._clients_by_loop: dict[int, tuple[Optional[object], object]] = {}
+
+    def _build_connection_kwargs(self) -> dict[str, object]:
+        kwargs: dict[str, object] = {
+            "socket_timeout": self.timeout_seconds,
+            "socket_connect_timeout": self.timeout_seconds,
+            "decode_responses": True,
+        }
+        if self.redis_url.lower().startswith("rediss://"):
+            # Never disable certificate verification: enforce verified TLS with a valid CA bundle.
+            kwargs["ssl_cert_reqs"] = "required"
+            kwargs["ssl_check_hostname"] = True
+            ca_bundle = resolve_redis_ca_bundle(self._ssl_ca_certs)
+            if ca_bundle:
+                kwargs["ssl_ca_certs"] = ca_bundle
+        return kwargs
 
     def _get_client(self):
-        if self._client is not None:
-            return self._client
+        if self._explicit_client is not None:
+            return self._explicit_client
+
+        try:
+            running_loop = asyncio.get_running_loop()
+            loop_key = id(running_loop)
+        except RuntimeError:
+            running_loop = None
+            loop_key = 0
+
+        # Prune clients bound to closed event loops to avoid id() reuse collisions
+        stale_keys = [
+            k
+            for k, (lp, _) in self._clients_by_loop.items()
+            if lp is not None and getattr(lp, "is_closed", lambda: False)()
+        ]
+        for k in stale_keys:
+            self._clients_by_loop.pop(k, None)
+
+        existing = self._clients_by_loop.get(loop_key)
+        if existing is not None:
+            return existing[1]
+
         import redis.asyncio as aioredis
-        self._client = aioredis.from_url(
-            self.redis_url,
-            socket_timeout=self.timeout_seconds,
-            socket_connect_timeout=self.timeout_seconds,
-            decode_responses=True,
-        )
-        return self._client
+
+        client = aioredis.from_url(self.redis_url, **self._build_connection_kwargs())
+        self._clients_by_loop[loop_key] = (running_loop, client)
+        return client
+
+    async def close(self) -> None:
+        clients = [cli for _, cli in self._clients_by_loop.values()]
+        self._clients_by_loop.clear()
+        for cli in clients:
+            aclose = getattr(cli, "aclose", None)
+            if callable(aclose):
+                try:
+                    await aclose()
+                except Exception:
+                    pass
 
     async def ping(self) -> bool:
         client = self._get_client()
@@ -171,6 +278,7 @@ class RateLimitService:
             self.backend = RedisSlidingWindowBackend(
                 redis_url=settings.REDIS_URL,
                 timeout_seconds=settings.REDIS_SOCKET_TIMEOUT_SECONDS,
+                ssl_ca_certs=settings.REDIS_SSL_CA_CERTS,
             )
         else:
             self.backend = None
@@ -181,7 +289,22 @@ class RateLimitService:
                 return await self.backend.check_and_consume(key, limit, window_seconds)
             except Exception as exc:
                 DEPENDENCY_FAILURES_TOTAL.labels(dependency="redis").inc()
-                logger.warning("Redis rate limiter failure for key %s: %s", key, exc)
+                err_detail = _sanitize_error_message(exc)
+                if _is_ssl_cert_error(exc):
+                    logger.error(
+                        "Redis TLS certificate verification failed for key %s (%s): %s. "
+                        "Verify CA bundle path via certifi/REDIS_SSL_CA_CERTS.",
+                        key,
+                        type(exc).__name__,
+                        err_detail,
+                    )
+                else:
+                    logger.warning(
+                        "Redis rate limiter failure for key %s (%s): %s",
+                        key,
+                        type(exc).__name__,
+                        err_detail,
+                    )
                 if not self.fail_open:
                     raise DependencyUnavailableError(
                         code="RATE_LIMITER_UNAVAILABLE",

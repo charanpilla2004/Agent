@@ -110,3 +110,103 @@ async def test_redis_backend_eval_integration():
     res1 = await limiter.enforce(user_id="U1", tenant_id="T1", client_ip="10.0.0.1")
     assert res1.allowed
 
+
+@pytest.mark.anyio
+async def test_upstash_rediss_uses_verified_certifi_tls():
+    import certifi
+    from agents.agent_05_query_intake_validation.app.services.rate_limit_service import (
+        RedisSlidingWindowBackend,
+        resolve_redis_ca_bundle,
+    )
+
+    resolved_ca = resolve_redis_ca_bundle()
+    assert resolved_ca == certifi.where()
+
+    backend = RedisSlidingWindowBackend(
+        redis_url="rediss://default:secret_token@kind-shepherd.upstash.io:6379",
+        timeout_seconds=2.0,
+    )
+    kwargs = backend._build_connection_kwargs()
+    assert kwargs["ssl_cert_reqs"] == "required"
+    assert kwargs["ssl_check_hostname"] is True
+    assert kwargs["ssl_ca_certs"] == certifi.where()
+
+    plain_backend = RedisSlidingWindowBackend(redis_url="redis://localhost:6379/0")
+    plain_kwargs = plain_backend._build_connection_kwargs()
+    assert "ssl_cert_reqs" not in plain_kwargs
+
+
+@pytest.mark.anyio
+async def test_ssl_certificate_failure_handling_and_redacted_logging(caplog):
+    import logging
+    import ssl
+    from agents.agent_05_query_intake_validation.app.services.rate_limit_service import (
+        RedisSlidingWindowBackend,
+    )
+
+    class FailingSslRedisClient:
+        async def eval(self, *args, **kwargs):
+            raise ssl.SSLCertVerificationError(
+                1,
+                "[SSL: CERTIFICATE_VERIFY_FAILED] unable to get local issuer certificate for rediss://default:supersecret@example.upstash.io:6379",
+            )
+
+    backend = RedisSlidingWindowBackend(
+        redis_url="rediss://default:supersecret@example.upstash.io:6379",
+        redis_client=FailingSslRedisClient(),
+    )
+
+    limiter_open = RateLimitService(
+        backend=backend,
+        fallback_backend=InMemorySlidingWindowBackend(),
+        per_user_limit=5,
+        fail_open=True,
+    )
+    with caplog.at_level(logging.ERROR):
+        res = await limiter_open.enforce(user_id="U1", tenant_id="T1", client_ip="10.0.0.1")
+    assert res.allowed
+    assert "supersecret" not in caplog.text
+    assert "certificate verification failed" in caplog.text.lower()
+
+    limiter_closed = RateLimitService(
+        backend=backend,
+        fallback_backend=InMemorySlidingWindowBackend(),
+        per_user_limit=5,
+        fail_open=False,
+    )
+    with pytest.raises(DependencyUnavailableError) as exc:
+        await limiter_closed.enforce(user_id="U1", tenant_id="T1", client_ip="10.0.0.1")
+    assert exc.value.code == "RATE_LIMITER_UNAVAILABLE"
+
+
+def test_health_ready_handles_redis_ping_and_ssl_errors(monkeypatch):
+    import ssl
+    from fastapi.testclient import TestClient
+    from backend.main import app
+    from agents.agent_05_query_intake_validation.app.api import health_routes
+
+    class HealthyBackend:
+        def __init__(self, **kwargs):
+            pass
+
+        async def ping(self):
+            return True
+
+        async def close(self):
+            pass
+
+    monkeypatch.setattr(health_routes.settings, "REDIS_URL", "rediss://default:tok@upstash.test:6379")
+    monkeypatch.setattr(health_routes, "RedisSlidingWindowBackend", HealthyBackend)
+    client = TestClient(app)
+    r_ok = client.get("/api/v1/agent5/health/ready")
+    assert r_ok.status_code == 200
+    assert r_ok.json()["checks"]["redis"] == "ok"
+
+    class SslFailBackend(HealthyBackend):
+        async def ping(self):
+            raise ssl.SSLCertVerificationError(1, "unable to get local issuer certificate")
+
+    monkeypatch.setattr(health_routes, "RedisSlidingWindowBackend", SslFailBackend)
+    r_err = client.get("/api/v1/agent5/health/ready")
+    assert r_err.status_code == 200  # fail-open readiness when RATE_LIMIT_FAIL_OPEN=True
+    assert r_err.json()["checks"]["redis"] == "error: SSLCertVerificationError"

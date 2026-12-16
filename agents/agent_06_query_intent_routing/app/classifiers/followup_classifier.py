@@ -9,7 +9,7 @@ from agents.agent_06_query_intent_routing.app.schemas.request import Conversatio
 from agents.agent_06_query_intent_routing.app.services.llm_helper import StructuredLLMClient
 
 
-_PRONOUN_REF_RE = re.compile(r"\b(it|that|this|those|them|they|there|same)\b", re.IGNORECASE)
+_PRONOUN_REF_RE = re.compile(r"\b(it|that|this|those|them|they|there|same|he|she|his|her|him)\b", re.IGNORECASE)
 
 
 def _infer_prior_domain(history: List[ConversationTurn]) -> Optional[str]:
@@ -82,10 +82,13 @@ class FollowUpClassifier:
 
         # Optional LLM fallback for subtle follow-ups when history exists
         if history and self.llm.is_available:
+            has_any_ref = bool(_PRONOUN_REF_RE.search(query))
             hist_preview = "\n".join(f"{t.role}: {t.content[:240]}" for t in history[-4:])
             llm_out = self.llm.generate_json(
                 system_instruction=(
                     "Classify if the user query is a conversational greeting/chitchat or a follow-up. "
+                    "A standalone question with its own subject/entity (e.g. 'What is Alice's GPA?' or 'Where is X located?') "
+                    "is NONE, NOT FOLLOW_UP, even if prior turns exist. "
                     "Return JSON with keys: category (NONE|GREETING|THANK_YOU|GOODBYE|CHITCHAT|FOLLOW_UP), "
                     "is_conversational_only (bool), is_follow_up (bool), reconstructed_query (str or null), confidence (0-1)."
                 ),
@@ -94,6 +97,9 @@ class FollowUpClassifier:
             )
             if llm_out and isinstance(llm_out.get("category"), str):
                 cat = llm_out["category"].upper()
+                # Do not misclassify standalone entity/factual questions lacking any pronoun/reference as FOLLOW_UP
+                if cat == "FOLLOW_UP" and not has_any_ref and len(query.split()) >= 4:
+                    cat = "NONE"
                 if cat in {"GREETING", "THANK_YOU", "GOODBYE", "CHITCHAT", "FOLLOW_UP"}:
                     return ConversationSignal(
                         is_greeting=(cat == "GREETING"),

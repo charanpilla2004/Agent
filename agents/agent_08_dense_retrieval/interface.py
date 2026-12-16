@@ -65,7 +65,18 @@ class Agent08Interface:
             conv_id = str(getattr(validated_query, "conversation_id", "DEFAULT") or "DEFAULT")
             req_id = str(getattr(validated_query, "request_id"))
             trace_id = getattr(validated_query, "trace_id", None)
-            orig_q = str(getattr(validated_query, "normalized_query", None) or getattr(validated_query, "original_query", ""))
+            resolved_tp_q = (
+                getattr(transformation_plan, "resolved_query", None)
+                if transformation_plan is not None
+                else None
+            )
+            orig_q = str(
+                resolved_tp_q
+                or getattr(validated_query, "normalized_query", None)
+                or getattr(validated_query, "original_query", "")
+            )
+            # Ensure dense candidate recall is sufficient for single-chunk facts and multi-item aggregations alike
+            top_k = max(int(top_k or 10), 16)
             raw_roles = getattr(validated_query, "user_roles", None)
             if not raw_roles:
                 single_role = getattr(validated_query, "user_role", None)
